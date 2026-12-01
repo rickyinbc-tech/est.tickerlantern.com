@@ -1,4 +1,4 @@
-"""Independent re-implementation of the planner toolkit's new calculations.
+"""Independent re-implementation of the conversation cards' tax and GIC calculations.
 
 Written separately from src/planner-math.js (different language, different
 structure) and compared with it over a grid of inputs, so a mistake in one is
@@ -67,7 +67,8 @@ def model(amount, years, gic_rate, fund, account, rates, withdrawal, sell, term=
 
 
 def js(script):
-    out = subprocess.run(["node", "--input-type=module", "-e", script], capture_output=True, text=True, check=True)
+    # The script goes in on standard input: as a command-line argument, the larger grids exceed Linux's 128 KB limit for one argument.
+    out = subprocess.run(["node", "--input-type=module"], input=script, capture_output=True, text=True, check=True)
     return json.loads(out.stdout)
 
 
@@ -123,8 +124,8 @@ class IndependentPlannerMath(unittest.TestCase):
                 self.assertAlmostEqual(got_v, want, delta=1e-6 * max(1, abs(want)), msg=str(c))
             self.assertEqual(mats, [y for y in range(1, c["years"] + 1) if y % c["term"] == 0], msg=str(c))
 
-    def test_page_default_numbers(self):
-        """The default GIC summary numbers, range and break-even inputs equal the independent ledger."""
+    def test_gic_card_numbers(self):
+        """The GIC conversation card's default values and range equal the independent ledger."""
         def fund_at(total):
             f = {"interest": .01, "dividends": .008, "foreign": .006, "realized": .01}
             f["growth"] = total - sum(f.values())
@@ -135,29 +136,31 @@ class IndependentPlannerMath(unittest.TestCase):
         corr = [[1, 0, 0, 0, 0, 0, 0], [0, 1, .3, .1, .1, .1, .1], [0, .3, 1, .6, .6, .6, .6], [0, .1, .6, 1, .7, .65, .65],
                 [0, .1, .6, .7, 1, .75, .65], [0, .1, .6, .65, .75, 1, .75], [0, .1, .6, .65, .65, .75, 1]]
         sigma = math.sqrt(sum(w[i] * w[j] * vol[i] * vol[j] * corr[i][j] for i in range(7) for j in range(7)))
-        z = 1.2815515655446004
-        rendered = js("import {renderFigure} from './src/planner-sections.js';"
-                      "console.log(JSON.stringify(['nonreg','tfsa','rrsp'].map(a => renderFigure('gic', {account: a}).summary)))")
-        # The default middle case is the published RBF460 10-year return (src/planner-fund-sample.js).
-        mid_rate = js("import {FUND_SAMPLE} from './src/planner-fund-sample.js'; console.log(JSON.stringify(FUND_SAMPLE.tenYearPct))") / 100
-        self.assertAlmostEqual(mid_rate, .066, places=12)
-        for account, summary in zip(["nonreg", "tfsa", "rrsp"], rendered):
-            lo, hi = mid_rate - z * sigma / math.sqrt(10), mid_rate + z * sigma / math.sqrt(10)
-            mid = model(50000, 10, .0325, fund_at(mid_rate), account, marginal(100000), .3, True, 5, .0325, detail=True)
-            low = model(50000, 10, .0325, fund_at(lo), account, marginal(100000), .3, True, 5, .0325, detail=True)
-            high = model(50000, 10, .0325, fund_at(hi), account, marginal(100000), .3, True, 5, .0325, detail=True)
+        z = 1.2815515655
+        years, mid_rate = 5, .05
+        got = js("import {gicCompare, taxTable} from './src/meet/models.js'; import {TAX} from './src/meet/facts.js';"
+                 "const T = taxTable(TAX), end = rows => rows.at(-1).value;"
+                 "console.log(JSON.stringify(['nonreg','tfsa','rrsp'].map(account => { const r = gicCompare({amount: 50000, years: 5, gicRate: .0325, portfolio: .05, account, income: 90000, T});"
+                 "return {gic: end(r.gic), mid: end(r.mid), low: end(r.low), high: end(r.high), lo: r.lowReturn, hi: r.highReturn}; })))")
+        lo, hi = mid_rate - z * sigma / math.sqrt(years), mid_rate + z * sigma / math.sqrt(years)
+        for account, card in zip(["nonreg", "tfsa", "rrsp"], got):
+            self.assertAlmostEqual(card["lo"], lo, places=9)
+            self.assertAlmostEqual(card["hi"], hi, places=9)
+            mid = model(50000, years, .0325, fund_at(mid_rate), account, marginal(90000), .3, True, detail=True)
+            low = model(50000, years, .0325, fund_at(lo), account, marginal(90000), .3, True, detail=True)
+            high = model(50000, years, .0325, fund_at(hi), account, marginal(90000), .3, True, detail=True)
             # RRSP/RRIF compares balances before withdrawal tax; other accounts compare values after any tax.
             key = ("gicBalance", "fundBalance") if account == "rrsp" else ("gic", "fund")
-            for value in (mid[key[0]], mid[key[1]], low[key[1]], high[key[1]]):
-                self.assertIn(f"${round(value):,}", summary, msg=account)
-            self.assertIn(f"{lo * 100:.1f}% to {hi * 100:.1f}%", summary, msg=account)
+            for name, value in (("gic", mid[key[0]]), ("mid", mid[key[1]]), ("low", low[key[1]]), ("high", high[key[1]])):
+                self.assertAlmostEqual(card[name], value, places=6, msg=f"{account} {name}")
 
-    def test_portfolio_and_scenarios(self):
-        got = js("import {ASSETS, assetStats, scenarioReturns, SCENARIOS} from './src/planner-sections.js';"
-                 "console.log(JSON.stringify({a: ASSETS, s: assetStats(), sc: Object.fromEntries(Object.keys(SCENARIOS).map(k => [k, scenarioReturns(k)])), raw: SCENARIOS}))")
+    def test_portfolio_assumptions(self):
+        got = js("import {ASSET_CLASSES, balancedStats, assetRanges} from './src/meet/models.js';"
+                 "console.log(JSON.stringify({a: ASSET_CLASSES, s: balancedStats(), one: assetRanges(1).at(-1), five: assetRanges(5).at(-1)}))")
         a = got["a"]
-        w, mu, sd, corr = a["weights"], a["means"], a["vols"], a["corr"]
+        w, mu, sd, corr = a["balanced"], a["means"], a["vols"], a["corr"]
         n = len(w)
+        self.assertAlmostEqual(sum(w), 1, places=12)
         for i in range(n):
             self.assertEqual(corr[i][i], 1)
             for j in range(n):
@@ -167,13 +170,11 @@ class IndependentPlannerMath(unittest.TestCase):
         self.assertAlmostEqual(got["s"]["mean"], mean, places=12)
         self.assertAlmostEqual(got["s"]["vol"], math.sqrt(var), places=12)
         self.assertLess(got["s"]["vol"], sum(w[i] * sd[i] for i in range(n)))
-        # One-year loss probability quoted on the page: Phi(-mean/vol).
-        loss = 0.5 * (1 + math.erf(-mean / math.sqrt(var) / math.sqrt(2)))
-        summary = js("import {renderFigure} from './src/planner-sections.js'; console.log(JSON.stringify(renderFigure('assetRange', {years: 1}).summary))")
-        self.assertIn(f"roughly {round(loss * 100)}%", summary)
-        for name, rows in got["sc"].items():
-            blend = sum(wi * ri for wi, ri in zip(w, got["raw"][name]))
-            self.assertAlmostEqual(rows[-1]["value"], round(blend, 2), places=9, msg=name)
+        # The 8-in-10 range on the asset-class card: mean ± 1.28 × vol ÷ √years.
+        z = 1.2815515655
+        self.assertAlmostEqual(got["one"]["low"], mean - z * math.sqrt(var), places=9)
+        self.assertAlmostEqual(got["five"]["high"], mean + z * math.sqrt(var) / math.sqrt(5), places=9)
+        self.assertLess(got["one"]["low"], 0, "the balanced example can lose money over one year")
 
 
 if __name__ == "__main__":

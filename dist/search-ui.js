@@ -1,23 +1,23 @@
 import {createSearch,excerpt} from './search-engine.js';
 const $=selector=>document.querySelector(selector);
-const ZH=document.documentElement.lang==='zh-Hans';
+const ZH=document.documentElement.lang.startsWith('zh');
 const copy=ZH?{
-  title:'搜索：',
-  defaultTitle:'搜索文章、图表和工具 | TickerLantern',
-  idle:'搜索整个资料库，或从下面的问题开始。',
-  result:n=>`${n} 条结果`,
+  title:'搜尋：',
+  defaultTitle:'搜尋文章、圖表和工具 | TickerLantern',
+  idle:'搜尋整個資料庫，或從下面的問題開始。',
+  result:n=>`${n} 條結果`,
   prefix:'找到 ',
-  for:'，关键词：“',
-  showing:n=>` · 显示前 ${n} 条`,
-  none:q=>`没有找到“${q}”的结果。请减少关键词、扩大主题范围，或选择“所有主题”。`,
-  loading:'正在加载搜索库…',
-  unavailable:'搜索库无法加载。请检查网络连接后重试。',
-  retry:'重试',
-  chart:'图表',
+  for:'，關鍵詞：“',
+  showing:n=>` · 顯示前 ${n} 條`,
+  none:q=>`沒有找到“${q}”的結果。請減少關鍵詞、擴大主題範圍，或選擇“所有主題”。`,
+  loading:'正在加載搜尋庫…',
+  unavailable:'搜尋庫無法加載。請檢查網絡連接後重試。',
+  retry:'重試',
+  chart:'圖表',
   tool:'工具',
   article:'文章',
-  parent:'所属：',
-  coverage:(a,c,t)=>`可搜索 ${a} 篇文章、${c} 个独立图表和 ${t} 个工具。网站每次发布后，新文章和图表都会加入索引。`
+  parent:'所屬：',
+  coverage:(a,c,t)=>`可搜尋 ${a} 篇文章、${c} 個獨立圖表和 ${t} 個工具。網站每次發佈後，新文章和圖表都會加入索引。`
 }:{
   title:'Search: ',
   defaultTitle:'Search articles, charts and tools | TickerLantern',

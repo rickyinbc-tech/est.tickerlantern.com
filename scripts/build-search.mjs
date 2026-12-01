@@ -32,6 +32,9 @@ for(const guide of [...planningGuides,...investmentGuides]){
   }
 }
 
+// Conversation cards: the question a client asks is the title, so a search for it lands on the card.
+for(const card of JSON.parse(await readFile('.build/meeting.json','utf8')).search.en)documents.push(card);
+
 // Include every other public article emitted by the normal build, including
 // bank research, without maintaining a second manual list of article titles.
 async function scan(dir){
@@ -51,7 +54,7 @@ async function scan(dir){
       documents.push({url,type:url==='/research/banks'?'tool':'article',topic:banks?'stocks':'investing',category:banks?'Canadian banks':'Investment research',title,description,body});
     }
     html=addSearchNavigation(html);
-    if(url==='/'||url==='/valuations'||url==='/research/'){
+    if(url==='/valuations'||url==='/research/'){
       const form='<aside class="home-search" aria-label="Search the research library"><form action="/search" role="search"><label for="home-search">Find an article or chart</label><input id="home-search" type="search" name="q" maxlength="180" placeholder="A topic, a question, or a few words…" aria-label="Search articles and charts"><button type="submit">Search</button></form></aside>';
       html=html.replace('</header>', '</header>'+form);
     }
@@ -63,7 +66,6 @@ documents.push(
   {url:'/valuations#indices',type:'tool',topic:'investing',category:'Global indices',title:'Global index valuations and benchmark comparison',description:'Compare 21 benchmarks, forward P/E, historical valuation references, earnings growth and dividends.',body:'S&P 500 Nasdaq Dow Jones Russell TSX MSCI World ACWI EAFE Canada emerging markets Europe Japan China India Hang Seng FTSE STOXX Nikkei'},
   {url:'/valuations#model',type:'tool',topic:'investing',category:'Global indices',title:'Five-year earnings, valuation and dividend scenario lab',description:'Change growth, entry and exit P/E, dividends and reinvestment. Inspect wealth paths and annual calculations.'},
   {url:'/valuations#wealth-chart',type:'chart',topic:'investing',category:'Global indices',title:'How 100 indexed units evolve',description:'Compare price only, price plus cash dividends and reinvested wealth over five years.',evidence:'Hypothetical scenario'},
-  ...[['why','Inflation and the purchasing power of savings','Canada and BC CPI since 1990, plus savings interest compared with inflation.','Official statistics'],['contributions','Monthly contribution plans and dollar-cost averaging','What a PAC could add up to, and how equal dollar purchases buy more units at lower prices.','Hypothetical scenario'],['volatility','Volatility, ranges of outcomes and recovery arithmetic','Model range of outcomes by holding period and the gain needed to recover from a fall.','Hypothetical scenario'],['balanced-example','A hypothetical balanced fund: the average versus the ride','Invented year-by-year returns showing how uneven a balanced fund can be, plus what to read in real Fund Facts.','Hypothetical scenario'],['diversification','Diversification and the stock and bond mix','How volatility falls as holdings are added and how a stock and bond mix trades return for risk.','Hypothetical scenario'],['asset-classes','Asset classes compared: where a balanced portfolio sits','Assumed ranges for cash, government and high-yield bonds, Canadian, US, developed international and emerging-market equities, and hypothetical one-year situations where a balanced portfolio loses or trails cash.','Hypothetical scenario'],['gic-vs-fund','GIC versus a hypothetical balanced fund after tax (BC 2026)','Non-registered, TFSA and RRSP comparison separating interest, dividends, distributed gains and deferred growth.','2026 rules']].map(([id,title,description,evidence])=>({url:'/#'+id,type:'tool',topic:'investing',category:'Planner toolkit',title,description,evidence})),
   ...Object.entries(studyPages).map(([url,page])=>({url,type:url==='/notes/research'||url==='/methodology'||url==='/sources'?'article':'tool',topic:'products',category:'Notes & GICs',...page,keywords:url==='/gics'?'equity-linked gic market-linked gic': 'structured notes autocall coupon barrier'}))
 );
 const counts={article:0,chart:0,tool:0};

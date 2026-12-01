@@ -56,6 +56,15 @@ export default {
       url.pathname = url.pathname.slice(0, -1);
       return Response.redirect(url.href, 308);
     }
+    // Meeting pages have one address each, in either language; the query (a shared meeting, a card's numbers) travels with the redirect.
+    const meeting = url.pathname.match(/^((?:\/zh)?)\/(conversations(?:\/[a-z0-9-]+)?|plan|markets|meeting|present|recap|glossary|sources-and-method|analysis|design-system|valuations)(\.html|\/index\.html|\/)?$/);
+    if (meeting) {
+      const page = meeting[2] === 'conversations/index' ? 'conversations' : meeting[2], clean = meeting[1] + '/' + page + (page === 'conversations' ? '/' : '');
+      if (clean !== url.pathname) {
+        url.pathname = clean;
+        return Response.redirect(url.href, 308);
+      }
+    }
     if (url.pathname === '/search/' || url.pathname === '/search.html') {
       url.pathname = '/search';
       return Response.redirect(url.href, 308);

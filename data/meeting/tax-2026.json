@@ -1,0 +1,33 @@
+{
+  "schema": "tickerlantern-tax-year-v1",
+  "readme": "One file per tax year. To move the site to a new year: copy this file, update every figure from the linked official pages, and set `tax_year` in facts.json. Brackets are [upper bound of taxable income (inclusive), rate]; null means no upper bound.",
+  "tax_year": 2026,
+  "jurisdiction": "Canada (federal) and British Columbia",
+  "federal": {
+    "brackets": [[58523, 0.14], [117045, 0.205], [181440, 0.26], [258482, 0.29], [null, 0.33]],
+    "source": "Canada Revenue Agency: Tax rates and income brackets for individuals, current year",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html",
+    "as_of": "2026-11-22"
+  },
+  "bc": {
+    "brackets": [[50363, 0.056], [100728, 0.077], [115648, 0.105], [140430, 0.1229], [190405, 0.147], [265545, 0.168], [null, 0.205]],
+    "source": "Government of British Columbia: B.C. basic personal income tax rates",
+    "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates",
+    "as_of": "2026-11-22",
+    "note": "The 5.60% lowest rate is law for 2026 (Bill 2, Budget Measures Implementation Act, 2026; Royal Assent 16 April 2026)."
+  },
+  "dividends": {
+    "eligible": { "gross_up": 0.38, "federal_credit": 0.150198, "bc_credit": 0.12 },
+    "other": { "gross_up": 0.15, "federal_credit": 0.090301, "bc_credit": 0.0196 },
+    "source": "Canada Revenue Agency lines 12000 and 40425; Government of British Columbia basic personal income tax credits",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12000-taxable-amount-dividends-eligible-other-than-eligible-taxable-canadian-corporations.html",
+    "as_of": "2026-11-22"
+  },
+  "capital_gains_inclusion": {
+    "value": 0.5,
+    "source": "Prime Minister of Canada, 21 March 2025: the proposed increase to the inclusion rate is cancelled",
+    "url": "https://www.pm.gc.ca/en/news/news-releases/2025/03/21/prime-minister-mark-carney-cancels-proposed-capital-gains-tax-increase",
+    "as_of": "2026-11-22"
+  },
+  "stale_after_days": 400
+}

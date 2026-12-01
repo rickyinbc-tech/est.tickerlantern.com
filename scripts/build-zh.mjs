@@ -3,16 +3,22 @@ import { existsSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { studyPages } from '../src/seo.js';
+import { htmlToHant, jsonToHant } from './hant.mjs';
+import { fixDictionary, fixPage, fixJson, knownStrings } from './zh-currency.mjs';
 
 const ORIGIN = 'https://tickerlantern.com';
 const DIST = 'dist';
 const ZH_PAGES = 'src/locales/zh/pages';
 const ZH_DICTS = 'src/locales/zh/dicts';
-// Written by build-planner.mjs from the same bilingual content as the English homepage.
-const PLANNER_ZH = '.build/planner-zh.html';
+// Pages written directly in Traditional Chinese by build-meeting.mjs, from the same bilingual content as their English editions.
+const AUTHORED = '.build/zh';
 const metaPath = 'src/locales/zh/meta.json';
 const meta = existsSync(metaPath) ? JSON.parse(await readFile(metaPath, 'utf8')) : {};
 const revision = (meta.sourceRevision || '').slice(0, 12);
+// Page dictionaries (English string -> stored translation), read once. They also tell the currency correction which "美元" came from a plain "dollar".
+const DICTS = new Map();
+if (existsSync(ZH_DICTS)) for (const entry of await readdir(ZH_DICTS, { withFileTypes: true })) if (entry.isFile() && entry.name.endsWith('.json')) DICTS.set(entry.name.slice(0, -5), JSON.parse(await readFile(join(ZH_DICTS, entry.name), 'utf8')));
+const KNOWN = knownStrings(DICTS.values());
 
 function urlFor(file) {
   const rel = '/' + relative(DIST, file).split('\\').join('/');
@@ -60,17 +66,17 @@ function injectAssets(html, zh) {
 }
 
 function alternateHead(html, enPath, zhPath, zh) {
-  if (html.includes('<link rel="alternate" hreflang="zh-Hans"')) return html;
-  const alternates = `<link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}"><link rel="alternate" hreflang="zh-Hans" href="${ORIGIN}${zhPath}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${enPath}">`;
+  if (html.includes('<link rel="alternate" hreflang="zh-Hant"')) return html;
+  const alternates = `<link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}"><link rel="alternate" hreflang="zh-Hant" href="${ORIGIN}${zhPath}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${enPath}">`;
   const locale = zh
-    ? '<meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US">'
-    : '<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN">';
-  const source = zh && revision ? `<meta name="translation-source" content="${revision}"><meta name="translation-method" content="machine-assisted, terminology-reviewed">` : '';
+    ? '<meta property="og:locale" content="zh_HK"><meta property="og:locale:alternate" content="en_CA">'
+    : '<meta property="og:locale" content="en_CA"><meta property="og:locale:alternate" content="zh_HK">';
+  const source = zh && revision ? `<meta name="translation-source" content="${revision}"><meta name="translation-method" content="machine-assisted, terminology-reviewed; Traditional Chinese by character conversion">` : '';
   return html.replace('</head>', alternates + locale + source + '</head>');
 }
 
 function switcher(href, lang, label, title, menu = false) {
-  const hreflang = lang === 'zh' ? 'zh-Hans' : 'en';
+  const hreflang = lang === 'zh' ? 'zh-Hant' : 'en';
   return `<a class="tl-lang${menu ? ' tl-lang--menu' : ''}" href="${href}" hreflang="${hreflang}" lang="${hreflang}" data-tl-lang="${lang}" title="${title}" data-tl-ignore>${label}</a>`;
 }
 
@@ -134,7 +140,7 @@ function canonical(html, zhPath) {
   return html;
 }
 
-function zhDocument(html, enPath, zhPath, fallback, dict) {
+function zhDocument(html, enPath, zhPath, fallback, dict, authored = false) {
   // The translated homepage is maintained separately from the English build.
   // Match its preview to the English homepage while keeping the library intact.
   if (enPath === '/valuations' && !fallback) {
@@ -152,31 +158,38 @@ function zhDocument(html, enPath, zhPath, fallback, dict) {
       const cards = [...content.matchAll(/<article class="planning-topic">[\s\S]*?<\/article>/g)];
       if (cards.length <= 12) throw new Error('Chinese planning library is missing its guide cards');
       const remaining = cards[12].index;
-      return start + content.slice(0, remaining) + '<details class="planning-more"><summary>查看更多财务规划指南</summary>' + content.slice(remaining) + '</details>' + end;
+      return start + content.slice(0, remaining) + '<details class="planning-more"><summary>查看更多理財規劃指南</summary>' + content.slice(remaining) + '</details>' + end;
     });
     if (html === original) throw new Error('Chinese planning library was not found');
+    // The landing copy is written here in Traditional Chinese to match the English page; the guide list below it is the translated one.
+    const guideCount = (html.match(/<article class="planning-topic">/g) || []).length;
+    const chartCount = Number(((html.match(/<p class="planning-hub-intro">[^<]*?([\d,]{3,})\s*張圖表/) || [])[1] || '').replace(/,/g, '')).toLocaleString('en-CA').replace(/^0$/, '');
+    const swap = (pattern, replacement) => { const next = html.replace(pattern, replacement); if (next === html) throw new Error('Chinese library landing: pattern not found: ' + pattern); html = next; };
+    swap(/<header class="planning-hub-hero">[\s\S]*?<\/header>/, `<header class="ml-page-head"><h1>資料庫</h1><p class="ml-deck">會議背後的延伸閱讀。每篇指南用可以調整的圖表，講解一個理財決定。</p><p class="planning-hub-intro">共${guideCount}篇指南${chartCount ? `、${chartCount}張圖表` : ''}。官方統計數據與假設情景分開標示，每張圖表均附數據表。</p></header>`);
+    swap(/<span\b[^>]*class="planning-topic-number"[^>]*>[^<]*<\/span>/g, '');
+    swap(/(<h2 id="planning-title">)[^<]*(<\/h2>)<p>[^<]*<\/p>/, '$1理財規劃指南$2');
+    swap(/<summary>查看更多理財規劃指南<\/summary>/, `<summary>顯示全部${guideCount}篇指南</summary>`);
+    swap(/<section\b[^>]*class="guide-existing"[^>]*>[\s\S]*?<\/section>/, '<section class="guide-existing" aria-labelledby="existing-title"><h2 id="existing-title">TickerLantern其他內容</h2><div class="guide-tool-grid"><a href="/conversations/">客戶對話卡<span>客戶常問的問題，每題一張清晰圖表，會議中即可使用。</span></a><a href="/glossary">詞彙與常用說法<span>中英對照的淺白解釋。</span></a><a href="/valuations">市場：專業版<span>指數估值，以及增長和股息情景。</span></a><a href="/analysis">研究專區<span>銀行分析、結構性票據和市場掛鈎GIC。供顧問自行準備，不宜在會議屏幕上展示。</span></a></div></section>');
   }
-  if (!html.includes('lang="zh-Hans"')) html = html.replace(/<html lang="en"/, `<html lang="zh-Hans" data-zh-dict="/zh-locales/${dict}.json"${fallback ? ' data-zh-fallback="true"' : ''}`);
+  if (!authored) html = html.replace(/<html lang="en"/, `<html lang="zh-Hant" data-zh-dict="/zh-locales/${dict}.json"${fallback ? ' data-zh-fallback="true"' : ''}`);
   html = canonical(html, zhPath);
   html = rewriteInternal(html);
-  html = injectSwitcher(html, enPath, 'en', 'English', 'Read this page in English');
   html = injectAssets(html, true);
   html = alternateHead(html, enPath, zhPath, true);
-  html = html.replace(/"inLanguage":"en"/g, '"inLanguage":"zh-Hans"');
+  html = html.replace(/"inLanguage":"en"/g, '"inLanguage":"zh-Hant"');
   html = localizeJsonLd(html, zhPath);
   if (fallback) {
     // An untranslated page stays English; its title says so in Chinese ("English page").
-    html = html.replace(/<title>/, '<title>英文页面：');
-    html = html.replace(/<body([^>]*)>/, `<body$1><div class="tl-translation-banner">本页的完整中文译文尚未生成，以下保留英文原文。<a href="${enPath}" hreflang="en" lang="en">Read in English</a></div>`);
+    html = html.replace(/<title>/, '<title>英文頁面：');
+    html = html.replace(/<body([^>]*)>/, `<body$1><div class="tl-translation-banner">本頁尚未有完整的中文譯本，以下保留英文原文。<a href="${enPath}" hreflang="en" lang="en">Read in English</a></div>`);
   }
   // The planner toolkit's Chinese page is generated from bilingual source, not machine translated.
-  const notice = enPath === '/' && !fallback ? '本页中文与英文版由同一份双语内容生成，数字与术语已逐项核对；如有出入，以英文版为准。' : '简体中文为机器翻译，术语与数字已校对。';
-  const note = `<aside class="tl-translation-foot" aria-label="翻译说明"><span>${notice}</span><a href="${enPath}" hreflang="en" lang="en">英文原文</a><a href="mailto:support@tickerlantern.com?subject=Translation%20correction">报告翻译问题</a></aside>`;
+  const notice = authored ? '本頁中英文版由同一份雙語內容編寫，數字與用詞已逐項核對；如有出入，以英文版為準。' : fallback ? '' : '中文版為機器輔助翻譯，再轉換為繁體字，術語與數字已校對。';
+  const note = notice ? `<aside class="tl-translation-foot" aria-label="翻譯說明" data-tl-ignore><span>${notice}</span><a href="${enPath}" hreflang="en" lang="en">英文原文</a><a href="mailto:support@tickerlantern.com?subject=Translation%20correction">報告翻譯問題</a></aside>` : '';
   return html.replace('</body>', note + '</body>');
 }
 
 function englishDocument(html, enPath, zhPath) {
-  html = injectSwitcher(html, zhPath, 'zh', '中文', '阅读简体中文版');
   html = injectAssets(html, false);
   html = alternateHead(html, enPath, zhPath, false);
   return html;
@@ -186,27 +199,30 @@ async function copyRuntime() {
   for (const file of ['locale.css', 'locale-preference.js', 'zh-runtime.js']) {
     await copyFile('src/' + file, 'dist/' + file);
   }
-  if (!existsSync(ZH_DICTS)) return;
+  if (!DICTS.size) return;
   await mkdir('dist/zh-locales', { recursive: true });
-  for (const entry of await readdir(ZH_DICTS, { withFileTypes: true })) {
-    if (entry.isFile() && entry.name.endsWith('.json')) {
-      await copyFile(join(ZH_DICTS, entry.name), join('dist/zh-locales', entry.name));
-    }
-  }
+  // Runtime dictionaries map English strings to Chinese; only the Chinese values are corrected and converted.
+  for (const [name, dict] of DICTS) await writeFile(join('dist/zh-locales', name + '.json'), JSON.stringify(jsonToHant(fixDictionary(dict))));
 }
 
 async function buildSearch() {
   const source = 'src/locales/zh/search-index.json';
   if (!existsSync(source)) return;
   await mkdir('dist/zh', { recursive: true });
-  await writeFile('dist/zh/search-index.json', await readFile(source));
+  const index = jsonToHant(fixJson(JSON.parse(await readFile(source, 'utf8')), KNOWN));
+  // The conversation cards are written in Chinese, so they join the index as they are.
+  if (existsSync('.build/meeting.json')) {
+    const cards = JSON.parse(await readFile('.build/meeting.json', 'utf8')).search.zh, known = new Set(index.documents.map(doc => doc.url));
+    for (const card of cards) if (!known.has(card.url)) { index.documents.push(card); if (index.counts?.[card.type] != null) index.counts[card.type]++; }
+  }
+  await writeFile('dist/zh/search-index.json', JSON.stringify(index));
 }
 
 async function extendSitemap() {
   const path = 'dist/sitemap.xml';
   if (!existsSync(path)) return;
   let xml = await readFile(path, 'utf8');
-  if (!xml.includes('zh-Hans')) {
+  if (!xml.includes('/zh/')) {
     const zh = [];
     for (const match of xml.matchAll(/<loc>https:\/\/tickerlantern\.com(\/[^<]*)<\/loc>/g)) {
       const url = match[1];
@@ -233,19 +249,23 @@ for await (const file of htmlFiles(DIST)) {
   const enPath = urlFor(file);
   const zhPath = zhUrlFor(enPath);
   const source = join(ZH_PAGES, zhRelative(enPath));
+  const own = join(AUTHORED, zhRelative(enPath));
   let zh;
   let fallback = false;
-  if (enPath === '/' && existsSync(PLANNER_ZH)) {
-    zh = await readFile(PLANNER_ZH, 'utf8');
+  let authored = false;
+  if (existsSync(own)) {
+    zh = await readFile(own, 'utf8');
+    authored = true;
   } else if (existsSync(source)) {
-    zh = await readFile(source, 'utf8');
+    // Translated pages are stored in Simplified Chinese and converted here.
+    zh = htmlToHant(fixPage(await readFile(source, 'utf8'), knownStrings([DICTS.get(dictKey(enPath))]), KNOWN));
   } else {
     zh = await readFile(file, 'utf8');
     fallback = true;
   }
   const target = join(DIST, 'zh', zhRelative(enPath));
   await mkdir(dirname(target), { recursive: true });
-  await writeFile(target, zhDocument(zh, enPath, zhPath, fallback, dictKey(enPath)));
+  await writeFile(target, zhDocument(zh, enPath, zhPath, fallback, dictKey(enPath), authored));
   const english = await readFile(file, 'utf8');
   await writeFile(file, englishDocument(english, enPath, zhPath));
 }

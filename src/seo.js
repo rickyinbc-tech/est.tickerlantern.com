@@ -10,7 +10,7 @@ export const studyPages = {
   '/methodology': {title:'Structured Note Research Methodology', description:'Read how TickerLantern models contractual cash flows, real-world scenarios, historical index samples and the limits of conditional probability estimates.'},
   '/sources': {title:'Structured Note Sources & Research Coverage', description:'Review official-source references, dated research coverage, model limitations and the separation between independent study results and issuer documents.'}
 };
-export const footer = '<nav class="tl-seo-footer" aria-label="Research information"><a href="/about">About TickerLantern</a><a href="/editorial-policy">Research &amp; corrections policy</a><a href="/research/">Financial planning guides</a><a href="mailto:support@tickerlantern.com">Contact</a></nav>';
+export const footer = '<nav class="tl-seo-footer" aria-label="Research information"><a href="/about">About TickerLantern</a><a href="/editorial-policy">Research &amp; corrections policy</a><a href="/">Conversations</a><a href="/research/">Library</a><a href="/analysis">Research desk</a><a href="mailto:support@tickerlantern.com">Contact</a></nav>';
 export function schema({title, description, path, article = false, published, modified, collection = false}) {
   const url=origin+path;
   const publisher={'@id':origin+'/#organization'};

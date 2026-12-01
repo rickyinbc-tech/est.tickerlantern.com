@@ -1,0 +1,487 @@
+{
+  "schema": "tickerlantern-meeting-facts-v1",
+  "readme": "Every figure the conversation cards quote. Edit a value here, update its as_of date, then run `npm run build`. Schema per fact: label (en, zh), value, unit, unit_zh, source, url, as_of (date the source was read, YYYY-MM-DD), optional year, note, note_zh and stale_after_days.",
+  "tax_year": 2026,
+  "reviewed": "2026-11-30",
+  "facts": {
+    "tfsa_limit": {
+      "label": {
+        "en": "TFSA annual dollar limit",
+        "zh": "TFSA每年供款限額"
+      },
+      "value": 7000,
+      "unit": "CAD per year",
+      "unit_zh": "加元，每年",
+      "year": 2026,
+      "source": "Canada Revenue Agency: MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 400
+    },
+    "tfsa_limit_next": {
+      "label": {
+        "en": "TFSA annual dollar limit, following year",
+        "zh": "下一年度TFSA供款限額"
+      },
+      "value": 7500,
+      "unit": "CAD per year",
+      "unit_zh": "加元，每年",
+      "year": 2027,
+      "source": "Canada Revenue Agency: Indexation adjustment for personal income tax and benefit amounts",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 400,
+      "note": "Published on 26 November 2026 with a 2.6% indexation increase for 2027. The limit moves in steps of $500.",
+      "note_zh": "2026年11月26日公布，2027年的指數調整幅度為2.6%。限額以$500為單位調整。"
+    },
+    "rrsp_limit": {
+      "label": {
+        "en": "RRSP dollar limit",
+        "zh": "RRSP供款上限"
+      },
+      "value": 33810,
+      "unit": "CAD",
+      "unit_zh": "加元",
+      "year": 2026,
+      "source": "Canada Revenue Agency: MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 400,
+      "note": "18% of the previous year's earned income, up to this dollar limit.",
+      "note_zh": "上年度勞動收入的18%，以此金額為上限。"
+    },
+    "rrsp_limit_next": {
+      "label": {
+        "en": "RRSP dollar limit, following year",
+        "zh": "下一年度RRSP供款上限"
+      },
+      "value": 35390,
+      "unit": "CAD",
+      "unit_zh": "加元",
+      "year": 2027,
+      "source": "Canada Revenue Agency: What's new, savings and pension plan administration (30 October 2025)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/whats-new.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 400
+    },
+    "rrsp_rate": {
+      "label": {
+        "en": "RRSP contribution rate",
+        "zh": "RRSP供款比率"
+      },
+      "value": 0.18,
+      "unit": "share of earned income",
+      "unit_zh": "佔勞動收入的比例",
+      "source": "Canada Revenue Agency: MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 800
+    },
+    "fhsa_annual": {
+      "label": {
+        "en": "FHSA annual limit",
+        "zh": "FHSA每年供款限額"
+      },
+      "value": 8000,
+      "unit": "CAD per year",
+      "unit_zh": "加元，每年",
+      "source": "Canada Revenue Agency: First Home Savings Account",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400
+    },
+    "fhsa_lifetime": {
+      "label": {
+        "en": "FHSA lifetime limit",
+        "zh": "FHSA終身供款限額"
+      },
+      "value": 40000,
+      "unit": "CAD",
+      "unit_zh": "加元",
+      "source": "Canada Revenue Agency: First Home Savings Account",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400
+    },
+    "hbp_limit": {
+      "label": {
+        "en": "Home Buyers’ Plan withdrawal limit",
+        "zh": "置業者計劃（HBP）提款上限"
+      },
+      "value": 60000,
+      "unit": "CAD",
+      "unit_zh": "加元",
+      "source": "Canada Revenue Agency: What is the Home Buyers' Plan",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400
+    },
+    "down_payment_tier1_rate": {
+      "label": {
+        "en": "Minimum down payment, first tier",
+        "zh": "最低首期：第一級"
+      },
+      "value": 0.05,
+      "unit": "share of the first CAD 500,000",
+      "unit_zh": "佔樓價首500,000加元的比例",
+      "source": "Financial Consumer Agency of Canada: How much you need for a down payment",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400
+    },
+    "down_payment_tier1_cap": {
+      "label": {
+        "en": "First tier ends at",
+        "zh": "第一級的樓價上限"
+      },
+      "value": 500000,
+      "unit": "CAD",
+      "unit_zh": "加元",
+      "source": "Financial Consumer Agency of Canada: How much you need for a down payment",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400
+    },
+    "down_payment_tier2_rate": {
+      "label": {
+        "en": "Minimum down payment, second tier",
+        "zh": "最低首期：第二級"
+      },
+      "value": 0.1,
+      "unit": "share of the price above CAD 500,000",
+      "unit_zh": "佔樓價超過500,000加元部分的比例",
+      "source": "Financial Consumer Agency of Canada: How much you need for a down payment",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400
+    },
+    "down_payment_full_price": {
+      "label": {
+        "en": "Price at which 20% down applies",
+        "zh": "須付兩成首期的樓價"
+      },
+      "value": 1500000,
+      "unit": "CAD",
+      "unit_zh": "加元",
+      "source": "Financial Consumer Agency of Canada: How much you need for a down payment",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400,
+      "note": "At this price or more the minimum down payment is 20%.",
+      "note_zh": "樓價達到或超過此數，最低首期為20%。"
+    },
+    "down_payment_full_rate": {
+      "label": {
+        "en": "Minimum down payment at that price",
+        "zh": "該樓價的最低首期"
+      },
+      "value": 0.2,
+      "unit": "share of the price",
+      "unit_zh": "佔樓價的比例",
+      "source": "Financial Consumer Agency of Canada: How much you need for a down payment",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400
+    },
+    "cesg_rate": {
+      "label": {
+        "en": "Canada Education Savings Grant rate",
+        "zh": "加拿大教育儲蓄補助金（CESG）比率"
+      },
+      "value": 0.2,
+      "unit": "share of contributions",
+      "unit_zh": "佔供款的比例",
+      "source": "Government of Canada: How much money benefits could add to the RESP",
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 400
+    },
+    "cesg_contribution_cap": {
+      "label": {
+        "en": "Contributions that earn the grant",
+        "zh": "可獲補助金的供款額"
+      },
+      "value": 2500,
+      "unit": "CAD of contributions per year",
+      "unit_zh": "加元供款，每年",
+      "source": "Government of Canada: How much money benefits could add to the RESP",
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 400
+    },
+    "cesg_lifetime": {
+      "label": {
+        "en": "Grant lifetime limit",
+        "zh": "補助金終身上限"
+      },
+      "value": 7200,
+      "unit": "CAD",
+      "unit_zh": "加元",
+      "source": "Government of Canada: How much money benefits could add to the RESP",
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 400
+    },
+    "resp_lifetime_contribution": {
+      "label": {
+        "en": "RESP lifetime contribution limit",
+        "zh": "RESP終身供款上限"
+      },
+      "value": 50000,
+      "unit": "CAD per beneficiary",
+      "unit_zh": "加元，每名受益人",
+      "source": "Canada Revenue Agency: Registered education savings plan contributions",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/resp-contributions.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400
+    },
+    "cpp_max_65": {
+      "label": {
+        "en": "CPP maximum pension at 65",
+        "zh": "CPP 65歲最高退休金"
+      },
+      "value": 1507.65,
+      "unit": "CAD per month",
+      "unit_zh": "加元，每月",
+      "year": 2026,
+      "source": "Government of Canada: Canada Pension Plan pensions and benefits monthly amounts",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 400,
+      "note": "Maximum retirement pension for a new recipient at age 65, January 2026.",
+      "note_zh": "2026年1月起在65歲開始領取的新領取人的最高退休金。"
+    },
+    "cpp_average_65": {
+      "label": {
+        "en": "CPP average pension at 65",
+        "zh": "CPP 65歲平均退休金"
+      },
+      "value": 858.34,
+      "unit": "CAD per month",
+      "unit_zh": "加元，每月",
+      "year": 2026,
+      "source": "Government of Canada: CPP retirement pension, monthly amounts (average amount for new beneficiaries at 65, July 2026)",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 120,
+      "note": "Average monthly amount for new beneficiaries at age 65, as published for July 2026.",
+      "note_zh": "2026年7月公布的65歲新領取人平均每月金額。"
+    },
+    "cpp_early_reduction": {
+      "label": {
+        "en": "CPP reduction for starting early",
+        "zh": "CPP提早領取的扣減"
+      },
+      "value": 0.006,
+      "unit": "per month before age 65",
+      "unit_zh": "65歲前每提早一個月",
+      "source": "Government of Canada: CPP retirement pension, when to start",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/when-start.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 800
+    },
+    "cpp_late_increase": {
+      "label": {
+        "en": "CPP increase for starting late",
+        "zh": "CPP延遲領取的增幅"
+      },
+      "value": 0.007,
+      "unit": "per month after age 65, to age 70",
+      "unit_zh": "65歲後每延遲一個月，至70歲為止",
+      "source": "Government of Canada: CPP retirement pension, when to start",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/when-start.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 800
+    },
+    "oas_65_74": {
+      "label": {
+        "en": "Old Age Security, ages 65 to 74",
+        "zh": "老年保障金（OAS），65至74歲"
+      },
+      "value": 762.5,
+      "unit": "CAD per month",
+      "unit_zh": "加元，每月",
+      "year": 2026,
+      "source": "Employment and Social Development Canada: maximum benefit amounts, Old Age Security, October to December 2026",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2026-quarterly-october-december.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 100
+    },
+    "oas_75_plus": {
+      "label": {
+        "en": "Old Age Security, age 75 and over",
+        "zh": "老年保障金（OAS），75歲及以上"
+      },
+      "value": 838.75,
+      "unit": "CAD per month",
+      "unit_zh": "加元，每月",
+      "year": 2026,
+      "source": "Employment and Social Development Canada: maximum benefit amounts, Old Age Security, October to December 2026",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2026-quarterly-october-december.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 100
+    },
+    "oas_deferral_increase": {
+      "label": {
+        "en": "OAS increase for starting late",
+        "zh": "OAS延遲領取的增幅"
+      },
+      "value": 0.006,
+      "unit": "per month after age 65, to age 70",
+      "unit_zh": "65歲後每延遲一個月，至70歲為止",
+      "source": "Government of Canada: How much Old Age Security you could receive",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/benefit-amount.html",
+      "as_of": "2026-11-22",
+      "stale_after_days": 800
+    },
+    "rrif_factors": {
+      "label": {
+        "en": "RRIF minimum withdrawal factors",
+        "zh": "RRIF最低提款比率"
+      },
+      "value": {
+        "71": 0.0528,
+        "72": 0.054,
+        "73": 0.0553,
+        "74": 0.0567,
+        "75": 0.0582,
+        "76": 0.0598,
+        "77": 0.0617,
+        "78": 0.0636,
+        "79": 0.0658,
+        "80": 0.0682,
+        "81": 0.0708,
+        "82": 0.0738,
+        "83": 0.0771,
+        "84": 0.0808,
+        "85": 0.0851,
+        "86": 0.0899,
+        "87": 0.0955,
+        "88": 0.1021,
+        "89": 0.1099,
+        "90": 0.1192,
+        "91": 0.1306,
+        "92": 0.1449,
+        "93": 0.1634,
+        "94": 0.1879,
+        "95": 0.2
+      },
+      "unit": "share of the 1 January value, by age at the start of the year",
+      "unit_zh": "佔1月1日價值的比例，按年初年齡",
+      "source": "Canada Revenue Agency: Chart, prescribed factors",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/completing-slips-summaries/t4rsp-t4rif-information-returns/payments/chart-prescribed-factors.html",
+      "as_of": "2026-11-30",
+      "stale_after_days": 800,
+      "note": "Under 71 the factor is 1 ÷ (90 − age). Age 95 and over is 20%.",
+      "note_zh": "71歲以下的比率為1÷（90−年齡）。95歲及以上為20%。"
+    },
+    "cdic_limit": {
+      "label": {
+        "en": "CDIC deposit insurance limit",
+        "zh": "加拿大存款保險公司（CDIC）保障上限"
+      },
+      "value": 100000,
+      "unit": "CAD per insured category, per member institution",
+      "unit_zh": "加元，每個受保類別、每間成員機構",
+      "source": "Canada Deposit Insurance Corporation: What's covered",
+      "url": "https://www.cdic.ca/your-coverage/whats-covered/",
+      "as_of": "2026-11-22",
+      "stale_after_days": 400
+    },
+    "bc_probate_free": {
+      "label": {
+        "en": "BC probate fee: no fee up to",
+        "zh": "卑詩省遺囑認證費：免費額"
+      },
+      "value": 25000,
+      "unit": "CAD of estate value",
+      "unit_zh": "加元遺產價值",
+      "source": "British Columbia: Probate Fee Act, SBC 1999, c. 4",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99004_01",
+      "as_of": "2026-11-30",
+      "stale_after_days": 800
+    },
+    "bc_probate_mid_rate": {
+      "label": {
+        "en": "BC probate fee, middle band",
+        "zh": "卑詩省遺囑認證費：中段"
+      },
+      "value": 0.006,
+      "unit": "of estate value from CAD 25,000 to CAD 50,000",
+      "unit_zh": "遺產價值25,000至50,000加元的部分",
+      "source": "British Columbia: Probate Fee Act, SBC 1999, c. 4",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99004_01",
+      "as_of": "2026-11-30",
+      "stale_after_days": 800
+    },
+    "bc_probate_top_rate": {
+      "label": {
+        "en": "BC probate fee, top band",
+        "zh": "卑詩省遺囑認證費：最高段"
+      },
+      "value": 0.014,
+      "unit": "of estate value above CAD 50,000",
+      "unit_zh": "遺產價值超過50,000加元的部分",
+      "source": "British Columbia: Probate Fee Act, SBC 1999, c. 4",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99004_01",
+      "as_of": "2026-11-30",
+      "stale_after_days": 800
+    },
+    "inflation_target": {
+      "label": {
+        "en": "Bank of Canada inflation target",
+        "zh": "加拿大銀行通脹目標"
+      },
+      "value": 0.02,
+      "unit": "a year, midpoint of a 1% to 3% range",
+      "unit_zh": "每年，1%至3%範圍的中間點",
+      "source": "Bank of Canada: Inflation-control target",
+      "url": "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/",
+      "as_of": "2026-11-22",
+      "stale_after_days": 800
+    }
+  },
+  "datasets": {
+    "cpi_annual": {
+      "label": "Consumer Price Index, annual average, all-items, Canada and British Columbia, 1990 to 2025",
+      "label_zh": "消費物價指數，年度平均，所有項目，加拿大及卑詩省，1990至2025年",
+      "source": "Statistics Canada, Table 18-10-0005-01",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501",
+      "as_of": "2026-11-21",
+      "stale_after_days": 430
+    },
+    "tsx_monthly": {
+      "label": "S&P/TSX Composite Index, month-end closes, January 1956 to September 2023 (price only, dividends not included)",
+      "label_zh": "S&P/TSX綜合指數，月底收市價，1956年1月至2023年9月（只計價格，不包括股息）",
+      "source": "Statistics Canada, Table 10-10-0125-01",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010012501",
+      "as_of": "2026-10-27",
+      "stale_after_days": 0,
+      "note": "The published series ends in September 2023, so it does not go stale."
+    },
+    "tbill_monthly": {
+      "label": "Treasury bill auction average yields, 3 month, January 1956 to September 2023",
+      "label_zh": "3個月期國庫券拍賣平均孳息率，1956年1月至2023年9月",
+      "source": "Statistics Canada, Table 10-10-0122-01",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010012201",
+      "as_of": "2026-10-27",
+      "stale_after_days": 0
+    },
+    "cpi_monthly": {
+      "label": "Consumer Price Index, monthly, all-items, Canada",
+      "label_zh": "消費物價指數，每月，所有項目，加拿大",
+      "source": "Statistics Canada, Table 18-10-0004-01",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+      "as_of": "2026-10-27",
+      "stale_after_days": 0
+    },
+    "index_valuations": {
+      "label": "Forward price-to-earnings ratios and ten-year averages for 21 benchmarks",
+      "label_zh": "21個基準指數的預測市盈率及十年平均值",
+      "source": "Publisher factsheets and reports listed on the Valuations page",
+      "url": "https://tickerlantern.com/valuations",
+      "as_of": "feed",
+      "stale_after_days": 45
+    }
+  }
+}

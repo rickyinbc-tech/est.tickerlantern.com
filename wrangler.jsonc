@@ -11,5 +11,11 @@
     { "pattern": "est.tickerlantern.com", "custom_domain": true }
   ],
   "workers_dev": false,
-  "services": [{ "binding": "NOTES_RESEARCH", "service": "tickerlantern-notes" }]
+  "services": [{ "binding": "NOTES_RESEARCH", "service": "tickerlantern-notes" }],
+  // Worker Previews (pull request branches built by Cloudflare Workers Builds) do not inherit the settings above,
+  // so the one binding the site needs is repeated here. A Preview's service binding calls the production notes Worker.
+  // The static assets setting above applies to Previews as well. Production deploys ignore this block.
+  "previews": {
+    "services": [{ "binding": "NOTES_RESEARCH", "service": "tickerlantern-notes" }]
+  }
 }

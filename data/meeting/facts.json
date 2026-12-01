@@ -16,9 +16,23 @@
       "source": "Canada Revenue Agency: MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE",
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
       "as_of": "2026-11-30",
+      "stale_after_days": 400
+    },
+    "tfsa_limit_next": {
+      "label": {
+        "en": "TFSA annual dollar limit, following year",
+        "zh": "下一年度TFSA供款限額"
+      },
+      "value": 7500,
+      "unit": "CAD per year",
+      "unit_zh": "加元，每年",
+      "year": 2027,
+      "source": "Canada Revenue Agency: Indexation adjustment for personal income tax and benefit amounts",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "as_of": "2026-11-30",
       "stale_after_days": 400,
-      "note": "The 2027 TFSA limit had not been published on this page when it was read.",
-      "note_zh": "查閱時，本頁尚未公布2027年的TFSA限額。"
+      "note": "Published on 26 November 2026 with a 2.6% indexation increase for 2027. The limit moves in steps of $500.",
+      "note_zh": "2026年11月26日公布，2027年的指數調整幅度為2.6%。限額以$500為單位調整。"
     },
     "rrsp_limit": {
       "label": {
@@ -246,10 +260,12 @@
       "unit": "CAD per month",
       "unit_zh": "加元，每月",
       "year": 2026,
-      "source": "Government of Canada: Canada Pension Plan retirement pension (average amount for new beneficiaries, October to December 2026)",
-      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp.html",
+      "source": "Government of Canada: CPP retirement pension, monthly amounts (average amount for new beneficiaries at 65, July 2026)",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html",
       "as_of": "2026-11-30",
-      "stale_after_days": 120
+      "stale_after_days": 120,
+      "note": "Average monthly amount for new beneficiaries at age 65, as published for July 2026.",
+      "note_zh": "2026年7月公布的65歲新領取人平均每月金額。"
     },
     "cpp_early_reduction": {
       "label": {

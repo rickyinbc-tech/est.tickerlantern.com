@@ -16,7 +16,7 @@ test('every published figure has a source, a date and both languages', async () 
   const json = JSON.parse(await readFile('data/meeting/facts.json', 'utf8'));
   assert.equal(json.schema, 'tickerlantern-meeting-facts-v1');
   assert.match(json.reviewed, /^\d{4}-\d{2}-\d{2}$/);
-  assert.ok(Object.keys(json.facts).length >= 29);
+  assert.ok(Object.keys(json.facts).length >= 30);
   for (const [key, fact] of Object.entries(json.facts)) {
     assert.ok(fact.value != null, key);
     assert.ok(fact.unit && fact.unit_zh && fact.label.en && /[一-鿿]/.test(fact.label.zh), key);
@@ -35,7 +35,7 @@ test('every published figure has a source, a date and both languages', async () 
 
 test('figures agree with the official amounts they were read from', () => {
   // Registered-plan limits for 2026 (CRA) and CESG (Government of Canada).
-  assert.equal(F.tfsa_limit, 7000); assert.equal(F.rrsp_limit, 33810); assert.equal(F.rrsp_limit_next, 35390); assert.equal(F.rrsp_rate, 0.18);
+  assert.equal(F.tfsa_limit, 7000); assert.equal(F.tfsa_limit_next, 7500); assert.equal(F.rrsp_limit, 33810); assert.equal(F.rrsp_limit_next, 35390); assert.equal(F.rrsp_rate, 0.18);
   assert.equal(F.fhsa_annual, 8000); assert.equal(F.fhsa_lifetime, 40000); assert.equal(F.fhsa_lifetime, 5 * F.fhsa_annual); assert.equal(F.hbp_limit, 60000);
   assert.equal(F.cesg_rate * F.cesg_contribution_cap, 500); assert.equal(F.cesg_lifetime, 7200); assert.equal(F.resp_lifetime_contribution, 50000);
   // Starting CPP at 60 costs 36%, starting at 70 adds 42%; OAS deferred to 70 adds 36%.

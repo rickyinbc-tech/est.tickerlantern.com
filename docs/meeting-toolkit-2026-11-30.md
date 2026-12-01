@@ -116,7 +116,7 @@ New pages have one address each: `/plan/` and `/plan.html` redirect to `/plan`, 
 
 These need the owner's decision or a later check. None blocks use.
 
-1. **2027 TFSA limit.** Not on the Canada Revenue Agency limits page when read on 30 November 2026. The site shows the 2026 limit and says so.
+1. **January 2027 update.** The Canada Revenue Agency has published the 2027 amounts (2.6% indexation: TFSA limit $7,500, federal brackets starting at $60,044, $120,088, $186,157 and $265,203). The accounts card already quotes the 2027 TFSA and RRSP limits. The tax tables stay on 2026 until `tax-2027.json` is added in January.
 2. **S&P/TSX history ends in September 2023.** That is where the Statistics Canada series stops. History cards say so. A licensed total-return series would remove the need for the assumed 2.5% dividend.
 3. **No US or global stock history.** Only Canadian stocks have a public, redistributable long series in the repository. The asset-class card therefore uses stated assumptions, labelled Hypothetical, not history.
 4. **Market valuation feed is stale** (published 8 November 2026) until the refresh workflow runs on `main` again.
@@ -127,4 +127,27 @@ These need the owner's decision or a later check. None blocks use.
 9. **Structured-note pages are a separate application.** They keep their own page design and are still in Simplified Chinese under `/zh/`. This site now relabels that application's header links to the current sections (Conversations, Markets, Library, Research desk) and styles its search link, but a matching redesign needs a change in that application's own repository.
 10. **Compliance review.** The cards are written as general education and avoid naming products, but the employer's own review of anything shown to clients is the owner's call.
 
-Verification of the official figures on this date is recorded in the next section.
+## Independent check of the figures (30 November 2026)
+
+A second reviewer, who had not seen how the numbers were produced, checked every published figure against the official page and recomputed fourteen worked examples from the stated rules with separate code.
+
+| Checked | Result |
+|---|---|
+| TFSA, RRSP, FHSA, Home Buyers' Plan limits; RESP grant and contribution limit | Match the Canada Revenue Agency pages. |
+| RRIF minimum factors, every age from 71 to 95 | All 25 match the CRA chart ("All other RRIFs" column) and Budget 2015. |
+| CPP maximum, early and late adjustments; OAS amounts for October to December 2026 and deferral | Match. |
+| Minimum down payment, CDIC limit, BC probate fee, inflation target | Match (FCAC, CDIC, BC Probate Fee Act, Bank of Canada). |
+| Federal and BC brackets for 2026, including BC's 5.60% lowest rate | Match canada.ca and gov.bc.ca. |
+| BC dividend credits; capital gains inclusion at one half | Match. |
+| Fourteen worked examples (GIC after tax, monthly saving, cost of waiting, fees, TFSA or RRSP, RESP, CPP timing, retirement projection, how long money lasts, down payment, probate, estate, sequence of returns, first-home saving) | All reproduce; differences are rounding only. |
+
+Two things were corrected as a result:
+
+1. The CPP average for new recipients ($858.34) was labelled October to December 2026. The official pages date it July 2026. Label and source corrected.
+2. The site said the 2027 TFSA limit had not been published. The CRA published it on 26 November 2026: $7,500. It is now recorded with its source and shown on the accounts card.
+
+Noted, not changed:
+
+- The federal dividend gross-up and credit rates come from CRA pages not yet labelled for 2026. They are unchanged since 2019 and agree with a published 2026 rate table. The method page says so.
+- BC probate figures are the probate fee only. A court filing fee (reported as $200 for estates over $25,000) is separate; the card says "plus a court filing fee".
+- The TFSA or RRSP card applies one marginal rate to the withdrawal. At the default $50,000 of retirement income the 19.6% rate holds only up to $50,363, the top of BC's first bracket. The card states the one-rate assumption.

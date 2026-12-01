@@ -7,16 +7,61 @@ Audited 23 October 2026 · `tickerlantern-forward-timing-v2`.
 The website compares 21 exact benchmarks and always models ten holding years. It supports conditional scenario exploration, not an underwritten point forecast or a uniform return ranking. Source observations retain their dates, definitions and freshness warnings.
 
 
-## Planner conversation toolkit at / (21 November 2026)
+## Meeting toolkit (30 November 2026)
 
-The homepage is a conversation toolkit for Canadian and BC planners: inflation, compounding, monthly plans, volatility and recovery, a hypothetical balanced-fund example, diversification, fees, mutual-fund basics, and accounts and BC 2026 tax. The index valuation workbench moved unchanged to `/valuations`; old `/#indices`-style bookmarks are forwarded by `src/planner.js`.
+The site is now built for the meeting first. An advisor taps the question the client just asked and gets one clear chart, in English or Traditional Chinese, with speaking notes one tap away. Full notes: [docs/meeting-toolkit-2026-11-30.md](docs/meeting-toolkit-2026-11-30.md).
 
-- Calculations: `src/planner-math.js` (pinned by `tests/planner-math.test.mjs`, including KPMG's 2026 BC top rates).
-- Figures: `src/planner-sections.js` renders chart SVG, summaries and tables; the build pre-renders them and the browser re-renders on input. Charts: `src/planner-charts.js`. Strings: `src/planner-strings.js`.
-- Page: `scripts/build-planner.mjs`, which holds the numbered source list. Every citation must resolve (`tests/planner-page.test.mjs`).
-- Balanced-fund example: section 05 uses an invented, clearly labelled return sequence (`FIGURES.hypoReturns.returns`). The page shows no real fund's name, data or performance; a test forbids it.
-- Navigation: `src/site-navigation.js` replaces each page's legacy "Indices" link with Planner toolkit and Valuations, applied in `scripts/build-navigation.mjs` (static pages) and in the worker (notes pages).
-- Chinese: the toolkit is English-only until a reviewed translation exists. `/zh/` shows the English page under the untranslated-page banner (`lang="en"`, `data-tl-ignore`); the existing Chinese valuation translation moved to `/zh/valuations`.
+| Where | What it is |
+|---|---|
+| `/` | "What did your client just ask?" Every question is one tap from here. |
+| `/conversations/<card>` | 26 conversation cards: question, one chart, up to three controls, a takeaway that updates, the numbers, assumptions and dated sources. Advisor notes open in Advisor view only. |
+| `/plan`, `/markets` | The calculation cards, and a calm look at valuations. `/valuations` is the Pro view (the index workbench). |
+| `/meeting`, `/present`, `/recap` | Agenda builder with seven playlists, full-screen Present mode, and a one-page recap with a QR code. |
+| `/glossary`, `/sources-and-method` | 83 terms in English, Chinese and spoken Cantonese; every figure with its source and date. |
+| `/research/` | The Library: the 364 guides, with filters for topic, life stage and account. |
+| `/analysis` | Research desk (banks, structured notes, market-linked GICs). Never offered in Present mode. |
+
+### Run
+
+```
+npm run build        # writes dist/ (about 15 seconds)
+npm test             # 1,950+ checks, no browser needed
+npm run preview      # serves dist/ on http://127.0.0.1:8764
+node tests/browser_meeting.mjs http://127.0.0.1:8764   # optional: real-browser checks (needs Playwright)
+python3 -m unittest discover -s tests -p "test_*.py"
+```
+
+`dist/` is committed. Rebuild and commit it with every change, because the deploy workflow tests before it builds.
+
+### Deploy
+
+The site is the Cloudflare Worker `tickerlantern-est` (`wrangler.jsonc`). Either:
+
+1. On the Mac that is signed in to Cloudflare: `git pull --ff-only && npx wrangler deploy`, or
+2. Add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` once (GitHub → Settings → Secrets and variables → Actions). After that every push to `main` deploys itself (`.github/workflows/deploy.yml`). Without the secrets that workflow skips quietly and the live site does not change.
+
+### Update the figures each year
+
+Every number a card quotes lives in two files. Nothing is typed into page code.
+
+1. `data/meeting/facts.json`: limits and benefit amounts (TFSA, RRSP, FHSA, RESP grant, CPP, OAS, RRIF factors, CDIC, down payment, BC probate). Change `value`, set `as_of` to the day you read the source, and set `reviewed` at the top.
+2. `data/meeting/tax-2026.json`: federal and BC brackets, dividend credits and the capital gains inclusion rate. For a new year copy it to `tax-2027.json`, update it, and set `tax_year` in `facts.json` to 2027 (the build picks the tax file by that year). `tests/meeting-models.test.mjs` pins the year and the brackets, so update it in the same change.
+3. `npm run build && npm test`. The build stops if a figure has no source, link or date. A figure older than its `stale_after_days` shows a visible "May be out of date" flag on every card that uses it, so a missed update is seen rather than hidden.
+
+OAS changes every quarter (January, April, July, October). CPP and the tax tables change each January. The TFSA limit for the next year is usually announced in November.
+
+### Where things are
+
+- Cards: `src/meet/cards-a.js`, `src/meet/cards-b.js` (chart, takeaway and table for any inputs) and `src/meet/content.js` (question, chapter, advisor notes, sources, further reading; English and Chinese side by side). Calculations: `src/meet/models.js`. Charts: `src/meet/charts.js`. Formatting: `src/meet/format.js`.
+- Pages: `scripts/build-meeting.mjs`. Header and footer for every page: `src/site-navigation.js`, applied by `scripts/build-shell.mjs`. Design tokens: `src/site-theme.css` and `/design-system`.
+- Browser code: `src/meet/app.js` (cards, home, builder), `present.js`, `recap.js`. Offline: `src/sw.js`.
+- Chinese: the meeting pages are written in Traditional Chinese in the source. The Library's stored translation is converted to Traditional characters at build (`scripts/hant.mjs`) and its wrongly translated dollar amounts are corrected (`scripts/zh-currency.mjs`). `/zh/` addresses did not change.
+- Tests: `tests/meeting-models.test.mjs` (every calculation rebuilt from its formula), `meeting-cards.test.mjs`, `meeting-pages.test.mjs`, `zh-edition.test.mjs`, `tests/test_planner_independent.py`.
+- Old addresses: `data/redirects.json`. Every earlier address still answers.
+
+### Rules the cards keep
+
+Education, not advice. No fund, bank or fund company is named on a meeting page (a test enforces it). Every chart is labelled Historical data, Published data, Illustration from history, Hypothetical or Current rules. Every figure carries its source and date. Nothing typed into a card leaves the browser; a shared link or QR code holds only card names and changed numbers.
 
 ## Ten-year holding period (8 November 2026)
 

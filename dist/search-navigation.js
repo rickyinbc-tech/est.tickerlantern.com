@@ -1,6 +1,6 @@
 export const searchLink='<a class="tl-search-link" href="/search" aria-label="Search articles, charts and tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a>';
 // Chinese study pages (/zh/notes, /zh/gics, …) get the Chinese search entry.
-export const zhSearchLink=searchLink.replace('href="/search"','href="/zh/search"').replace('Search articles, charts and tools','搜索文章、图表和工具').replace('<span>Search</span>','<span>搜索</span>');
+export const zhSearchLink=searchLink.replace('href="/search"','href="/zh/search"').replace('Search articles, charts and tools','搜尋文章、圖表和工具').replace('<span>Search</span>','<span>搜尋</span>');
 export const searchAssets='<link rel="stylesheet" href="/search.css"><script type="module" src="/search-shortcut.js"></script>';
 export function addSearchNavigation(html) {
   if(html.includes('class="tl-search-link"'))return html;

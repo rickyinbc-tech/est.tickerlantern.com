@@ -127,6 +127,8 @@ export function createSearch(documents) {
       // Weak matches to one word in a long question should not swamp the useful results.
       if(coverage<Math.max(1,Math.ceil(expanded.length*.6)))score=0;
       score*=coverage/expanded.length;
+      // A conversation card answers the question in one chart, so it leads the guides that match equally well.
+      if(score>0&&/^\/(?:zh\/)?conversations\//.test(doc.url))score=score*1.35+5;
       return {doc,score};
     }).filter(x=>x.score>0&&(topic==='all'||x.doc.topic===topic));
     matches.sort((a,b)=>b.score-a.score||(a.doc.type===b.doc.type?0:a.doc.type==='article'?-1:1)||a.doc.title.localeCompare(b.doc.title));

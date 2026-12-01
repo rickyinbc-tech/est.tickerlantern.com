@@ -76,7 +76,9 @@ test('search is visible on mobile navigation, homepage and generated pages; quer
   const home=await readFile('dist/index.html','utf8');
   assert.ok(home.includes('form action="/search" role="search"'));
   assert.equal((home.match(/class="tl-search-link"/g)||[]).length,1);
-  assert.ok(home.indexOf('class="tl-search-link"')<home.indexOf('tl-nav--desktop'));
+  // One header for every screen size: the search link sits in the tools beside the four sections.
+  assert.ok(home.indexOf('class="tl-nav"')<home.indexOf('class="tl-search-link"'));
+  assert.ok(home.indexOf('class="tl-search-link"')<home.indexOf('class="tl-present"'));
   assert.equal(addSearchNavigation(home),home);
   const html=await readFile('dist/search.html','utf8');
   assert.match(html,/noindex,follow/);

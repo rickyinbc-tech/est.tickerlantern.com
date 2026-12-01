@@ -64,7 +64,16 @@ def url_for(path: str) -> str:
     return rel[:-5]
 
 
+def authored_pages() -> set[str]:
+    """Pages the build writes in both languages (the meeting pages). They are never machine translated."""
+    listing = ROOT / ".build/meeting.json"
+    if not listing.exists():
+        return set()
+    return set(json.loads(listing.read_text(encoding="utf-8"))["pages"]["zh"])
+
+
 def page_files():
+    authored = authored_pages()
     for root, dirs, files in os.walk(DIST):
         # The generated Chinese tree is an output, never a translation source.
         dirs[:] = [name for name in dirs if not (root == str(DIST) and name == "zh")]
@@ -72,6 +81,8 @@ def page_files():
             if not name.endswith(".html"):
                 continue
             path = os.path.join(root, name)
+            if url_for(path) in authored:
+                continue
             yield url_for(path), path
 
 

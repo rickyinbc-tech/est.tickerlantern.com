@@ -122,7 +122,8 @@ test('all-index CSV preserves all 231 records and the correct source for every f
 });
 
 test('an equal numeric rate remains long-term projection when no forecast covers that year',()=>{
- const r=row('india'),changed={...r,growthForecast:{...r.growthForecast,estimates:[{year:2027,growth:5.58}]}};
+ // Valuation date pinned so the published forecast is still in date; staleness has its own tests.
+ const r=row('india'),changed={...r,asOf:'2026-11-05',growthForecast:{...r.growthForecast,estimates:[{year:2027,growth:5.58}]}};
  const records=parseCSV(annualCSV(baselineForecast(changed,now),changed.growthForecast));
  assert.equal(records[2][9],'calendar-to-forward model');assert.equal(records[3][9],'long-term EPS projection');assert.equal(JSON.parse(records[3].at(-2)).sourceEvidence.publisher,'Invesco Solutions');
 });

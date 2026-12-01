@@ -14,7 +14,10 @@ function trailingRow(){const row=r('sp500');row.mean10YearForwardPE=null;row.mea
  row.trailingValuation={indexId:row.id,verification:'verified-exact-index',earningsBasis:'trailing-12m',windowYears:10,statistic:'arithmetic-mean',outlierTreatment:'none',aggregationAligned:true,currentPE:25,currentAsOf:'2026-10-22',currentSource:evidence,mean10YearPE:20,meanAsOf:'2026-09-30',meanSource:evidence};return row;}
 function csv(text){return text.split('\n').map(line=>{const a=[];let v='',q=false;for(let i=0;i<line.length;i++){if(line[i]==='"'){if(q&&line[i+1]==='"'){v+='"';i++;}else q=!q;}else if(line[i]===','&&!q){a.push(v);v='';}else v+=line[i];}return [...a,v];});}
 
-test('only six compatible pairs default historical exits; qualified fifteen remain optional assumptions',()=>{
+// The split between historical and constant exits follows each refreshed snapshot (a pair
+// loses its default when its current and historical figures stop sharing a source), so it is
+// derived from the feed's own compatibility flags rather than pinned to one day's count.
+test('only compatible pairs default historical exits; qualified others remain optional assumptions',()=>{
  const types={};for(const row of feed.indices){const ref=valuationReference(row),input=scenarioInputs(row);types[ref.type]=(types[ref.type]||0)+1;
   if(historicalAssessment(row).allowExitDefault){
    assert.equal(input.exitPE,row.mean10YearForwardPE);assert.equal(ref.historicalPE,row.mean10YearForwardPE);
@@ -25,7 +28,9 @@ test('only six compatible pairs default historical exits; qualified fifteen rema
    assert.equal(scenarioInputs(row,{...input,exitPE:row.mean10YearForwardPE},{exitPE:true}).exitPE,row.mean10YearForwardPE);
   }
  }
- assert.deepEqual(types,{'matched-forward':6,'constant-multiple':15});
+ const matched=feed.indices.filter(row=>historicalAssessment(row).allowExitDefault).length;
+ assert.ok(matched>=1);assert.equal(feed.indices.length,21);
+ assert.deepEqual(types,{'matched-forward':matched,'constant-multiple':feed.indices.length-matched});
 });
 
 test('a qualified reference still needs exact index, ten-year mean, forward definition and accepted evidence',()=>{

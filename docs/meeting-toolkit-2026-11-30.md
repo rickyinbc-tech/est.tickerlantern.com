@@ -102,7 +102,7 @@ New pages have one address each: `/plan/` and `/plan.html` redirect to `/plan`, 
 
 ## Also fixed
 
-- **Daily market-data refresh.** The "Refresh public index observations" workflow had failed every day because one Python test passed a script to Node as a command-line argument larger than Linux allows (`OSError: Argument list too long`). The script now goes in on standard input. The data feed should update again once this is on `main`; until it does, the Markets card shows its readings with a "May be out of date" flag.
+- **Daily market-data refresh: the crash is fixed, the refresh is not yet publishing.** The "Refresh public index observations" workflow had failed every day because one Python test passed a script to Node as a command-line argument larger than Linux allows (`OSError: Argument list too long`). The script now goes in on standard input, and a run on 1 December 2026 passed that step and fetched new readings. It then stopped at two of the index workbench's own checks (`tests/valuation-reference.test.mjs` and `tests/five-year-forecast.test.mjs`), which pin the classification of the 8 November snapshot: six markets with matching history. The new readings give four, because the Nasdaq dashboard refused the GitHub runner and the Nasdaq-100 and Russell 2000 observations are held as "retained". No snapshot was published. This needs the owner's decision: refresh from a machine those publishers accept, or review the two checks. Until then the Markets card shows its readings with a "May be out of date" flag.
 - **Search Console tag** kept on the new home page.
 - **Phone header.** An old rule in the search stylesheet stopped the navigation wrapping, hiding three of four sections on a phone.
 
@@ -119,7 +119,7 @@ These need the owner's decision or a later check. None blocks use.
 1. **January 2027 update.** The Canada Revenue Agency has published the 2027 amounts (2.6% indexation: TFSA limit $7,500, federal brackets starting at $60,044, $120,088, $186,157 and $265,203). The accounts card already quotes the 2027 TFSA and RRSP limits. The tax tables stay on 2026 until `tax-2027.json` is added in January.
 2. **S&P/TSX history ends in September 2023.** That is where the Statistics Canada series stops. History cards say so. A licensed total-return series would remove the need for the assumed 2.5% dividend.
 3. **No US or global stock history.** Only Canadian stocks have a public, redistributable long series in the repository. The asset-class card therefore uses stated assumptions, labelled Hypothetical, not history.
-4. **Market valuation feed is stale** (published 8 November 2026) until the refresh workflow runs on `main` again.
+4. **Market valuation feed is stale** (published 8 November 2026). The refresh no longer crashes but does not publish yet; see "Also fixed" above for the two checks that stop it.
 5. **Library translation quality.** The Chinese Library is still machine translation. The meeting pages are the reviewed part. A native reader should sample the Library before it is shown to a client.
 6. **Simplified Chinese was retired.** Say so if mainland readers matter and a separate `/zh-hans/` edition is wanted.
 7. **Cloudflare deploy secrets** are not set in GitHub, so pushes do not deploy by themselves (see README, Deploy).

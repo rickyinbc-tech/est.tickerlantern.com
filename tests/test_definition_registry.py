@@ -37,8 +37,19 @@ class DefinitionRegistryTests(unittest.TestCase):
 
     def test_same_document_ntm_pairs_eligible_cross_provider_or_unknown_horizon_blocked(self):
         self.enrich()
-        for name in ['sp500','nasdaq100','russell2000','stoxx600','ftse100','hangseng']:
-            self.assertTrue(self.rows[name]['historicalCompatibility']['allowExitDefault'],name)
+        # Which pairs share one document changes as sources refresh (a publisher that blocks the
+        # runner leaves its older figure beside a newer one from elsewhere), so the rule is checked
+        # row by row: a historical exit default needs current and mean from the same document,
+        # and a pair from different documents never gets one.
+        allowed=0
+        for name,row in self.rows.items():
+            defs=row['metricDefinitions'];cur=(defs['forwardPE'].get('evidence') or {});mean=(defs['mean10YearForwardPE'].get('evidence') or {})
+            same=bool(cur.get('url')) and cur.get('url')==mean.get('url') and cur.get('publisher')==mean.get('publisher')
+            if row['historicalCompatibility']['allowExitDefault']:
+                allowed+=1;self.assertTrue(same,name)
+            elif cur.get('url') and mean.get('url') and not same:
+                self.assertFalse(row['historicalCompatibility']['allowComparison'],name)
+        self.assertGreaterEqual(allowed,1)
         for name in ['em','tsx','nikkei225','world','australia']:
             self.assertFalse(self.rows[name]['historicalCompatibility']['allowComparison'],name)
             self.assertEqual(self.rows[name]['historicalCompatibility']['outcome'],'qualified')

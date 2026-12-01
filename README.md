@@ -35,10 +35,10 @@ python3 -m unittest discover -s tests -p "test_*.py"
 
 ### Deploy
 
-The site is the Cloudflare Worker `tickerlantern-est` (`wrangler.jsonc`). Either:
+The site is the Cloudflare Worker `tickerlantern-est` (`wrangler.jsonc`). Since 30 November 2026 it deploys itself through **Cloudflare Workers Builds**: the Worker is connected to this repository's `main` branch (Cloudflare dashboard → the Worker → Settings → Builds), and every push to `main` runs `npm run build` and `npx wrangler deploy` on Cloudflare. That includes the daily data refresh's own commit, so a published snapshot reaches the live site without anyone deploying. Build logs are on the Worker's Deployments tab.
 
-1. On the Mac that is signed in to Cloudflare: `git pull --ff-only && npx wrangler deploy`, or
-2. Add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` once (GitHub → Settings → Secrets and variables → Actions). After that every push to `main` deploys itself (`.github/workflows/deploy.yml`). Without the secrets that workflow skips quietly and the live site does not change.
+- A manual deploy still works from a Mac signed in to Cloudflare: `git pull --ff-only && npx wrangler deploy`.
+- `.github/workflows/deploy.yml` is the older route. It skips quietly because the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are not set. Leave them unset, or delete that workflow, so the site is not deployed twice for each push.
 
 ### Update the figures each year
 

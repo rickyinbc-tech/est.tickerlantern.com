@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-01T11:55:13Z",
-  "sourceCheckAt": "2026-12-01T11:53:34Z",
+  "publishedAt": "2026-12-01T20:07:33Z",
+  "sourceCheckAt": "2026-12-01T20:05:44Z",
   "refreshCadence": "Daily at 23:15 UTC plus daily scheduled browser source checks",
   "historyPolicy": "Published 10-year forward-P/E references retain their own dates, definitions and sources. An older dated reference is not relabelled as a current rolling mean.",
   "refresh": {
@@ -24,7 +24,7 @@
         "japan"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null,
       "discoveryIssues": []
     },
@@ -37,7 +37,7 @@
         "world"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null,
       "discoveryIssues": []
     },
@@ -50,7 +50,7 @@
         "uk"
       ],
       "status": "partial",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": "Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-2Q-Segal.pdf failed: No unique explicitly labelled historical-mean table; Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-1Q-Segal.pdf failed: No unique explicitly labelled historical-mean table",
       "discoveryIssues": [
         "Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-2Q-Segal.pdf failed: No unique explicitly labelled historical-mean table",
@@ -65,7 +65,7 @@
         "japan"
       ],
       "status": "retained",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is overdue (48-hour limit)",
       "discoveryIssues": [
         "Discovery failed: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR",
@@ -78,7 +78,7 @@
         "stoxx600"
       ],
       "status": "retained",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": "Unambiguous printed P/E label was not recognized",
       "discoveryIssues": []
     },
@@ -92,7 +92,7 @@
         "tsx"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null,
       "discoveryIssues": []
     },
@@ -102,7 +102,7 @@
         "tsx"
       ],
       "status": "partial",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": "Candidate https://cumberlandprivate.com/wp-content/uploads/2026/10/North-American-Strategy-Review-October-2026.pdf failed: Expected exactly one Cumberland TSX ten-year BF12 mean table; Candidate https://cumberlandprivate.com/wp-content/uploads/2026/07/Cumberland-North-American-Strategy-Review-June-2026.pdf failed: Expected exactly one Cumberland TSX ten-year BF12 mean table",
       "discoveryIssues": [
         "Candidate https://cumberlandprivate.com/wp-content/uploads/2026/10/North-American-Strategy-Review-October-2026.pdf failed: Expected exactly one Cumberland TSX ten-year BF12 mean table",
@@ -116,7 +116,7 @@
         "nikkei225"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null,
       "discoveryIssues": []
     },
@@ -126,7 +126,7 @@
         "csi300"
       ],
       "status": "retained",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": "Public source HTTP 404",
       "discoveryIssues": []
     },
@@ -137,7 +137,7 @@
         "hangseng"
       ],
       "status": "retained",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": "Discovery: Publisher returned HTTP 403; browser fallback stopped; Report: Publisher returned HTTP 403; browser fallback stopped; Scheduled-browser verification is overdue (48-hour limit)",
       "discoveryIssues": [
         "Discovery failed: Publisher returned HTTP 403; browser fallback stopped",
@@ -150,7 +150,7 @@
         "csi300"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null,
       "discoveryIssues": []
     },
@@ -160,7 +160,7 @@
         "sp500"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null,
       "discoveryIssues": []
     },
@@ -170,7 +170,7 @@
         "tsx"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null,
       "discoveryIssues": []
     },
@@ -180,7 +180,7 @@
         "ftse100"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null,
       "discoveryIssues": []
     },
@@ -190,7 +190,7 @@
         "hangseng"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null,
       "discoveryIssues": []
     },
@@ -200,7 +200,7 @@
         "csi300"
       ],
       "status": "retained",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": "Expected one dated CSI factsheet header",
       "discoveryIssues": []
     }
@@ -227,7 +227,7 @@
         "url": "https://insight.factset.com/sp-500-earnings-season-update-november-6-2026",
         "discoveryUrl": "https://insight.factset.com/topic/earnings/rss.xml",
         "page": null,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "46e798a9b8c86f306b8b41eb6f2ca0ff47d353df14d0358222a2bc096c9c817b",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Weekly research; checked daily",
@@ -236,8 +236,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -251,7 +251,7 @@
         "url": "https://insight.factset.com/sp-500-earnings-season-update-november-6-2026",
         "discoveryUrl": "https://insight.factset.com/topic/earnings/rss.xml",
         "page": null,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "46e798a9b8c86f306b8b41eb6f2ca0ff47d353df14d0358222a2bc096c9c817b",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Weekly research; checked daily",
@@ -260,8 +260,8 @@
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -295,14 +295,14 @@
           "discoveryUrl": "https://insight.factset.com/topic/earnings/rss.xml",
           "page": 13,
           "sha256": "a0f8173061dbabfc73999af8889eed63923551f1a9947b710ace1ff8cf2c0fef",
-          "checkedAt": "2026-12-01T11:55:13Z",
+          "checkedAt": "2026-12-01T20:07:33Z",
           "parserVersion": "annual-growth-1",
           "frequency": "Latest public publication checked daily"
         },
         "sync": {
           "status": "ok",
-          "lastAttempt": "2026-12-01T11:55:13Z",
-          "lastSuccess": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
+          "lastSuccess": "2026-12-01T20:07:33Z",
           "error": null
         }
       },
@@ -345,9 +345,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "46e798a9b8c86f306b8b41eb6f2ca0ff47d353df14d0358222a2bc096c9c817b",
@@ -406,9 +406,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "46e798a9b8c86f306b8b41eb6f2ca0ff47d353df14d0358222a2bc096c9c817b",
@@ -458,7 +458,7 @@
           "definitionId": "ssga-index-yield:dividendYield",
           "definitionVersion": "source-definitions-2026-10-26.1",
           "state": "numeric",
-          "observationDate": "2026-11-27",
+          "observationDate": "2026-11-30",
           "dateBasis": "explicit-observation-date",
           "rawReportedLabel": "Dividend Yield",
           "rawReportedValue": 1.16,
@@ -472,19 +472,19 @@
             "discoveryUrl": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
             "page": null,
             "location": "Yields section; Index Dividend Yield, not fund distribution yield or SEC yield",
-            "observationDate": "2026-11-27",
+            "observationDate": "2026-11-30",
             "dateBasis": "explicit-observation-date",
             "publicationDate": null,
             "priceDate": null,
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
-            "latestAcceptedChange": "2026-12-01T04:15:40Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
+            "latestAcceptedChange": "2026-12-01T20:05:44Z",
             "parserVersion": "index-dividend-anchors-1",
-            "sha256": "75ec94ac3cbe9ea0966e9285dab78dd3e0ff05f21a2a50f72b680638978e36dc",
+            "sha256": "81ffd49032e73f0eaa295f9eb4fee2c1ab2b9ccecb7e4fa6e667712d38993587",
             "transport": "publisher-http",
             "evidenceNote": "Dates not separately disclosed remain null. checkedAt is retrieval/validation evidence, never an observation date.",
             "underlyingProvider": "State Street Investment Management"
@@ -551,9 +551,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:55:13Z",
-            "lastSuccess": "2026-12-01T11:55:13Z",
-            "checkedAt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
+            "lastSuccess": "2026-12-01T20:07:33Z",
+            "checkedAt": "2026-12-01T20:07:33Z",
             "latestAcceptedChange": "2026-11-08T00:24:04Z",
             "parserVersion": "annual-growth-1",
             "sha256": "a0f8173061dbabfc73999af8889eed63923551f1a9947b710ace1ff8cf2c0fef",
@@ -614,24 +614,24 @@
         "forwardPE": 17.7,
         "dividendYield": 1.16
       },
-      "yieldAsOf": "2026-11-27",
+      "yieldAsOf": "2026-11-30",
       "yieldSource": {
         "publisher": "State Street Investment Management",
         "url": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
         "discoveryUrl": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
-        "sha256": "75ec94ac3cbe9ea0966e9285dab78dd3e0ff05f21a2a50f72b680638978e36dc",
+        "sha256": "81ffd49032e73f0eaa295f9eb4fee2c1ab2b9ccecb7e4fa6e667712d38993587",
         "parserVersion": "index-dividend-anchors-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-report",
         "location": "Yields section; Index Dividend Yield, not fund distribution yield or SEC yield",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "ssga-index-yield",
         "page": null
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "dividendYield"
@@ -671,7 +671,7 @@
       },
       "sync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-08T00:31:03Z",
         "error": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
         "metrics": [
@@ -712,7 +712,7 @@
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-08T00:31:03Z",
         "error": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
         "metrics": [
@@ -752,7 +752,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-08T02:33:59Z",
           "error": "No recent UBS annual Nasdaq-100 consensus pair",
           "ownerId": "growth:ubs",
@@ -800,7 +800,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-08T00:31:03Z",
             "checkedAt": "2026-11-08T00:31:03Z",
             "latestAcceptedChange": "2026-11-08T00:32:57Z",
@@ -861,7 +861,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-08T00:31:03Z",
             "checkedAt": "2026-11-08T00:31:03Z",
             "latestAcceptedChange": "2026-11-08T00:32:57Z",
@@ -934,7 +934,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-08T00:31:03Z",
             "checkedAt": "2026-11-08T00:31:03Z",
             "latestAcceptedChange": "2026-11-08T00:32:57Z",
@@ -1005,7 +1005,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "No recent UBS annual Nasdaq-100 consensus pair",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-08T02:33:59Z",
             "checkedAt": "2026-11-08T02:33:59Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -1070,7 +1070,7 @@
       },
       "yieldSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-08T00:31:03Z",
         "error": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
         "metrics": [
@@ -1082,7 +1082,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-08T02:33:59Z",
         "error": "No recent UBS annual Nasdaq-100 consensus pair",
         "ownerId": "growth:ubs",
@@ -1123,7 +1123,7 @@
       },
       "sync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-08T00:31:03Z",
         "error": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
         "metrics": [
@@ -1164,7 +1164,7 @@
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-08T00:31:03Z",
         "error": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
         "metrics": [
@@ -1176,7 +1176,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-10-23T06:51:42Z",
         "error": "Russell annual forecasts or underlying LSEG date missing",
         "ownerId": "growth:firsteagle",
@@ -1213,7 +1213,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-10-23T06:51:42Z",
           "error": "Russell annual forecasts or underlying LSEG date missing",
           "ownerId": "growth:firsteagle",
@@ -1261,7 +1261,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-08T00:31:03Z",
             "checkedAt": "2026-11-08T00:31:03Z",
             "latestAcceptedChange": "2026-11-08T00:32:57Z",
@@ -1322,7 +1322,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-08T00:31:03Z",
             "checkedAt": "2026-11-08T00:31:03Z",
             "latestAcceptedChange": "2026-11-08T00:32:57Z",
@@ -1395,7 +1395,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-08T00:31:03Z",
             "checkedAt": "2026-11-08T00:31:03Z",
             "latestAcceptedChange": "2026-11-08T00:32:57Z",
@@ -1466,7 +1466,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Russell annual forecasts or underlying LSEG date missing",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-10-23T06:51:42Z",
             "checkedAt": "2026-10-23T06:51:42Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -1531,7 +1531,7 @@
       },
       "yieldSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-08T00:31:03Z",
         "error": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
         "metrics": [
@@ -1565,7 +1565,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-report",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "raymond-james-tsx",
         "page": 17,
         "dateBasis": "explicit-observation-date",
@@ -1573,8 +1573,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE"
@@ -1591,13 +1591,13 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "dated-reference",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "cumberland-tsx",
         "page": 7
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-10-23T07:28:55Z",
         "error": "Candidate https://cumberlandprivate.com/wp-content/uploads/2026/10/North-American-Strategy-Review-October-2026.pdf failed: Expected exactly one Cumberland TSX ten-year BF12 mean table; Candidate https://cumberlandprivate.com/wp-content/uplo",
         "metrics": [
@@ -1635,7 +1635,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-02T02:35:39Z",
           "error": "No unique NBI annual earnings chart",
           "ownerId": "growth:nbi",
@@ -1683,9 +1683,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "9d88dd5d066e66836d0cea10754991fb4bb8e72fe02b9f6c8c04a6c473176c37",
@@ -1744,9 +1744,9 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Candidate https://cumberlandprivate.com/wp-content/uploads/2026/10/North-American-Strategy-Review-October-2026.pdf failed: Expected exactly one Cumberland TSX ten-year BF12 mean table; Candidate https://cumberlandprivate.com/wp-content/uplo",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-10-23T07:28:55Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "d23ba9b448a801876cd1fe7ecf7f7b1033410bfec3397c1bd3ef76d67c5dfd15",
@@ -1817,12 +1817,12 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "index-dividend-anchors-1",
-            "sha256": "4dae281f4aa02d2fbe1178deb2ec1b612be0d4d84a84d449510034dd312c6ba2",
+            "sha256": "fced896382ed40559bb18fd1701761cbf99f4424e1660453e3c50eb00b6f5b93",
             "transport": "publisher-http",
             "evidenceNote": "Dates not separately disclosed remain null. checkedAt is retrieval/validation evidence, never an observation date.",
             "underlyingProvider": "Carolann Steinhoff / Bloomberg Automation"
@@ -1889,7 +1889,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "No unique NBI annual earnings chart",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-02T02:35:39Z",
             "checkedAt": "2026-11-02T02:35:39Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -1957,19 +1957,19 @@
         "publisher": "Carolann Steinhoff / Bloomberg Automation",
         "url": "https://carolannsteinhoff.com/november-30-2026newsletter/",
         "discoveryUrl": "https://carolannsteinhoff.com/feed/",
-        "sha256": "4dae281f4aa02d2fbe1178deb2ec1b612be0d4d84a84d449510034dd312c6ba2",
+        "sha256": "fced896382ed40559bb18fd1701761cbf99f4424e1660453e3c50eb00b6f5b93",
         "parserVersion": "index-dividend-anchors-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-report",
         "location": "Canada / Bloomberg Automation market-close section; exact S&P/TSX Composite trailing-12-month dividend yield",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "tsx-reported-yield",
         "page": null
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "dividendYield"
@@ -1978,7 +1978,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-02T02:35:39Z",
         "error": "No unique NBI annual earnings chart",
         "ownerId": "growth:nbi",
@@ -2008,7 +2008,7 @@
         "url": "https://www.msci.com/documents/10199/255599/msci-canada-index-cad-net.pdf",
         "discoveryUrl": null,
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "e69a37ad21ece012a94af0248e7339dcca9d3d456416bf9d1a2fcc5b13252378",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily",
@@ -2017,8 +2017,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -2033,7 +2033,7 @@
         "url": "https://www.msci.com/documents/10199/255599/msci-canada-index-cad-net.pdf",
         "discoveryUrl": null,
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "e69a37ad21ece012a94af0248e7339dcca9d3d456416bf9d1a2fcc5b13252378",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily"
@@ -2048,13 +2048,13 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "dated-reference",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "segal-reference",
         "page": 3
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-10-23T07:28:55Z",
         "error": "Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-2Q-Segal.pdf failed: No unique explicitly labelled historical-mean table; Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-1Q-Segal.pdf failed: No unique",
         "metrics": [
@@ -2097,7 +2097,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-08T02:33:59Z",
           "error": "No unique NBF annual EPS table",
           "ownerId": "growth:nbf",
@@ -2145,9 +2145,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "e69a37ad21ece012a94af0248e7339dcca9d3d456416bf9d1a2fcc5b13252378",
@@ -2207,9 +2207,9 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-2Q-Segal.pdf failed: No unique explicitly labelled historical-mean table; Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-1Q-Segal.pdf failed: No unique",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-10-23T07:28:55Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "14c554da29efe7508c0436b025a1e87347af52715c32127a857f8cdaf9ce63ec",
@@ -2280,9 +2280,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "e69a37ad21ece012a94af0248e7339dcca9d3d456416bf9d1a2fcc5b13252378",
@@ -2357,7 +2357,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "No unique NBF annual EPS table",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-08T02:33:59Z",
             "checkedAt": "2026-11-08T02:33:59Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -2414,8 +2414,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -2433,7 +2433,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-08T02:33:59Z",
         "error": "No unique NBF annual EPS table",
         "ownerId": "growth:nbf",
@@ -2465,7 +2465,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 34,
         "dateBasis": "explicit-observation-date",
@@ -2473,8 +2473,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE"
@@ -2488,7 +2488,7 @@
         "url": "https://www.msci.com/documents/10199/255599/msci-acwi.pdf",
         "discoveryUrl": null,
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "2b87ca0aecd3fa268eee8810314ac114051bf51e2095d27bf3668cca368d2437",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily"
@@ -2503,14 +2503,14 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "dated-reference",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "msci-reference",
         "page": 7
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "mean10YearForwardPE"
@@ -2552,7 +2552,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-08T02:33:59Z",
           "error": "No unique NBF annual EPS table",
           "ownerId": "growth:nbf",
@@ -2600,9 +2600,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -2661,9 +2661,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "03e5d762826cf91c95b7fb3f28d921f5eb055f1f7a7269c24370fa744c5df0fd",
@@ -2734,9 +2734,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "2b87ca0aecd3fa268eee8810314ac114051bf51e2095d27bf3668cca368d2437",
@@ -2811,7 +2811,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "No unique NBF annual EPS table",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-08T02:33:59Z",
             "checkedAt": "2026-11-08T02:33:59Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -2877,8 +2877,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "dividendYield"
@@ -2887,7 +2887,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-08T02:33:59Z",
         "error": "No unique NBF annual EPS table",
         "ownerId": "growth:nbf",
@@ -2917,7 +2917,7 @@
         "url": "https://www.msci.com/documents/10199/255599/msci-acwi.pdf",
         "discoveryUrl": null,
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "2b87ca0aecd3fa268eee8810314ac114051bf51e2095d27bf3668cca368d2437",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily",
@@ -2926,8 +2926,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -2942,7 +2942,7 @@
         "url": "https://www.msci.com/documents/10199/255599/msci-acwi.pdf",
         "discoveryUrl": null,
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "2b87ca0aecd3fa268eee8810314ac114051bf51e2095d27bf3668cca368d2437",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily"
@@ -2957,14 +2957,14 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "dated-reference",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "msci-reference",
         "page": 7
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "mean10YearForwardPE"
@@ -3006,7 +3006,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-08T02:33:59Z",
           "error": "No unique NBF annual EPS table",
           "ownerId": "growth:nbf",
@@ -3054,9 +3054,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "2b87ca0aecd3fa268eee8810314ac114051bf51e2095d27bf3668cca368d2437",
@@ -3116,9 +3116,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "03e5d762826cf91c95b7fb3f28d921f5eb055f1f7a7269c24370fa744c5df0fd",
@@ -3189,9 +3189,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "2b87ca0aecd3fa268eee8810314ac114051bf51e2095d27bf3668cca368d2437",
@@ -3266,7 +3266,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "No unique NBF annual EPS table",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-08T02:33:59Z",
             "checkedAt": "2026-11-08T02:33:59Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -3332,8 +3332,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -3343,7 +3343,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-08T02:33:59Z",
         "error": "No unique NBF annual EPS table",
         "ownerId": "growth:nbf",
@@ -3373,7 +3373,7 @@
         "url": "https://www.msci.com/documents/10199/4753a237-7f5a-4ef6-9f2b-9f46245402e6",
         "discoveryUrl": "https://www.msci.com/www/fact-sheet/msci-eafe-index/05694439",
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "403d8238b312564957622897f09a9c37a3c11d0bcef19ce496af1e316b286332",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily",
@@ -3382,8 +3382,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -3398,7 +3398,7 @@
         "url": "https://www.msci.com/documents/10199/4753a237-7f5a-4ef6-9f2b-9f46245402e6",
         "discoveryUrl": "https://www.msci.com/www/fact-sheet/msci-eafe-index/05694439",
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "403d8238b312564957622897f09a9c37a3c11d0bcef19ce496af1e316b286332",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily"
@@ -3413,13 +3413,13 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "dated-reference",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "segal-reference",
         "page": 3
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-10-23T07:28:55Z",
         "error": "Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-2Q-Segal.pdf failed: No unique explicitly labelled historical-mean table; Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-1Q-Segal.pdf failed: No unique",
         "metrics": [
@@ -3457,7 +3457,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-02T02:35:39Z",
           "error": "No unique NBI annual earnings chart",
           "ownerId": "growth:nbi",
@@ -3505,9 +3505,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "403d8238b312564957622897f09a9c37a3c11d0bcef19ce496af1e316b286332",
@@ -3567,9 +3567,9 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-2Q-Segal.pdf failed: No unique explicitly labelled historical-mean table; Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-1Q-Segal.pdf failed: No unique",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-10-23T07:28:55Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "14c554da29efe7508c0436b025a1e87347af52715c32127a857f8cdaf9ce63ec",
@@ -3640,9 +3640,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "403d8238b312564957622897f09a9c37a3c11d0bcef19ce496af1e316b286332",
@@ -3712,7 +3712,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "No unique NBI annual earnings chart",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-02T02:35:39Z",
             "checkedAt": "2026-11-02T02:35:39Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -3769,8 +3769,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -3788,7 +3788,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-02T02:35:39Z",
         "error": "No unique NBI annual earnings chart",
         "ownerId": "growth:nbi",
@@ -3820,7 +3820,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 34,
         "dateBasis": "explicit-observation-date",
@@ -3828,8 +3828,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE"
@@ -3843,7 +3843,7 @@
         "url": "https://www.msci.com/documents/10199/255599/msci-acwi.pdf",
         "discoveryUrl": null,
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "2b87ca0aecd3fa268eee8810314ac114051bf51e2095d27bf3668cca368d2437",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily"
@@ -3858,14 +3858,14 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "dated-reference",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "msci-reference",
         "page": 7
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "mean10YearForwardPE"
@@ -3901,14 +3901,14 @@
           "discoveryUrl": "https://www.hartfordfunds.com/insights/market-perspectives/global-macro-analysis/market-view-snapshot.html",
           "page": 19,
           "sha256": "1e9611cb8e5764ba3d82a70af94595896327a7d1888524533776760f81e339f8",
-          "checkedAt": "2026-12-01T11:55:13Z",
+          "checkedAt": "2026-12-01T20:07:33Z",
           "parserVersion": "annual-growth-1",
           "frequency": "Latest public publication checked daily"
         },
         "sync": {
           "status": "ok",
-          "lastAttempt": "2026-12-01T11:55:13Z",
-          "lastSuccess": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
+          "lastSuccess": "2026-12-01T20:07:33Z",
           "error": null
         }
       },
@@ -3951,9 +3951,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -4012,9 +4012,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "03e5d762826cf91c95b7fb3f28d921f5eb055f1f7a7269c24370fa744c5df0fd",
@@ -4085,9 +4085,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "2b87ca0aecd3fa268eee8810314ac114051bf51e2095d27bf3668cca368d2437",
@@ -4162,9 +4162,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:55:13Z",
-            "lastSuccess": "2026-12-01T11:55:13Z",
-            "checkedAt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
+            "lastSuccess": "2026-12-01T20:07:33Z",
+            "checkedAt": "2026-12-01T20:07:33Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "annual-growth-1",
             "sha256": "1e9611cb8e5764ba3d82a70af94595896327a7d1888524533776760f81e339f8",
@@ -4228,8 +4228,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "dividendYield"
@@ -4260,7 +4260,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 34,
         "dateBasis": "explicit-observation-date",
@@ -4268,8 +4268,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE"
@@ -4283,7 +4283,7 @@
         "url": "https://www.msci.com/documents/10199/a8a34a67-5439-44f1-909a-ba982cb8ca52",
         "discoveryUrl": "https://www.msci.com/www/index-factsheets/msci-europe-index/06272422",
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "86123a184243987d2c8d9eb965c952189f3d34eac0682122c5d1b14adb7c0195",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily"
@@ -4298,14 +4298,14 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "dated-reference",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "msci-reference",
         "page": 7
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "mean10YearForwardPE"
@@ -4347,7 +4347,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-08T02:33:59Z",
           "error": "No unique NBF annual EPS table",
           "ownerId": "growth:nbf",
@@ -4395,9 +4395,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -4456,9 +4456,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "03e5d762826cf91c95b7fb3f28d921f5eb055f1f7a7269c24370fa744c5df0fd",
@@ -4529,9 +4529,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "86123a184243987d2c8d9eb965c952189f3d34eac0682122c5d1b14adb7c0195",
@@ -4606,7 +4606,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "No unique NBF annual EPS table",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-08T02:33:59Z",
             "checkedAt": "2026-11-08T02:33:59Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -4672,8 +4672,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "dividendYield"
@@ -4682,7 +4682,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-08T02:33:59Z",
         "error": "No unique NBF annual EPS table",
         "ownerId": "growth:nbf",
@@ -4712,7 +4712,7 @@
         "url": "https://www.msci.com/documents/10199/255599/msci-unitedkingdom-index.pdf",
         "discoveryUrl": null,
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "62e6743d0e12f6e4c7097f8e8259b872528ac1085fef00ef2f5ed4d84a0287b9",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily",
@@ -4721,8 +4721,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -4737,7 +4737,7 @@
         "url": "https://www.msci.com/documents/10199/255599/msci-unitedkingdom-index.pdf",
         "discoveryUrl": null,
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "62e6743d0e12f6e4c7097f8e8259b872528ac1085fef00ef2f5ed4d84a0287b9",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily"
@@ -4752,13 +4752,13 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "dated-reference",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "segal-reference",
         "page": 3
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-10-23T07:28:55Z",
         "error": "Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-2Q-Segal.pdf failed: No unique explicitly labelled historical-mean table; Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-1Q-Segal.pdf failed: No unique",
         "metrics": [
@@ -4795,14 +4795,14 @@
           "discoveryUrl": "https://www.hartfordfunds.com/insights/market-perspectives/global-macro-analysis/market-view-snapshot.html",
           "page": 19,
           "sha256": "1e9611cb8e5764ba3d82a70af94595896327a7d1888524533776760f81e339f8",
-          "checkedAt": "2026-12-01T11:55:13Z",
+          "checkedAt": "2026-12-01T20:07:33Z",
           "parserVersion": "annual-growth-1",
           "frequency": "Latest public publication checked daily"
         },
         "sync": {
           "status": "ok",
-          "lastAttempt": "2026-12-01T11:55:13Z",
-          "lastSuccess": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
+          "lastSuccess": "2026-12-01T20:07:33Z",
           "error": null
         }
       },
@@ -4845,9 +4845,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "62e6743d0e12f6e4c7097f8e8259b872528ac1085fef00ef2f5ed4d84a0287b9",
@@ -4907,9 +4907,9 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-2Q-Segal.pdf failed: No unique explicitly labelled historical-mean table; Candidate https://cambridgeretirementma.gov/wp-content/uploads/2026-1Q-Segal.pdf failed: No unique",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-10-23T07:28:55Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "14c554da29efe7508c0436b025a1e87347af52715c32127a857f8cdaf9ce63ec",
@@ -4980,9 +4980,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "62e6743d0e12f6e4c7097f8e8259b872528ac1085fef00ef2f5ed4d84a0287b9",
@@ -5057,9 +5057,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:55:13Z",
-            "lastSuccess": "2026-12-01T11:55:13Z",
-            "checkedAt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
+            "lastSuccess": "2026-12-01T20:07:33Z",
+            "checkedAt": "2026-12-01T20:07:33Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "annual-growth-1",
             "sha256": "1e9611cb8e5764ba3d82a70af94595896327a7d1888524533776760f81e339f8",
@@ -5114,8 +5114,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -5155,7 +5155,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-report",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "raymond-james-tsx",
         "page": 18,
         "dateBasis": "explicit-observation-date",
@@ -5163,8 +5163,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE"
@@ -5188,7 +5188,7 @@
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-10-23T20:07:43Z",
         "error": "Discovery: Publisher returned HTTP 403; browser fallback stopped; Report: Publisher returned HTTP 403; browser fallback stopped; Scheduled-browser verification is overdue (48-hour limit)",
         "metrics": [
@@ -5220,14 +5220,14 @@
           "discoveryUrl": "https://emea.amova-am.com/api/insight/searchandfilter?page=1&pagesize=500&investortype=institutional&country=&lang=en",
           "page": 15,
           "sha256": "f69db7b8b25f72f359ed9b386d43f8f541ade11bacb012caa9d11796ef739dde",
-          "checkedAt": "2026-12-01T11:55:13Z",
+          "checkedAt": "2026-12-01T20:07:33Z",
           "parserVersion": "annual-growth-1",
           "frequency": "Latest public publication checked daily"
         },
         "sync": {
           "status": "ok",
-          "lastAttempt": "2026-12-01T11:55:13Z",
-          "lastSuccess": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
+          "lastSuccess": "2026-12-01T20:07:33Z",
           "error": null
         }
       },
@@ -5270,9 +5270,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "9d88dd5d066e66836d0cea10754991fb4bb8e72fe02b9f6c8c04a6c473176c37",
@@ -5331,7 +5331,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Discovery: Publisher returned HTTP 403; browser fallback stopped; Report: Publisher returned HTTP 403; browser fallback stopped; Scheduled-browser verification is overdue (48-hour limit)",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-10-23T20:07:43Z",
             "checkedAt": "2026-10-23T20:07:43Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -5404,9 +5404,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-dividend-anchors-1",
             "sha256": "516c588cda1b9b1b50615734830af1c68a5b1a7bbdde328fa2352dcb55b98406",
@@ -5476,9 +5476,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:55:13Z",
-            "lastSuccess": "2026-12-01T11:55:13Z",
-            "checkedAt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
+            "lastSuccess": "2026-12-01T20:07:33Z",
+            "checkedAt": "2026-12-01T20:07:33Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "annual-growth-1",
             "sha256": "f69db7b8b25f72f359ed9b386d43f8f541ade11bacb012caa9d11796ef739dde",
@@ -5549,14 +5549,14 @@
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-report",
         "location": "Month-end factsheet; Index Characteristics; FTSE 100 column; Dividend Yield %",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "ftse-index-yield",
         "page": 3
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "dividendYield"
@@ -5595,7 +5595,7 @@
       },
       "sync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-08T02:32:17Z",
         "error": "Unambiguous printed P/E label was not recognized",
         "metrics": [
@@ -5620,7 +5620,7 @@
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-08T02:32:17Z",
         "error": "Unambiguous printed P/E label was not recognized",
         "metrics": [
@@ -5653,14 +5653,14 @@
           "discoveryUrl": "https://emea.amova-am.com/api/insight/searchandfilter?page=1&pagesize=500&investortype=institutional&country=&lang=en",
           "page": 15,
           "sha256": "f69db7b8b25f72f359ed9b386d43f8f541ade11bacb012caa9d11796ef739dde",
-          "checkedAt": "2026-12-01T11:55:13Z",
+          "checkedAt": "2026-12-01T20:07:33Z",
           "parserVersion": "annual-growth-1",
           "frequency": "Latest public publication checked daily"
         },
         "sync": {
           "status": "ok",
-          "lastAttempt": "2026-12-01T11:55:13Z",
-          "lastSuccess": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
+          "lastSuccess": "2026-12-01T20:07:33Z",
           "error": null
         }
       },
@@ -5703,7 +5703,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Unambiguous printed P/E label was not recognized",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-08T02:32:17Z",
             "checkedAt": "2026-11-08T02:32:17Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
@@ -5764,7 +5764,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Unambiguous printed P/E label was not recognized",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-08T02:32:17Z",
             "checkedAt": "2026-11-08T02:32:17Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
@@ -5909,9 +5909,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:55:13Z",
-            "lastSuccess": "2026-12-01T11:55:13Z",
-            "checkedAt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
+            "lastSuccess": "2026-12-01T20:07:33Z",
+            "checkedAt": "2026-12-01T20:07:33Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "annual-growth-1",
             "sha256": "f69db7b8b25f72f359ed9b386d43f8f541ade11bacb012caa9d11796ef739dde",
@@ -6019,7 +6019,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 34,
         "dateBasis": "explicit-observation-date",
@@ -6027,8 +6027,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE"
@@ -6042,7 +6042,7 @@
         "url": "https://www.msci.com/documents/10199/604603c8-eedb-4bc2-88b8-da951184c31c",
         "discoveryUrl": "https://www.msci.com/www/fact-sheet/msci-japan-index/08199682",
         "page": 1,
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "sha256": "ca2daa8ecda5c9127ec65305ea1aad460757c999d77f1df8c9852bfb91500ce5",
         "parserVersion": "index-fundamentals-2",
         "frequency": "Monthly factsheet; checked daily"
@@ -6064,7 +6064,7 @@
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-08T00:31:03Z",
         "error": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
         "metrics": [
@@ -6102,7 +6102,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-02T02:35:39Z",
           "error": "JPM Japan chart labels/year order changed",
           "ownerId": "growth:jpm",
@@ -6150,9 +6150,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -6211,7 +6211,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Discovery: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Dashboard: Publisher navigation produced no public document response: net::ERR_HTTP2_PROTOCOL_ERROR; Scheduled-browser verification is over",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-08T00:31:03Z",
             "checkedAt": "2026-11-08T00:31:03Z",
             "latestAcceptedChange": "2026-11-08T00:32:57Z",
@@ -6284,9 +6284,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-11-08T00:22:23Z",
             "parserVersion": "index-fundamentals-2",
             "sha256": "ca2daa8ecda5c9127ec65305ea1aad460757c999d77f1df8c9852bfb91500ce5",
@@ -6356,7 +6356,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "JPM Japan chart labels/year order changed",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-02T02:35:39Z",
             "checkedAt": "2026-11-02T02:35:39Z",
             "latestAcceptedChange": "2026-10-30T15:40:54Z",
@@ -6421,8 +6421,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "dividendYield"
@@ -6431,7 +6431,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-02T02:35:39Z",
         "error": "JPM Japan chart labels/year order changed",
         "ownerId": "growth:jpm",
@@ -6463,7 +6463,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-report",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "raymond-james-tsx",
         "page": 18,
         "dateBasis": "explicit-observation-date",
@@ -6471,8 +6471,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE"
@@ -6487,17 +6487,17 @@
         "discoveryUrl": "https://www.ig.com/sg/news-and-trade-ideas/Asia-stock-market-outlook-for-2026-251209",
         "page": null,
         "publishedAt": "2025-12-22",
-        "sha256": "1f0c4ccf774d7214c879a2b6c6e176d4ee36b7550c89b5e67a2d54f6fc0c4928",
+        "sha256": "475e85f0637a1c4a037d4a434669aa44dff226240fe2ffc86da61570867cd6b9",
         "parserVersion": "ig-asia-outlook-1",
         "frequency": "Dated research outlook; article revisions checked daily",
         "syncMode": "dated-reference",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "ig-asia-reference"
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "mean10YearForwardPE"
@@ -6528,14 +6528,14 @@
           "discoveryUrl": "https://emea.amova-am.com/api/insight/searchandfilter?page=1&pagesize=500&investortype=institutional&country=&lang=en",
           "page": 14,
           "sha256": "f69db7b8b25f72f359ed9b386d43f8f541ade11bacb012caa9d11796ef739dde",
-          "checkedAt": "2026-12-01T11:55:13Z",
+          "checkedAt": "2026-12-01T20:07:33Z",
           "parserVersion": "annual-growth-1",
           "frequency": "Latest public publication checked daily"
         },
         "sync": {
           "status": "ok",
-          "lastAttempt": "2026-12-01T11:55:13Z",
-          "lastSuccess": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
+          "lastSuccess": "2026-12-01T20:07:33Z",
           "error": null
         }
       },
@@ -6578,9 +6578,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "9d88dd5d066e66836d0cea10754991fb4bb8e72fe02b9f6c8c04a6c473176c37",
@@ -6639,12 +6639,12 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "ig-asia-outlook-1",
-            "sha256": "1f0c4ccf774d7214c879a2b6c6e176d4ee36b7550c89b5e67a2d54f6fc0c4928",
+            "sha256": "475e85f0637a1c4a037d4a434669aa44dff226240fe2ffc86da61570867cd6b9",
             "transport": "publisher-http",
             "evidenceNote": "Dates not separately disclosed remain null. checkedAt is retrieval/validation evidence, never an observation date.",
             "underlyingProvider": "IG research; exact Nikkei valuation vendor not explicitly assigned in this section"
@@ -6784,9 +6784,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:55:13Z",
-            "lastSuccess": "2026-12-01T11:55:13Z",
-            "checkedAt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
+            "lastSuccess": "2026-12-01T20:07:33Z",
+            "checkedAt": "2026-12-01T20:07:33Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "annual-growth-1",
             "sha256": "f69db7b8b25f72f359ed9b386d43f8f541ade11bacb012caa9d11796ef739dde",
@@ -6894,7 +6894,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41,
         "dateBasis": "explicit-observation-date",
@@ -6902,8 +6902,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -6921,7 +6921,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41
       },
@@ -6935,14 +6935,14 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -6981,7 +6981,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-02T02:35:39Z",
           "error": "JPM Japan chart labels/year order changed",
           "ownerId": "growth:jpm",
@@ -7029,9 +7029,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -7089,9 +7089,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -7162,9 +7162,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -7233,7 +7233,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "JPM Japan chart labels/year order changed",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-02T02:35:39Z",
             "checkedAt": "2026-11-02T02:35:39Z",
             "latestAcceptedChange": "2026-10-30T15:40:54Z",
@@ -7296,8 +7296,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -7308,7 +7308,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-02T02:35:39Z",
         "error": "JPM Japan chart labels/year order changed",
         "ownerId": "growth:jpm",
@@ -7340,7 +7340,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-report",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "raymond-james-tsx",
         "page": 18,
         "dateBasis": "explicit-observation-date",
@@ -7348,8 +7348,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE"
@@ -7373,7 +7373,7 @@
       },
       "meanSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-10-23T20:07:43Z",
         "error": "Discovery: Publisher returned HTTP 403; browser fallback stopped; Report: Publisher returned HTTP 403; browser fallback stopped; Scheduled-browser verification is overdue (48-hour limit)",
         "metrics": [
@@ -7405,14 +7405,14 @@
           "discoveryUrl": "https://emea.amova-am.com/api/insight/searchandfilter?page=1&pagesize=500&investortype=institutional&country=&lang=en",
           "page": 15,
           "sha256": "f69db7b8b25f72f359ed9b386d43f8f541ade11bacb012caa9d11796ef739dde",
-          "checkedAt": "2026-12-01T11:55:13Z",
+          "checkedAt": "2026-12-01T20:07:33Z",
           "parserVersion": "annual-growth-1",
           "frequency": "Latest public publication checked daily"
         },
         "sync": {
           "status": "ok",
-          "lastAttempt": "2026-12-01T11:55:13Z",
-          "lastSuccess": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
+          "lastSuccess": "2026-12-01T20:07:33Z",
           "error": null
         }
       },
@@ -7455,9 +7455,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "9d88dd5d066e66836d0cea10754991fb4bb8e72fe02b9f6c8c04a6c473176c37",
@@ -7516,7 +7516,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Discovery: Publisher returned HTTP 403; browser fallback stopped; Report: Publisher returned HTTP 403; browser fallback stopped; Scheduled-browser verification is overdue (48-hour limit)",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-10-23T20:07:43Z",
             "checkedAt": "2026-10-23T20:07:43Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -7589,9 +7589,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "index-dividend-anchors-1",
             "sha256": "ffd4d89c5baf2585bfcb714825bf79f0735b321650c9ddd8b4423dcf78ad6cd9",
@@ -7661,9 +7661,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:55:13Z",
-            "lastSuccess": "2026-12-01T11:55:13Z",
-            "checkedAt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
+            "lastSuccess": "2026-12-01T20:07:33Z",
+            "checkedAt": "2026-12-01T20:07:33Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "annual-growth-1",
             "sha256": "f69db7b8b25f72f359ed9b386d43f8f541ade11bacb012caa9d11796ef739dde",
@@ -7734,14 +7734,14 @@
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-report",
         "location": "Month-end factsheet; Index Fundamentals; HSI row; Dividend Yield (%)",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "hsi-index-yield",
         "page": 1
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "dividendYield"
@@ -7772,7 +7772,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 34,
         "dateBasis": "explicit-observation-date",
@@ -7780,8 +7780,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE"
@@ -7794,19 +7794,19 @@
         "publisher": "CICC Research / Wind",
         "url": "https://www.sohu.com/a/1092734089_120109837",
         "discoveryUrl": "https://www.sohu.com/a/1092734089_120109837",
-        "sha256": "15a529b227afd97f7f8359f0fd5e46629c84bb5530d7485b704f17bc827a754d",
+        "sha256": "f7366d88c48692ae70f28936a42000d14de02564d61617544fa7a44561e81028",
         "parserVersion": "cicc-valuation-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "dated-reference",
         "publicationDate": "2026-10-26",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "cicc-reference",
         "page": null
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "mean10YearForwardPE"
@@ -7850,7 +7850,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-02T02:35:39Z",
           "error": "Publisher robots policy unavailable",
           "ownerId": "growth:fsm",
@@ -7898,9 +7898,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -7958,12 +7958,12 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
             "parserVersion": "cicc-valuation-1",
-            "sha256": "15a529b227afd97f7f8359f0fd5e46629c84bb5530d7485b704f17bc827a754d",
+            "sha256": "f7366d88c48692ae70f28936a42000d14de02564d61617544fa7a44561e81028",
             "transport": "publisher-http",
             "evidenceNote": "Dates not separately disclosed remain null. checkedAt is retrieval/validation evidence, never an observation date.",
             "underlyingProvider": "Wind / CICC Research"
@@ -8031,7 +8031,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Expected one dated CSI factsheet header",
-            "lastAttempt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
             "lastSuccess": "2026-11-02T02:34:00Z",
             "checkedAt": "2026-11-02T02:34:00Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -8108,7 +8108,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "Publisher robots policy unavailable",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-02T02:35:39Z",
             "checkedAt": "2026-11-02T02:35:39Z",
             "latestAcceptedChange": "2026-10-26T11:03:14Z",
@@ -8188,7 +8188,7 @@
       },
       "yieldSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
         "lastSuccess": "2026-11-02T02:34:00Z",
         "error": "Expected one dated CSI factsheet header",
         "metrics": [
@@ -8198,7 +8198,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-02T02:35:39Z",
         "error": "Publisher robots policy unavailable",
         "ownerId": "growth:fsm",
@@ -8230,7 +8230,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41,
         "dateBasis": "explicit-observation-date",
@@ -8238,8 +8238,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -8257,7 +8257,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41
       },
@@ -8271,14 +8271,14 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -8317,7 +8317,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-02T02:35:39Z",
           "error": "JPM Japan chart labels/year order changed",
           "ownerId": "growth:jpm",
@@ -8365,9 +8365,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -8425,9 +8425,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -8498,9 +8498,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -8569,7 +8569,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "JPM Japan chart labels/year order changed",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-02T02:35:39Z",
             "checkedAt": "2026-11-02T02:35:39Z",
             "latestAcceptedChange": "2026-10-30T15:40:54Z",
@@ -8632,8 +8632,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -8644,7 +8644,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-02T02:35:39Z",
         "error": "JPM Japan chart labels/year order changed",
         "ownerId": "growth:jpm",
@@ -8676,7 +8676,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41,
         "dateBasis": "explicit-observation-date",
@@ -8684,8 +8684,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -8703,7 +8703,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41
       },
@@ -8717,14 +8717,14 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -8763,7 +8763,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-02T02:35:39Z",
           "error": "JPM Japan chart labels/year order changed",
           "ownerId": "growth:jpm",
@@ -8811,9 +8811,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -8871,9 +8871,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -8944,9 +8944,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -9015,7 +9015,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "JPM Japan chart labels/year order changed",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-02T02:35:39Z",
             "checkedAt": "2026-11-02T02:35:39Z",
             "latestAcceptedChange": "2026-10-30T15:40:54Z",
@@ -9078,8 +9078,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -9090,7 +9090,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-02T02:35:39Z",
         "error": "JPM Japan chart labels/year order changed",
         "ownerId": "growth:jpm",
@@ -9122,7 +9122,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41,
         "dateBasis": "explicit-observation-date",
@@ -9130,8 +9130,8 @@
       },
       "sync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -9149,7 +9149,7 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41
       },
@@ -9163,14 +9163,14 @@
         "parserVersion": "supplemental-sources-1",
         "frequency": "Publisher research; checked daily",
         "syncMode": "rolling-document",
-        "checkedAt": "2026-12-01T11:53:34Z",
+        "checkedAt": "2026-12-01T20:05:44Z",
         "adapterId": "jpm-daily",
         "page": 41
       },
       "meanSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -9209,7 +9209,7 @@
         },
         "sync": {
           "status": "retained",
-          "lastAttempt": "2026-12-01T11:55:13Z",
+          "lastAttempt": "2026-12-01T20:07:33Z",
           "lastSuccess": "2026-11-02T02:35:39Z",
           "error": "JPM Japan chart labels/year order changed",
           "ownerId": "growth:jpm",
@@ -9257,9 +9257,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -9317,9 +9317,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -9390,9 +9390,9 @@
             "estimateVintage": null,
             "checkStatus": "ok",
             "failureSummary": null,
-            "lastAttempt": "2026-12-01T11:53:34Z",
-            "lastSuccess": "2026-12-01T11:53:34Z",
-            "checkedAt": "2026-12-01T11:53:34Z",
+            "lastAttempt": "2026-12-01T20:05:44Z",
+            "lastSuccess": "2026-12-01T20:05:44Z",
+            "checkedAt": "2026-12-01T20:05:44Z",
             "latestAcceptedChange": "2026-12-01T04:15:40Z",
             "parserVersion": "supplemental-sources-1",
             "sha256": "b8698c10447886ccc67c114a61b473fceb9bec69ed0baecd83371bc6017e8f62",
@@ -9461,7 +9461,7 @@
             "estimateVintage": null,
             "checkStatus": "retained",
             "failureSummary": "JPM Japan chart labels/year order changed",
-            "lastAttempt": "2026-12-01T11:55:13Z",
+            "lastAttempt": "2026-12-01T20:07:33Z",
             "lastSuccess": "2026-11-02T02:35:39Z",
             "checkedAt": "2026-11-02T02:35:39Z",
             "latestAcceptedChange": "2026-10-30T15:40:54Z",
@@ -9524,8 +9524,8 @@
       },
       "yieldSync": {
         "status": "ok",
-        "lastAttempt": "2026-12-01T11:53:34Z",
-        "lastSuccess": "2026-12-01T11:53:34Z",
+        "lastAttempt": "2026-12-01T20:05:44Z",
+        "lastSuccess": "2026-12-01T20:05:44Z",
         "error": null,
         "metrics": [
           "forwardPE",
@@ -9536,7 +9536,7 @@
       },
       "growthSync": {
         "status": "retained",
-        "lastAttempt": "2026-12-01T11:55:13Z",
+        "lastAttempt": "2026-12-01T20:07:33Z",
         "lastSuccess": "2026-11-02T02:35:39Z",
         "error": "JPM Japan chart labels/year order changed",
         "ownerId": "growth:jpm",
@@ -9546,10 +9546,10 @@
       }
     }
   ],
-  "growthCheckAt": "2026-12-01T11:55:13Z",
+  "growthCheckAt": "2026-12-01T20:07:33Z",
   "growthRefresh": {
     "parserVersion": "annual-growth-1",
-    "checkedAt": "2026-12-01T11:55:13Z",
+    "checkedAt": "2026-12-01T20:07:33Z",
     "successfulIndices": [
       "sp500",
       "uk",
@@ -9588,8 +9588,8 @@
   },
   "definitionRegistryVersion": "source-definitions-2026-10-26.1",
   "modelConventionVersion": "tickerlantern-annual-forward-anchor-v2",
-  "snapshotId": "8b33a8d5ec02425afe1853c4ca31b9f9cda5d4c89d8207dfd28bc85b7eb2fb58",
-  "snapshotVersion": 16,
+  "snapshotId": "2d468bafe6cabc6dc203929d8052ef1b54c77fcc788280651d66cb1293df4a16",
+  "snapshotVersion": 17,
   "changeHistory": [
     {
       "snapshotId": "0f351cbc35c8c9f5927c30263efbb5ffdab58fc2e9564761ff3b88a46d1dd07d",
@@ -46602,13 +46602,104 @@
           "reason": "valuation-publisher-refresh"
         }
       ]
+    },
+    {
+      "snapshotId": "2d468bafe6cabc6dc203929d8052ef1b54c77fcc788280651d66cb1293df4a16",
+      "snapshotVersion": 17,
+      "acceptedAt": "2026-12-01T20:05:44Z",
+      "reason": "valuation-publisher-refresh",
+      "changes": [
+        {
+          "benchmark": "sp500",
+          "metric": "dividendYield",
+          "old": {
+            "value": 1.16,
+            "observationDate": "2026-11-27",
+            "method": null,
+            "definitionId": "ssga-index-yield:dividendYield",
+            "definitionVersion": "source-definitions-2026-10-26.1",
+            "state": "numeric",
+            "economicDefinition": {
+              "earningsBasis": "not applicable to yield",
+              "aggregation": "weighted average indicated annual dividends divided by price for the S&P 500 benchmark; not the SPY fund distribution yield",
+              "negativeEarners": "not disclosed",
+              "missingEstimates": "not disclosed",
+              "weighting": "not disclosed for this statistic",
+              "currency": "not disclosed for this ratio; dimensionless, no FX return is implied",
+              "methodologyVersion": "not disclosed",
+              "yieldConstruction": "weighted average indicated annual dividends divided by price for the S&P 500 benchmark; not the SPY fund distribution yield",
+              "taxTreatment": "indicated annual yield; gross/net withholding not separately specified",
+              "horizon": "published dividend anchor; construction as recorded",
+              "identity": "sp500",
+              "returnVariant": "dimensionless valuation or yield; no total-return series is being ingested"
+            },
+            "permittedUse": [
+              "display",
+              "first-payment-anchor"
+            ],
+            "evidenceStatus": "published-transcription",
+            "publisher": "State Street Investment Management",
+            "url": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy"
+          },
+          "new": {
+            "value": 1.16,
+            "observationDate": "2026-11-30",
+            "method": null,
+            "definitionId": "ssga-index-yield:dividendYield",
+            "definitionVersion": "source-definitions-2026-10-26.1",
+            "state": "numeric",
+            "economicDefinition": {
+              "earningsBasis": "not applicable to yield",
+              "aggregation": "weighted average indicated annual dividends divided by price for the S&P 500 benchmark; not the SPY fund distribution yield",
+              "negativeEarners": "not disclosed",
+              "missingEstimates": "not disclosed",
+              "weighting": "not disclosed for this statistic",
+              "currency": "not disclosed for this ratio; dimensionless, no FX return is implied",
+              "methodologyVersion": "not disclosed",
+              "yieldConstruction": "weighted average indicated annual dividends divided by price for the S&P 500 benchmark; not the SPY fund distribution yield",
+              "taxTreatment": "indicated annual yield; gross/net withholding not separately specified",
+              "horizon": "published dividend anchor; construction as recorded",
+              "identity": "sp500",
+              "returnVariant": "dimensionless valuation or yield; no total-return series is being ingested"
+            },
+            "permittedUse": [
+              "display",
+              "first-payment-anchor"
+            ],
+            "evidenceStatus": "published-transcription",
+            "publisher": "State Street Investment Management",
+            "url": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy"
+          },
+          "evidenceRevision": {
+            "oldSource": {
+              "publisher": "State Street Investment Management",
+              "url": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
+              "sha256": "75ec94ac3cbe9ea0966e9285dab78dd3e0ff05f21a2a50f72b680638978e36dc",
+              "parserVersion": "index-dividend-anchors-1",
+              "checkedAt": "2026-12-01T11:53:34Z",
+              "publicationDate": null,
+              "dateBasis": null
+            },
+            "newSource": {
+              "publisher": "State Street Investment Management",
+              "url": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
+              "sha256": "81ffd49032e73f0eaa295f9eb4fee2c1ab2b9ccecb7e4fa6e667712d38993587",
+              "parserVersion": "index-dividend-anchors-1",
+              "checkedAt": "2026-12-01T20:05:44Z",
+              "publicationDate": null,
+              "dateBasis": null
+            }
+          },
+          "reason": "valuation-publisher-refresh"
+        }
+      ]
     }
   ],
   "pipelineRun": {
-    "event": "schedule",
-    "runId": "46640688894",
-    "url": "https://github.com/rickyinbc-tech/est.tickerlantern.com/actions/runs/46640688894",
-    "checkedAt": "2026-12-01T11:55:13Z"
+    "event": "workflow_dispatch",
+    "runId": "46733645707",
+    "url": "https://github.com/rickyinbc-tech/est.tickerlantern.com/actions/runs/46733645707",
+    "checkedAt": "2026-12-01T20:07:33Z"
   },
   "statusMetadataRepair": {
     "appliedAt": "2026-10-23T10:22:07Z",
@@ -46636,7 +46727,7 @@
         "sp500"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46647,7 +46738,7 @@
         "em"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46656,7 +46747,7 @@
         "msci-canada"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46665,7 +46756,7 @@
         "eafe"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46674,7 +46765,7 @@
         "europe"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46683,7 +46774,7 @@
         "uk"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46692,7 +46783,7 @@
         "japan"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46701,7 +46792,7 @@
         "china"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46710,7 +46801,7 @@
         "india"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46719,7 +46810,7 @@
         "asia-ex-japan"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     },
     {
@@ -46728,7 +46819,7 @@
         "australia"
       ],
       "status": "ok",
-      "checkedAt": "2026-12-01T11:53:34Z",
+      "checkedAt": "2026-12-01T20:05:44Z",
       "error": null
     }
   ],

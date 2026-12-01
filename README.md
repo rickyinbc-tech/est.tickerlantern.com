@@ -37,6 +37,7 @@ python3 -m unittest discover -s tests -p "test_*.py"
 
 The site is the Cloudflare Worker `tickerlantern-est` (`wrangler.jsonc`). Since 30 November 2026 it deploys itself through **Cloudflare Workers Builds**: the Worker is connected to this repository's `main` branch (Cloudflare dashboard → the Worker → Settings → Builds), and every push to `main` runs `npm run build` and `npx wrangler deploy` on Cloudflare. That includes the daily data refresh's own commit, so a published snapshot reaches the live site without anyone deploying. Build logs are on the Worker's Deployments tab.
 
+- Pull request branches get a Worker Preview (a public preview address posted on the pull request). Its settings are the `previews` block in `wrangler.jsonc`; keep its service binding in step with the production one.
 - A manual deploy still works from a Mac signed in to Cloudflare: `git pull --ff-only && npx wrangler deploy`.
 - `.github/workflows/deploy.yml` ("Test site") only runs the tests on each push and pull request; it no longer deploys, so a push is deployed once, by Cloudflare. The `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are not used and can be deleted (the token stored there was rejected by Cloudflare on 1 December 2026).
 

@@ -26,7 +26,7 @@ The site is now built for the meeting first. An advisor taps the question the cl
 ```
 npm run build        # writes dist/ (about 15 seconds)
 npm test             # 1,950+ checks, no browser needed
-npm run preview      # serves dist/ on http://127.0.0.1:8764
+npm run preview      # serves dist/ on http://127.0.0.1:8764, with the live site's addresses and security policy
 node tests/browser_meeting.mjs http://127.0.0.1:8764   # optional: real-browser checks (needs Playwright)
 python3 -m unittest discover -s tests -p "test_*.py"
 ```

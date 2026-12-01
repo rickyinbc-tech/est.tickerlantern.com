@@ -1,6 +1,12 @@
 # Scheduled publisher browser checks
 
-The active Codex heartbeat **Refresh TickerLantern publisher valuations** runs
+Status on 1 December 2026: the last browser verification was on 8 November 2026
+(Nasdaq) and 23 October 2026 (Edelweiss), so the local heartbeat below is not
+running. Both publishers also refused automated requests from the hosted Claude
+workspace that day, which were not pursued. Their last observations stay in the
+feed with their dates. The weekly Claude maintenance task reports their age.
+
+The Codex heartbeat **Refresh TickerLantern publisher valuations** was set to run
 daily at 1 p.m. America/Vancouver in the existing chat. It needs the owner's Mac
 powered on, Codex running, the browser connection available, and saved GitHub
 access. GitHub Actions checks the other public sources at 23:15 UTC.
@@ -62,7 +68,9 @@ never renews the verification timestamp.
 
 The job records `status: browser-verified`, `lastBrowserCheck` and the hosted
 failure reason, distinct from a successful hosted request. An overdue check
-makes CI fail after retaining the figures and marks affected metrics retained.
+marks the affected metrics retained and adds a warning to the run (since 1 December
+2026 it no longer fails the run; the site flags card readings older than their
+limit as "May be out of date").
 Current P/E, historical mean and dividend yield keep independent dates. Newer
 observations win; equal dates prefer explicit primary 12-month-forward tables.
 

@@ -59,6 +59,24 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+      # Some publishers refuse GitHub's servers (Nasdaq, Edelweiss) or change their report layout. Their last
+      # validated observations are kept, each with its own date, and the site flags any card reading older than
+      # its limit as "May be out of date". So an unreachable publisher is reported as a warning on the run and in
+      # its summary, not as a failed run: a failure here would arrive every day while the site is behaving
+      # correctly. The run still fails when the tests fail or the snapshot cannot be published.
       - name: Report unavailable publisher jobs after retaining verified data
         if: steps.source_refresh.outcome == 'failure' || steps.growth_refresh.outcome == 'failure'
-        run: exit 1
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          feed = json.loads(Path('data/indices.json').read_text())
+          jobs = [job for job in [*feed.get('primarySourceJobs', []), *feed.get('sourceJobs', [])] if job.get('status') not in ('ok', 'browser-verified')]
+          for job in jobs:
+              print(f"::warning title=Publisher kept its last observation::{job['id']} ({job['status']}): {(job.get('error') or '')[:300]}")
+          for failure in feed.get('growthRefresh', {}).get('failures', []):
+              print(f"::warning title=Growth forecast kept its last observation::{failure['adapter']}: {failure['error'][:300]}")
+          oldest = sorted((row['asOf'], row['id']) for row in feed['indices'] if row.get('asOf'))[:3]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as stream:
+              stream.write(f"\n{len(jobs)} publisher job(s) kept their last observation. Oldest current readings: " + ', '.join(f'{i} {d}' for d, i in oldest) + '\n')
+          PY

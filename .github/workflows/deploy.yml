@@ -27,5 +27,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # Build first, so the tests check the same output Cloudflare builds and deploys (the committed dist/ can
+      # lag behind the daily data refresh, which commits only data/indices.json).
+      - name: Build
+        run: npm run build
       - name: Test
         run: npm test

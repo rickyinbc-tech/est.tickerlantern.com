@@ -31,7 +31,7 @@ node tests/browser_meeting.mjs http://127.0.0.1:8764   # optional: real-browser 
 python3 -m unittest discover -s tests -p "test_*.py"
 ```
 
-`dist/` is committed. Rebuild and commit it with every change, because the deploy workflow tests before it builds.
+`dist/` and the generated `src/meet/facts.js` are committed. Rebuild and commit them with every change, because the deploy workflow tests before it builds. A build after the daily data refresh rewrites both (the Markets card reads the refreshed feed), so a deploy from a working copy leaves those files modified; commit them or discard them before the next pull.
 
 ### Deploy
 
@@ -48,7 +48,7 @@ Every number a card quotes lives in two files. Nothing is typed into page code.
 2. `data/meeting/tax-2026.json`: federal and BC brackets, dividend credits and the capital gains inclusion rate. For a new year copy it to `tax-2027.json`, update it, and set `tax_year` in `facts.json` to 2027 (the build picks the tax file by that year). `tests/meeting-models.test.mjs` pins the year and the brackets, so update it in the same change.
 3. `npm run build && npm test`. The build stops if a figure has no source, link or date. A figure older than its `stale_after_days` shows a visible "May be out of date" flag on every card that uses it, so a missed update is seen rather than hidden.
 
-OAS changes every quarter (January, April, July, October). CPP and the tax tables change each January. The TFSA limit for the next year is usually announced in November.
+OAS changes every quarter (January, April, July, October). CPP and the federal tax tables change each January. British Columbia's brackets are frozen at their 2026 levels for 2027 to 2030 (Budget 2026), so only its rates need checking in those years. The TFSA limit for the next year is usually announced in November.
 
 ### Where things are
 

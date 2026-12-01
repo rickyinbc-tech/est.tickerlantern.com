@@ -21,11 +21,12 @@ import { toHant } from './hant.mjs';
 const ORIGIN = 'https://tickerlantern.com', LANGS = ['en', 'zh'];
 const fileFor = path => (path === '/' ? 'index.html' : path.endsWith('/') ? path.slice(1) + 'index.html' : path.slice(1) + '.html');
 const written = { en: [], zh: [] };
-async function emit(lang, path, html) {
+async function emit(lang, path, html, { listed = true } = {}) {
   const file = (lang === 'zh' ? '.build/zh/' : 'dist/') + fileFor(path);
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
-  written[lang].push(path);
+  // Listed pages go to the sitemap and the offline list; the not-found page does neither.
+  if (listed) written[lang].push(path);
 }
 
 for (const card of CARDS) if (!CONTENT[card.id]) throw Error('No content for card ' + card.id);
@@ -196,6 +197,11 @@ async function presentPage(lang) {
   await emit(lang, '/present', page({ lang, path: '/present', title: u.presentTitle, description: u.presentHelp, body, bodyClass: 'ml-present', bare: true, scripts: ['/meet/present.js'], robots: false }));
 }
 
+async function notFoundPage(lang) {
+  const u = UI[lang], t = T(lang);
+  const body = `<main id="main" class="ml-narrow">${head(t('Page not found', '找不到這一頁'), t('That address is not on the site. Every question a client might ask is one tap from the home page.', '網站上沒有這個地址。客戶可能會問的每一個問題，都可以從主頁一按找到。'), lang)}<div class="ml-actions"><a class="ml-btn" href="${href('/', lang)}">${t('Go to the home page', '返回主頁')}</a><a class="ml-btn ml-btn--quiet" href="${href('/research/', lang)}">${u.nav.library}</a><a class="ml-btn ml-btn--quiet" href="${href('/search', lang)}">${u.search}</a></div></main>`;
+  await emit(lang, '/404', page({ lang, path: '/404', title: t('Page not found', '找不到這一頁'), description: t('That address is not on TickerLantern.', 'TickerLantern網站上沒有這個地址。'), body, scripts: [] }), { listed: false });
+}
 async function recapPage(lang) {
   const u = UI[lang];
   const body = `<main id="main"><div class="ml-recap-tools"><button type="button" class="ml-btn" data-act="print">${u.recapPrint}</button><a class="ml-btn ml-btn--quiet" data-act="back-meeting" href="${href('/meeting', lang)}">${u.meetingTitle}</a></div><div class="ml-recap-frame"><div class="ml-recap" data-recap><noscript><p>${u.recapEmpty}</p></noscript></div></div></main>`;
@@ -265,7 +271,7 @@ for (const card of CARDS) {
   catalog.cards.push({ id: card.id, slug: c.slug, chapter: c.chapter, kind: card.kind, q: c.q, short: c.short, think: c.notes.think, sources: sources.map(s => ({ text: s.text, url: s.url, asOf: s.asOf })) });
 }
 for (const lang of LANGS) {
-  await homePage(lang); await conversationsPage(lang); await planPage(lang); await marketsPage(lang); await meetingPage(lang); await presentPage(lang); await recapPage(lang); await glossaryPage(lang); await methodPage(lang); await hubPage(lang);
+  await homePage(lang); await conversationsPage(lang); await planPage(lang); await marketsPage(lang); await meetingPage(lang); await presentPage(lang); await recapPage(lang); await notFoundPage(lang); await glossaryPage(lang); await methodPage(lang); await hubPage(lang);
 }
 await designPage();
 

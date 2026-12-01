@@ -65,11 +65,15 @@ def url_for(path: str) -> str:
 
 
 def authored_pages() -> set[str]:
-    """Pages the build writes in both languages (the meeting pages). They are never machine translated."""
-    listing = ROOT / ".build/meeting.json"
-    if not listing.exists():
+    """Pages the build writes in both languages (the meeting pages and the not-found page). They are never machine translated."""
+    root = ROOT / ".build/zh"
+    if not root.exists():
         return set()
-    return set(json.loads(listing.read_text(encoding="utf-8"))["pages"]["zh"])
+    pages = set()
+    for path in root.rglob("*.html"):
+        rel = "/" + path.relative_to(root).as_posix()
+        pages.add("/" if rel == "/index.html" else rel[:-10] if rel.endswith("/index.html") else rel[:-5])
+    return pages
 
 
 def page_files():

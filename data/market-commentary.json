@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T23:41:59Z",
+  "model": "claude-sonnet-5-5",
+  "snapshotId": "1e2a8def3d3d09126dbff9cdb1015dc0a612e7e0585bb4d760c17ab5d14c45f8",
+  "feedPublishedAt": "2026-12-05T04:26:51Z",
+  "readingsFrom": "2026-10-28",
+  "readingsTo": "2026-11-06",
+  "en": {
+    "headline": "Three of four markets sit at or below their ten-year average forward P/E",
+    "points": [
+      "The Russell 2000 is at 23.9 against a ten-year average of 23.3, a gap of 2% above its average.",
+      "The STOXX Europe 600 is at 14.1 against 14.2 (1% below), the S&P 500 is at 17.7 against 19.1 (7% below), and the Nasdaq-100 is at 20.3 against 23.1 (12% below).",
+      "A valuation gap says little about what markets will do over the next year or two, so treat these as a snapshot, not a signal."
+    ]
+  },
+  "zh": {
+    "headline": "四個市場中有三個的預測市盈率處於十年平均水平或以下",
+    "points": [
+      "羅素2000指數的預測市盈率為23.9,十年平均為23.3,高於其平均水平2%。",
+      "STOXX歐洲600指數為14.1,對比14.2,低於平均1%;標普500指數為17.7,對比19.1,低於平均7%;納斯達克100指數為20.3,對比23.1,低於平均12%。",
+      "估值差距對未來一兩年的市場走勢參考價值有限,這些數字只是現況快照,並非訊號。"
+    ]
+  },
+  "inputs": {
+    "rows": [
+      {
+        "id": "sp500",
+        "pe": 17.7,
+        "mean": 19.1
+      },
+      {
+        "id": "nasdaq100",
+        "pe": 20.3,
+        "mean": 23.1
+      },
+      {
+        "id": "russell2000",
+        "pe": 23.85,
+        "mean": 23.33
+      },
+      {
+        "id": "stoxx600",
+        "pe": 14.1,
+        "mean": 14.2
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 404,
+    "estimatedUsd": 0.0068
+  }
+}

@@ -156,19 +156,19 @@ Rules:
 - If changes since the previous summary are supplied, mention the most notable one.
 - Plain, calm language a client understands. English for Canadian readers; Chinese in Traditional characters, standard written Chinese for Hong Kong readers (not Mandarin wording), saying the same thing with the same figures.
 
-Deliver the note by calling publish_note.
+Reply with the JSON object the schema describes.
 Headline: one short sentence (English up to 100 characters, Chinese up to 40). Points: 3 sentences, each short."""
 
 
-NOTE_PART = {'type': 'object', 'required': ['headline', 'points'], 'properties': {'headline': {'type': 'string'}, 'points': {'type': 'array', 'items': {'type': 'string'}}}}
-PUBLISH = {'name': 'publish_note', 'description': 'Publish the Markets note in English and Traditional Chinese.',
-           'input_schema': {'type': 'object', 'required': ['en', 'zh'], 'properties': {'en': NOTE_PART, 'zh': NOTE_PART}}}
+NOTE_PART = {'type': 'object', 'additionalProperties': False, 'required': ['headline', 'points'],
+             'properties': {'headline': {'type': 'string'}, 'points': {'type': 'array', 'items': {'type': 'string'}}}}
+SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['en', 'zh'], 'properties': {'en': NOTE_PART, 'zh': NOTE_PART}}
 
 
-def ask(api_key: str, messages: list[dict]) -> tuple[dict | None, dict]:
-    """One forced publish_note call; returns the tool_use block (input is the note) and usage."""
+def ask(api_key: str, messages: list[dict]) -> tuple[str, dict]:
+    """One call with a JSON schema (structured outputs), so the reply always parses."""
     body = json.dumps({'model': MODEL, 'max_tokens': 1500, 'system': SYSTEM, 'messages': messages,
-                       'tools': [PUBLISH], 'tool_choice': {'type': 'tool', 'name': 'publish_note'}}).encode()
+                       'output_config': {'format': {'type': 'json_schema', 'schema': SCHEMA}}}).encode()
     request = urllib.request.Request(API_URL, data=body, method='POST', headers={
         'x-api-key': api_key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
     try:
@@ -177,8 +177,7 @@ def ask(api_key: str, messages: list[dict]) -> tuple[dict | None, dict]:
     except urllib.error.HTTPError as error:
         detail = error.read().decode(errors='replace')[:400]
         raise RuntimeError(f'Claude API returned HTTP {error.code}: {detail}') from None
-    block = next((b for b in data.get('content', []) if b.get('type') == 'tool_use' and isinstance(b.get('input'), dict)), None)
-    return block, data.get('usage', {})
+    return ''.join(b.get('text', '') for b in data.get('content', []) if b.get('type') == 'text'), data.get('usage', {})
 
 
 def parse(text: str) -> dict:
@@ -218,21 +217,22 @@ def main() -> int:
     reply, problems = None, ['no reply']
     for attempt in (1, 2):
         try:
-            block, usage = ask(api_key, messages)
+            text, usage = ask(api_key, messages)
         except RuntimeError as error:
             warn(f'{error}. The previous summary is kept.')
             return 0
         for k in used:
             used[k] += int(usage.get(k, 0))
-        reply = block['input'] if block else None
-        problems = check(reply, inputs) if reply else ['no publish_note call in the reply']
+        try:
+            reply = json.loads(text)
+            problems = check(reply, inputs)
+        except json.JSONDecodeError as error:
+            problems = [f'reply was not valid JSON ({error})']
         if not problems:
             break
         print(f'Attempt {attempt} rejected: ' + '; '.join(problems))
-        fix = 'Please fix these problems and call publish_note again:\n- ' + '\n- '.join(problems)
-        if block:
-            messages += [{'role': 'assistant', 'content': [block]},
-                         {'role': 'user', 'content': [{'type': 'tool_result', 'tool_use_id': block['id'], 'is_error': True, 'content': fix}]}]
+        messages += [{'role': 'assistant', 'content': text},
+                     {'role': 'user', 'content': 'Please fix these problems and reply with the corrected JSON:\n- ' + '\n- '.join(problems)}]
     cost = used['input_tokens'] / 1e6 * PRICE_PER_MTOK['input'] + used['output_tokens'] / 1e6 * PRICE_PER_MTOK['output']
     if problems:
         warn('Summary failed its checks twice (' + '; '.join(problems)[:300] + '). The previous summary is kept.')

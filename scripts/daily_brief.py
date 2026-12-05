@@ -100,7 +100,7 @@ Rules:
 - Plain, calm language a client understands. English for Canadian readers. Chinese in Traditional characters, standard written Chinese for Hong Kong readers (not Mandarin wording), saying the same thing with the same figures.
 - Each event cites the ids of the sources it relies on (at least one).
 
-Deliver the brief by calling publish_brief, with "en" and "zh" holding the same number of events and points and the same source ids.
+Reply with the JSON object the schema describes, with "en" and "zh" holding the same number of events and points and the same source ids.
 Sizes: headline one sentence (English up to 110 characters, Chinese up to 45); intro 1 to 2 sentences; 2 to 4 events, "happened" and "meaning" 1 to 2 sentences each; longTerm 2 to 3 points (what the news means for long-term investors overall); positives 3 to 4; risks 2 to 4; habits 3 to 4; each point one or two short sentences."""
 
 
@@ -217,24 +217,26 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
     return problems
 
 
-PART = {'type': 'object', 'required': ['headline', 'intro', 'events', 'longTerm', 'positives', 'risks', 'habits'], 'properties': {
-    'headline': {'type': 'string'}, 'intro': {'type': 'string'},
-    'events': {'type': 'array', 'items': {'type': 'object', 'required': ['title', 'happened', 'meaning', 'sources'], 'properties': {
-        'title': {'type': 'string'}, 'happened': {'type': 'string'}, 'meaning': {'type': 'string'}, 'sources': {'type': 'array', 'items': {'type': 'integer'}}}}},
+EVENT = {'type': 'object', 'additionalProperties': False, 'required': ['title', 'happened', 'meaning', 'sources'], 'properties': {
+    'title': {'type': 'string'}, 'happened': {'type': 'string'}, 'meaning': {'type': 'string'}, 'sources': {'type': 'array', 'items': {'type': 'integer'}}}}
+PART = {'type': 'object', 'additionalProperties': False, 'required': ['headline', 'intro', 'events', *SECTIONS], 'properties': {
+    'headline': {'type': 'string'}, 'intro': {'type': 'string'}, 'events': {'type': 'array', 'items': EVENT},
     **{k: {'type': 'array', 'items': {'type': 'string'}} for k in SECTIONS}}}
-PUBLISH = {'name': 'publish_brief', 'description': 'Publish the daily brief in English and Traditional Chinese.',
-           'input_schema': {'type': 'object', 'required': ['en', 'zh'], 'properties': {'en': PART, 'zh': PART}}}
+SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['en', 'zh'], 'properties': {'en': PART, 'zh': PART}}
 
 
-def write(api_key: str, messages: list[dict], meter: Meter) -> tuple[dict, dict]:
-    """One forced publish_brief call: the reply arrives as a structured object, never as loose JSON text."""
-    data = call(api_key, {'model': MODEL, 'max_tokens': 6000, 'system': WRITE, 'messages': messages,
-                          'tools': [PUBLISH], 'tool_choice': {'type': 'tool', 'name': 'publish_brief'}})
+def write(api_key: str, messages: list[dict], meter: Meter) -> tuple[str, dict]:
+    """One call with a JSON schema (structured outputs), so the reply always parses."""
+    data = call(api_key, {'model': MODEL, 'max_tokens': 8000, 'system': WRITE, 'messages': messages,
+                          'output_config': {'format': {'type': 'json_schema', 'schema': SCHEMA}}})
     meter.add(data)
-    block = next((b for b in data.get('content', []) if b.get('type') == 'tool_use'), None)
-    if not block or not isinstance(block.get('input'), dict):
-        raise ValueError(f'no publish_brief call in the reply (stop_reason {data.get("stop_reason")})')
-    return block, block['input']
+    text = ''.join(b.get('text', '') for b in data.get('content', []) if b.get('type') == 'text')
+    if data.get('stop_reason') == 'max_tokens':
+        raise ValueError('the reply was cut off at the token limit; keep every passage short')
+    try:
+        return text, json.loads(text)
+    except json.JSONDecodeError as error:
+        raise ValueError(f'reply was not valid JSON ({error})') from None
 
 
 def parse(text: str) -> dict:
@@ -276,20 +278,19 @@ def main() -> int:
         messages = [{'role': 'user', 'content': f'Date: {today}.\n\nResearch notes:\n{notes}\n\nSources (cite by id):\n' + json.dumps(listing, ensure_ascii=False, indent=1)}]
         reply, problems = None, ['no reply']
         for attempt in (1, 2):
+            text = ''
             try:
-                block, reply = write(api_key, messages, meter)
+                text, reply = write(api_key, messages, meter)
                 problems = check(reply, usable)
             except ValueError as error:
-                block, problems = None, [str(error)]
+                problems = [str(error)]
             if not problems:
                 break
             print(f'Attempt {attempt} rejected: ' + '; '.join(problems))
-            fix = 'Please fix these problems and call publish_brief again:\n- ' + '\n- '.join(problems)
-            if block:
-                messages += [{'role': 'assistant', 'content': [block]},
-                             {'role': 'user', 'content': [{'type': 'tool_result', 'tool_use_id': block['id'], 'is_error': True, 'content': fix}]}]
-            else:
-                messages += [{'role': 'user', 'content': fix}] if messages[-1]['role'] == 'assistant' else []
+            fix = 'Please fix these problems and reply with the corrected JSON:\n- ' + '\n- '.join(problems)
+            messages += ([{'role': 'assistant', 'content': text}] if text else []) + [{'role': 'user', 'content': fix}]
+            if not text:  # nothing to correct: ask again from the same research
+                messages = messages[:1]
     except RuntimeError as error:
         warn(f'{error}. The previous brief is kept.')
         return 0

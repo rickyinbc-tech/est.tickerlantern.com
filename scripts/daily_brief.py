@@ -46,9 +46,26 @@ API_URL = 'https://api.anthropic.com/v1/messages'
 MAX_SEARCHES = 5
 
 ADVICE_EN = re.compile(r"\b(?:buy|sell(?!-off)|recommend\w*|you should|you must|guarantee\w*|overweight|underweight|undervalued|overvalued|bargain|will (?:rise|fall|drop|climb|rebound|recover))\b", re.I)
+# Chinese names of the same banks and fund companies.
+NAMES_ZH = re.compile(r"皇家銀行|道明|滿地可銀行|豐業銀行|帝國商業銀行|加拿大國家銀行|匯豐|宏利|永明|貝萊德|先鋒領航|富達|景順|萬信")
 ADVICE_ZH = re.compile(r"買入|賣出|沽出|沽售|你應該|建議你|必定|保證|增持|減持|抄底|一定會|必然會|低估|高估")
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
+# Numbers that are part of names and terms (S&P 500, Nasdaq-100, S&P/TSX 60, Russell 2000, Nikkei 225,
+# STOXX 600, DAX 40, G7, G20, 10-year yield, third quarter written Q3): allowed without a quote, and
+# left out of the English/Chinese comparison, which covers the figures that matter (rates, percentages, decimals).
+LABELS = {'1', '2', '3', '4', '5', '7', '10', '20', '30', '40', '50', '60', '100', '225', '300', '500', '600', '2000'}
+FIGURE = re.compile(r"\d+\.\d+|\d+(?=\s*(?:%|percent|per cent|percentage point|個百分點|基點|basis point|bps))", re.I)
 SECTIONS = {'longTerm': (2, 3), 'positives': (3, 4), 'risks': (2, 4), 'habits': (3, 4)}
+
+
+def today_year() -> str:
+    return datetime.now(timezone.utc).strftime('%Y')
+
+
+def figures(text: str) -> list[str]:
+    """The figures the two languages must share: decimals and percentages."""
+    text = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', text)
+    return [n[:-2] if n.endswith('.0') else n for n in FIGURE.findall(text)]
 
 
 def numbers(text: str) -> list[str]:
@@ -93,7 +110,7 @@ For each event, report what happened, when, and the key figures, citing the sour
 WRITE = """You write the daily brief for TickerLantern, an education site a Canadian financial advisor opens with long-term investors. Use only the research and quoted sources supplied.
 
 Rules:
-- Every figure you write must appear in one of the quoted source passages, written the same way. Never compute new figures. Use Arabic digits for those figures in both languages, and write small counts in words (three events, 三件大事). Do not write calendar dates (the page shows the date); weekday names are fine.
+- Every figure you write must appear in one of the quoted source passages, written the same way. Never compute new figures. Leave out large money amounts (millions, billions, trillions); rates, percentages and directions are what readers need. Use Arabic digits for those figures in both languages, and write small counts in words (three events, 三件大事). Do not write calendar dates (the page shows the date); weekday names are fine.
 - Education, not advice: never tell the reader to buy, sell or hold anything, never predict prices, never call anything cheap, undervalued or overvalued. "habits" describe what many long-term investors do in general (for example rebalancing back to a target mix, continuing regular contributions, keeping emergency cash separate, reviewing their plan with an advisor when their life changes, not when headlines change).
 - Never name a fund, ETF, bank or fund company. Countries, central banks, indices, governments and non-financial companies are fine.
 - Balance: "risks" must be as concrete and prominent as "positives". "positives" are durable reasons long-term investors stay invested, tied to this week's news where the sources allow, and otherwise well-established principles stated without figures.
@@ -121,6 +138,8 @@ def research(api_key: str, today: str, meter: Meter, covered: list[str]) -> tupl
     notes, sources, by_url = [], [], {}
 
     def source(url: str, title: str, age: str | None = None) -> dict:
+        if title and NAMES.search(title):  # the page lists source titles and never names a bank or fund company
+            title = ''
         if url not in by_url:
             by_url[url] = {'id': len(sources) + 1, 'url': url, 'title': title or urlparse(url).hostname, 'pageAge': age, 'quotes': []}
             sources.append(by_url[url])
@@ -187,7 +206,7 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
         long_limit = 420 if lang == 'en' else 200
         if any(len(x) > long_limit for x in passages(part)) or len(str(part.get('headline', ''))) > (130 if lang == 'en' else 55):
             problems.append(f'{lang} has a headline or passage that is too long')
-        if found := NAMES.search(text_of(part)):
+        if found := NAMES.search(text_of(part)) or (lang == 'zh' and NAMES_ZH.search(text_of(part))):
             problems.append(f'{lang} names "{found.group(0)}"; never name a fund, bank or fund company')
     if problems:
         return problems
@@ -204,16 +223,17 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
         problems.append(f'Chinese uses "{found.group(0)}"; describe and explain, never advise or predict')
     if found := SIMPLIFIED.search(text_of(zh)):
         problems.append(f'Chinese contains the Simplified character "{found.group(0)}"; write Traditional Chinese for Hong Kong readers')
-    quoted = set()
+    quoted = set(LABELS) | {str(int(today_year()) + k) for k in (-1, 0, 1)}
     for s in sources:
         for q in s['quotes'] + [s['title']]:
             quoted |= set(numbers(q))
     for lang in ('en', 'zh'):
-        stray = sorted(set(numbers(text_of(reply[lang]))) - quoted, key=lambda n: float(n))
+        text = re.sub(r'\d{1,2}\s*月份?', '月', text_of(reply[lang])) if lang == 'zh' else text_of(reply[lang])  # 11月 is a month name, not a figure
+        stray = sorted(set(numbers(text)) - quoted, key=lambda n: float(n))
         if stray:
             problems.append(f'{lang} quotes figures that are not in any quoted source passage: {", ".join(stray)}')
-    if Counter(numbers(text_of(en))) != Counter(numbers(text_of(zh))):
-        problems.append('English and Chinese must quote exactly the same figures, each the same number of times')
+    if Counter(figures(text_of(en))) != Counter(figures(text_of(zh))):
+        problems.append('English and Chinese must quote the same rates, percentages and decimal figures, each the same number of times')
     return problems
 
 

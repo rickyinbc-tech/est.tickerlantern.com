@@ -46,9 +46,43 @@ class Checks(unittest.TestCase):
         reply = good(); reply['en']['events'][2]['title'] = 'Stocks up 1.9%'; reply['zh']['events'][2]['title'] = '股市上升1.9%'
         self.assertTrue(any('not in any quoted source passage' in p for p in wb.check(reply, SOURCES)))
 
-    def test_languages_must_quote_the_same_figures(self):
-        reply = good(); reply['zh']['events'][1]['title'] = '就業增加'
-        self.assertTrue(any('same figures' in p for p in wb.check(reply, SOURCES)))
+    def test_languages_must_quote_the_same_rates_and_percentages(self):
+        reply = good(); reply['zh']['events'][1]['happened'] = '失業率上升。'
+        self.assertTrue(any('same rates, percentages' in p for p in wb.check(reply, SOURCES)))
+        reply = good(); reply['zh']['events'][0]['title'] = '利率維持2.5%'
+        self.assertTrue(wb.check(reply, SOURCES))
+
+    def test_numbers_in_names_and_terms_are_allowed(self):
+        reply = good()
+        reply['en']['events'][2]['happened'] = 'The S&P 500 and the 10-year yield rose in Q3.'
+        reply['zh']['events'][2]['happened'] = '標普500指數和十年期債息在第三季上升。'
+        self.assertEqual(wb.check(reply, SOURCES), [])
+
+    def test_chinese_month_names_pass_and_chinese_bank_names_fail(self):
+        reply = good(); reply['zh']['events'][1]['happened'] = '11月失業率為6.5%。'
+        self.assertEqual(wb.check(reply, SOURCES), [])
+        reply = good(); reply['zh']['habits'][0] = '加拿大皇家銀行的客戶。'
+        self.assertTrue(any('皇家銀行' in p for p in wb.check(reply, SOURCES)))
+
+
+class Research(unittest.TestCase):
+    def test_sources_quotes_and_titles(self):
+        reply = {'stop_reason': 'end_turn', 'usage': {'input_tokens': 10, 'output_tokens': 5, 'server_tool_use': {'web_search_requests': 2}}, 'content': [
+            {'type': 'web_search_tool_result', 'tool_use_id': 's1', 'content': [
+                {'type': 'web_search_result', 'url': 'https://www.example.ca/a', 'title': 'RBC profit beats estimates', 'page_age': 'December 4, 2026'},
+                {'type': 'web_search_result', 'url': 'http://insecure.example.com/b', 'title': 'Insecure'}]},
+            {'type': 'text', 'text': 'Bank profits rose.', 'citations': [{'type': 'web_search_result_location', 'url': 'https://www.example.ca/a', 'title': 'RBC profit beats estimates', 'cited_text': 'Profit rose 12%.'}]}]}
+        sent = []
+        original = wb.call
+        wb.call = lambda key, body: sent.append(body) or reply
+        try:
+            notes, sources = wb.research('k', '2026-12-05', wb.Meter(), ['Rate held'])
+        finally:
+            wb.call = original
+        self.assertEqual(notes, 'Bank profits rose. [sources 1]')
+        self.assertEqual([(s['id'], s['title'], s['quotes']) for s in sources], [(1, 'www.example.ca', ['Profit rose 12%.'])])
+        self.assertEqual(sent[0]['tools'][0]['type'], 'web_search_20250305')
+        self.assertIn('already covered: Rate held', sent[0]['messages'][0]['content'])
 
     def test_every_event_cites_a_real_source(self):
         reply = good(); reply['en']['events'][0]['sources'] = [9]

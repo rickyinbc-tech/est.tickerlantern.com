@@ -1,0 +1,54 @@
+name: Write Markets AI note
+# After each daily data refresh, writes the short AI note on /markets
+# (scripts/market_commentary.py) from the readings the Markets card shows.
+# It calls the Claude API only when those readings changed, using the
+# ANTHROPIC_API_KEY repository secret (a key from the TickerLantern workspace
+# in the Claude Console, which has its own monthly spend limit). Without the
+# secret, or if the note fails its checks, the run warns and keeps the last note.
+# The commit it pushes is deployed by Cloudflare Workers Builds like any other.
+on:
+  workflow_run:
+    workflows: ['Refresh public index observations']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Write a new note even if the readings have not changed'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: market-commentary
+  cancel-in-progress: false
+jobs:
+  note:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the Markets card's current readings
+        run: node scripts/build-facts.mjs
+      - name: Write the note
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/market_commentary.py ${{ inputs.force && '--force' || '' }}
+      - name: Publish the note
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/market-commentary.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'Write Markets AI note'
+            git pull --rebase origin main
+            git push
+          fi

@@ -17,8 +17,11 @@ import { esc, formatters, L } from '../src/meet/format.js';
 import { FACTS, TAX, MARKET } from '../src/meet/facts.js';
 import { planningGuides } from '../src/planning-guides.js';
 import { toHant } from './hant.mjs';
+import { commentaryHTML } from '../src/meet/commentary.js';
 
 const ORIGIN = 'https://tickerlantern.com', LANGS = ['en', 'zh'];
+// The Markets page's AI note (scripts/market_commentary.py); shown only while it matches the readings.
+const COMMENTARY = existsSync('data/market-commentary.json') ? JSON.parse(await readFile('data/market-commentary.json', 'utf8')) : null;
 const fileFor = path => (path === '/' ? 'index.html' : path.endsWith('/') ? path.slice(1) + 'index.html' : path.slice(1) + '.html');
 const written = { en: [], zh: [] };
 async function emit(lang, path, html, { listed = true } = {}) {
@@ -174,6 +177,7 @@ async function marketsPage(lang) {
 <div class="ml-tools"><p class="ml-kind">${badge(card.kind, lang)}<span>${esc(L(KINDS[card.kind].note, lang))}</span></p><a class="ml-btn ml-btn--quiet ml-btn--small" href="${href('/valuations', lang)}">${u.proView}</a></div>
 <h2 class="ml-ask">${esc(L(CONTENT.expensive.q, lang))}</h2>
 ${stageHTML(card, view, lang, { heading: 'h3' })}
+${commentaryHTML(COMMENTARY, MARKET, lang)}
 <section class="ml-fine" aria-label="${u.fine}"><div><h2>${u.assumptions}</h2><ul data-out="assume">${assumeHTML(view)}</ul></div><div><h2>${u.sources}</h2><ul class="ml-src">${sources.map(s => sourceItem(s, lang)).join('')}</ul></div></section>
 <section class="ml-section"><h2>${t('Related conversations', '相關的客戶對話')}</h2><ul class="ml-qlist">${['tenyear', 'timing', 'drop', 'range'].map(id => questionRow(cardById(id), lang)).join('')}</ul></section>
 <section class="ml-section"><div class="ml-panel"><h3>${t('Pro view: the valuation workbench', '專業版：估值工作台')}</h3><p>${t('All 21 benchmarks with forward price-to-earnings ratios, dividend yields, earnings-growth paths, a ten-year scenario lab and a sensitivity grid. Built for study, not for the meeting table.', '涵蓋全部21個基準指數的預測市盈率、股息率、盈利增長路徑、十年情景分析和敏感度分析。為研究而設，不適合在會議桌上使用。')}</p><p><a class="ml-btn ml-btn--small" href="${href('/valuations', lang)}">${u.proView}</a></p></div></section>

@@ -43,7 +43,7 @@ MODEL = 'claude-opus-5-5'
 PRICE_PER_MTOK = {'input': 4.0, 'output': 20.0}  # USD, Claude API pricing page, read 5 Dec 2026
 PRICE_PER_SEARCH = 0.01                         # USD 10 per 1,000 searches
 API_URL = 'https://api.anthropic.com/v1/messages'
-MAX_SEARCHES = 8
+MAX_SEARCHES = 5
 
 ADVICE_EN = re.compile(r"\b(?:buy|sell(?!-off)|recommend\w*|you should|you must|guarantee\w*|overweight|underweight|undervalued|overvalued|bargain|will (?:rise|fall|drop|climb|rebound|recover))\b", re.I)
 ADVICE_ZH = re.compile(r"買入|賣出|沽出|沽售|你應該|建議你|必定|保證|增持|減持|抄底|一定會|必然會|低估|高估")
@@ -100,9 +100,7 @@ Rules:
 - Plain, calm language a client understands. English for Canadian readers. Chinese in Traditional characters, standard written Chinese for Hong Kong readers (not Mandarin wording), saying the same thing with the same figures.
 - Each event cites the ids of the sources it relies on (at least one).
 
-Reply with JSON only:
-{"en": {"headline": "...", "intro": "...", "events": [{"title": "...", "happened": "...", "meaning": "...", "sources": [1]}], "longTerm": ["..."], "positives": ["..."], "risks": ["..."], "habits": ["..."]},
- "zh": {same keys, same number of events and points, same source ids}}
+Deliver the brief by calling publish_brief, with "en" and "zh" holding the same number of events and points and the same source ids.
 Sizes: headline one sentence (English up to 110 characters, Chinese up to 45); intro 1 to 2 sentences; 2 to 4 events, "happened" and "meaning" 1 to 2 sentences each; longTerm 2 to 3 points (what the news means for long-term investors overall); positives 3 to 4; risks 2 to 4; habits 3 to 4; each point one or two short sentences."""
 
 
@@ -219,6 +217,26 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
     return problems
 
 
+PART = {'type': 'object', 'required': ['headline', 'intro', 'events', 'longTerm', 'positives', 'risks', 'habits'], 'properties': {
+    'headline': {'type': 'string'}, 'intro': {'type': 'string'},
+    'events': {'type': 'array', 'items': {'type': 'object', 'required': ['title', 'happened', 'meaning', 'sources'], 'properties': {
+        'title': {'type': 'string'}, 'happened': {'type': 'string'}, 'meaning': {'type': 'string'}, 'sources': {'type': 'array', 'items': {'type': 'integer'}}}}},
+    **{k: {'type': 'array', 'items': {'type': 'string'}} for k in SECTIONS}}}
+PUBLISH = {'name': 'publish_brief', 'description': 'Publish the daily brief in English and Traditional Chinese.',
+           'input_schema': {'type': 'object', 'required': ['en', 'zh'], 'properties': {'en': PART, 'zh': PART}}}
+
+
+def write(api_key: str, messages: list[dict], meter: Meter) -> tuple[dict, dict]:
+    """One forced publish_brief call: the reply arrives as a structured object, never as loose JSON text."""
+    data = call(api_key, {'model': MODEL, 'max_tokens': 6000, 'system': WRITE, 'messages': messages,
+                          'tools': [PUBLISH], 'tool_choice': {'type': 'tool', 'name': 'publish_brief'}})
+    meter.add(data)
+    block = next((b for b in data.get('content', []) if b.get('type') == 'tool_use'), None)
+    if not block or not isinstance(block.get('input'), dict):
+        raise ValueError(f'no publish_brief call in the reply (stop_reason {data.get("stop_reason")})')
+    return block, block['input']
+
+
 def parse(text: str) -> dict:
     start, end = text.find('{'), text.rfind('}')
     if start < 0 or end <= start:
@@ -258,19 +276,20 @@ def main() -> int:
         messages = [{'role': 'user', 'content': f'Date: {today}.\n\nResearch notes:\n{notes}\n\nSources (cite by id):\n' + json.dumps(listing, ensure_ascii=False, indent=1)}]
         reply, problems = None, ['no reply']
         for attempt in (1, 2):
-            data = call(api_key, {'model': MODEL, 'max_tokens': 5000, 'system': WRITE, 'messages': messages})
-            meter.add(data)
-            text = ''.join(b.get('text', '') for b in data.get('content', []) if b.get('type') == 'text')
             try:
-                reply = parse(text)
+                block, reply = write(api_key, messages, meter)
                 problems = check(reply, usable)
-            except (ValueError, json.JSONDecodeError) as error:
-                problems = [f'reply was not valid JSON ({error})']
+            except ValueError as error:
+                block, problems = None, [str(error)]
             if not problems:
                 break
             print(f'Attempt {attempt} rejected: ' + '; '.join(problems))
-            messages += [{'role': 'assistant', 'content': text},
-                         {'role': 'user', 'content': 'Please fix these problems and reply with the corrected JSON only:\n- ' + '\n- '.join(problems)}]
+            fix = 'Please fix these problems and call publish_brief again:\n- ' + '\n- '.join(problems)
+            if block:
+                messages += [{'role': 'assistant', 'content': [block]},
+                             {'role': 'user', 'content': [{'type': 'tool_result', 'tool_use_id': block['id'], 'is_error': True, 'content': fix}]}]
+            else:
+                messages += [{'role': 'user', 'content': fix}] if messages[-1]['role'] == 'assistant' else []
     except RuntimeError as error:
         warn(f'{error}. The previous brief is kept.')
         return 0

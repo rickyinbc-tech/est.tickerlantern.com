@@ -1,0 +1,80 @@
+"""Checks for scripts/daily_brief.py that need no network or API key."""
+import copy
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+import daily_brief as wb  # noqa: E402
+
+SOURCES = [
+    {'id': 1, 'url': 'https://www.example-central-bank.ca/rates', 'title': 'Policy rate held at 2.25%', 'quotes': ['The bank held its policy rate at 2.25% on Wednesday.']},
+    {'id': 2, 'url': 'https://www.example-stats.ca/jobs', 'title': 'Labour force survey', 'quotes': ['Employment rose by 1,200 and the unemployment rate was 6.5%.']},
+    {'id': 3, 'url': 'https://www.example-news.com/markets', 'title': 'Stocks end week higher', 'quotes': ['The index gained 1.4% for the week.']},
+]
+
+
+def part(lang):
+    en = lang == 'en'
+    return {
+        'headline': 'Rates on hold and steady jobs set a calm week' if en else '利率不變，就業平穩，市場一週表現平靜',
+        'intro': 'Three events shaped the week.' if en else '本週有三件大事。',
+        'events': [
+            {'title': 'Rate held at 2.25%' if en else '利率維持2.25%', 'happened': 'The central bank held its rate.' if en else '央行維持利率不變。', 'meaning': 'Borrowing costs stay where they were.' if en else '借貸成本維持不變。', 'sources': [1]},
+            {'title': 'Jobs up 1,200' if en else '就業增加1,200個', 'happened': 'Unemployment was 6.5%.' if en else '失業率為6.5%。', 'meaning': 'Hiring is steady.' if en else '招聘情況平穩。', 'sources': [2]},
+            {'title': 'Stocks up 1.4%' if en else '股市上升1.4%', 'happened': 'The index rose for the week.' if en else '指數按週上升。', 'meaning': 'One week says little about the long run.' if en else '一週表現對長遠走勢參考價值不大。', 'sources': [3]},
+        ],
+        'longTerm': ['Nothing this week changes a long-term plan.', 'Diversification did its job.'] if en else ['本週的事件不會改變長線計劃。', '分散投資發揮了作用。'],
+        'positives': ['Company earnings tend to grow over time.', 'Dividends add to returns.', 'Time in the market has mattered more than timing.'] if en else ['企業盈利長遠傾向增長。', '股息會增加回報。', '留在市場的時間比捉時機更重要。'],
+        'risks': ['Inflation could stay high.', 'Trade tensions could hurt growth.'] if en else ['通脹可能持續高企。', '貿易緊張可能拖慢增長。'],
+        'habits': ['Many rebalance back to a target mix.', 'Many keep regular contributions going.', 'Many keep emergency cash separate.'] if en else ['很多人會重新平衡至目標比例。', '很多人會繼續定期供款。', '很多人會把應急現金分開存放。'],
+    }
+
+
+def good():
+    return {'en': part('en'), 'zh': part('zh')}
+
+
+class Checks(unittest.TestCase):
+    def test_a_faithful_brief_passes(self):
+        self.assertEqual(wb.check(good(), SOURCES), [])
+
+    def test_thousands_separators_and_trailing_zero(self):
+        self.assertEqual(wb.numbers('1,200 jobs, 6.50 and 2.0%'), ['1200', '6.50', '2'])
+
+    def test_figures_must_come_from_quoted_passages(self):
+        reply = good(); reply['en']['events'][2]['title'] = 'Stocks up 1.9%'; reply['zh']['events'][2]['title'] = '股市上升1.9%'
+        self.assertTrue(any('not in any quoted source passage' in p for p in wb.check(reply, SOURCES)))
+
+    def test_languages_must_quote_the_same_figures(self):
+        reply = good(); reply['zh']['events'][1]['title'] = '就業增加'
+        self.assertTrue(any('same figures' in p for p in wb.check(reply, SOURCES)))
+
+    def test_every_event_cites_a_real_source(self):
+        reply = good(); reply['en']['events'][0]['sources'] = [9]
+        self.assertTrue(any('source ids' in p for p in wb.check(reply, SOURCES)))
+        reply = good(); reply['zh']['events'][0]['sources'] = [2]
+        self.assertTrue(any('same source ids' in p for p in wb.check(reply, SOURCES)))
+
+    def test_names_advice_and_simplified_chinese_are_rejected(self):
+        for lang, text, word in [('en', 'This is a good time to buy.', 'buy'), ('en', 'Funds from Vanguard track it.', 'Vanguard'),
+                                 ('zh', '你應該留意。', '你應該'), ('zh', '这个市场。', 'Simplified')]:
+            reply = good(); reply[lang]['habits'][0] = text
+            self.assertTrue(any(word in p for p in wb.check(reply, SOURCES)), text)
+
+    def test_a_sell_off_can_be_reported(self):
+        reply = good(); reply['en']['events'][2]['happened'] = 'A midweek sell-off reversed by Friday.'
+        self.assertEqual(wb.check(reply, SOURCES), [])
+
+    def test_risks_get_room_and_shape_is_enforced(self):
+        reply = good()
+        for lang in ('en', 'zh'):
+            reply[lang]['positives'] = reply[lang]['positives'] + [reply[lang]['positives'][0]]
+            reply[lang]['risks'] = reply[lang]['risks'][:1]
+        self.assertTrue(wb.check(reply, SOURCES))
+        broken = copy.deepcopy(good()); broken['en']['events'] = broken['en']['events'][:1]
+        self.assertTrue(any('2 to 4 events' in p for p in wb.check(broken, SOURCES)))
+
+
+if __name__ == '__main__':
+    unittest.main()

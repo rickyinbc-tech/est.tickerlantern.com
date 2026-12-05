@@ -1,0 +1,41 @@
+name: Write daily brief
+# Every morning (about 5:20 am Vancouver), writes /daily-brief: the latest
+# market news for long-term investors, in English and Traditional Chinese
+# (scripts/daily_brief.py: Claude Opus 5.5 with web search, about US$0.50 a run).
+# Uses the ANTHROPIC_API_KEY repository secret. If the secret is missing, the API
+# fails or the draft fails its checks, the run warns and the previous brief stays.
+# The commit it pushes is deployed by Cloudflare Workers Builds like any other.
+on:
+  schedule:
+    - cron: '23 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Write the brief
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/daily_brief.py
+      - name: Publish the brief
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/daily-brief.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'Write daily brief'
+            git pull --rebase origin main
+            git push
+          fi

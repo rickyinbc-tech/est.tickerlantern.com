@@ -14,7 +14,7 @@ export function sectionOf(path) {
   const p = plainPath(path);
   if (p.startsWith('/conversations')) return 'conversations';
   if (p === '/plan') return 'plan';
-  if (p === '/markets' || p === '/valuations' || p === '/this-week') return 'markets';
+  if (p === '/markets' || p === '/valuations' || p === '/daily-brief') return 'markets';
   if (p === '/research/' || p.startsWith('/research/') && !/^\/research\/(?:banks|[a-z-]*bank-valuation|scotiabank-valuation)$/.test(p)) return 'library';
   return '';
 }

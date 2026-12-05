@@ -16,7 +16,7 @@ const mainOf = html => html.match(/<main\b[\s\S]*<\/main>/)[0];
 const visible = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const HUBS = ['/', '/conversations/', '/plan', '/markets', '/meeting', '/glossary', '/sources-and-method'];
 const cardPaths = CARDS.map(card => '/conversations/' + CONTENT[card.id].slug);
-const MEETING = [...HUBS, ...cardPaths, '/present', '/recap', '/this-week'];
+const MEETING = [...HUBS, ...cardPaths, '/present', '/recap', '/daily-brief'];
 
 test('every card has a page in English and in Traditional Chinese', async () => {
   for (const card of CARDS) for (const lang of ['en', 'zh']) {
@@ -234,7 +234,7 @@ test('every address the earlier site published still exists', async () => {
 
 test('the sitemap lists the new pages in both languages and leaves the tools out', async () => {
   const sitemap = await read('dist/sitemap.xml'), urls = new Set([...sitemap.matchAll(/<loc>https:\/\/tickerlantern\.com([^<]*)<\/loc>/g)].map(m => m[1]));
-  for (const path of [...cardPaths, '/conversations/', '/plan', '/markets', '/this-week', '/glossary', '/sources-and-method', '/analysis', '/valuations', '/research/']) { assert.ok(urls.has(path), path); assert.ok(urls.has('/zh' + path), '/zh' + path); }
+  for (const path of [...cardPaths, '/conversations/', '/plan', '/markets', '/daily-brief', '/glossary', '/sources-and-method', '/analysis', '/valuations', '/research/']) { assert.ok(urls.has(path), path); assert.ok(urls.has('/zh' + path), '/zh' + path); }
   assert.ok(urls.has('/') && urls.has('/zh/'));
   for (const path of ['/present', '/recap', '/meeting', '/design-system', '/search']) assert.ok(!urls.has(path), path);
 });

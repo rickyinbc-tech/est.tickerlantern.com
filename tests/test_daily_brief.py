@@ -1,11 +1,11 @@
-"""Checks for scripts/weekly_brief.py that need no network or API key."""
+"""Checks for scripts/daily_brief.py that need no network or API key."""
 import copy
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
-import weekly_brief as wb  # noqa: E402
+import daily_brief as wb  # noqa: E402
 
 SOURCES = [
     {'id': 1, 'url': 'https://www.example-central-bank.ca/rates', 'title': 'Policy rate held at 2.25%', 'quotes': ['The bank held its policy rate at 2.25% on Wednesday.']},
@@ -72,8 +72,8 @@ class Checks(unittest.TestCase):
             reply[lang]['positives'] = reply[lang]['positives'] + [reply[lang]['positives'][0]]
             reply[lang]['risks'] = reply[lang]['risks'][:1]
         self.assertTrue(wb.check(reply, SOURCES))
-        broken = copy.deepcopy(good()); broken['en']['events'] = broken['en']['events'][:2]
-        self.assertTrue(any('3 to 5 events' in p for p in wb.check(broken, SOURCES)))
+        broken = copy.deepcopy(good()); broken['en']['events'] = broken['en']['events'][:1]
+        self.assertTrue(any('2 to 4 events' in p for p in wb.check(broken, SOURCES)))
 
 
 if __name__ == '__main__':

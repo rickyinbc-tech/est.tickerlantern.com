@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Weekly brief for long-term investors (/this-week), in English and Traditional Chinese.
+"""Daily brief for long-term investors (/daily-brief), in English and Traditional Chinese.
 
 Two Claude calls:
-  1. Research, with web search: the 3 to 5 most important market and economic
-     events of the past 7 days for Canadian long-term investors, with quoted sources.
+  1. Research, with web search: the 2 to 4 most important market and economic
+     developments of the past day or two for Canadian long-term investors, with
+     quoted sources, skipping what the previous brief already covered.
   2. Writing, without tools: a bilingual brief built only from that research.
 
 Checks before anything is written (otherwise the previous brief is kept):
@@ -13,10 +14,11 @@ Checks before anything is written (otherwise the previous brief is kept):
   * no fund, bank or fund company is named, no buy/sell or price-prediction
     language, Traditional characters only;
   * risks get as much room as reasons for staying invested.
-A reply that fails is retried once with the problems listed.
+A reply that fails is retried once with the problems listed; otherwise the
+previous brief is kept.
 
-Needs ANTHROPIC_API_KEY. Standard library only. Run weekly by
-.github/workflows/weekly-brief.yml.
+Needs ANTHROPIC_API_KEY. Standard library only. Run every morning by
+.github/workflows/daily-brief.yml.
 """
 from __future__ import annotations
 
@@ -36,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from market_commentary import NAMES, SIMPLIFIED  # noqa: E402  (same rules as the Markets note)
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'data/weekly-brief.json'
+OUT = ROOT / 'data/daily-brief.json'
 MODEL = 'claude-opus-5-5'
 PRICE_PER_MTOK = {'input': 4.0, 'output': 20.0}  # USD, Claude API pricing page, read 5 Dec 2026
 PRICE_PER_SEARCH = 0.01                         # USD 10 per 1,000 searches
@@ -82,15 +84,16 @@ class Meter:
         return self.input / 1e6 * PRICE_PER_MTOK['input'] + self.output / 1e6 * PRICE_PER_MTOK['output'] + self.searches * PRICE_PER_SEARCH
 
 
-RESEARCH = """You research the past 7 days of market and economic news for TickerLantern, an education site a Canadian financial advisor uses with long-term investors (people investing for retirement, a home or their children's education over 5 years or more).
-Today is {today}. Search the web and find the 3 to 5 events from {start} to {today} that matter most to such investors: central bank decisions, inflation, jobs and growth data, large market moves, major policy or tax changes in Canada, and global events that moved markets. Cover Canada and the world.
+RESEARCH = """You research the latest market and economic news for TickerLantern, an education site a Canadian financial advisor uses with long-term investors (people investing for retirement, a home or their children's education over 5 years or more).
+Today is {today}. Search the web and find the 2 to 4 developments from {start} to {today} that matter most to such investors: central bank decisions, inflation, jobs and growth data, large market moves, major policy or tax changes in Canada, and global events that moved markets. Cover Canada and the world.
 Prefer primary and established sources (central banks, Statistics Canada, government sites, Reuters, AP, The Canadian Press, The Globe and Mail, CBC, BNN Bloomberg, Financial Times, Wall Street Journal, CNBC). Ignore opinion pieces, forecasts and stock tips.
-For each event, report what happened, when, and the key figures, citing the source for every figure."""
+For each event, report what happened, when, and the key figures, citing the source for every figure.
+{previous}"""
 
-WRITE = """You write the weekly brief for TickerLantern, an education site a Canadian financial advisor opens with long-term investors. Use only the research and quoted sources supplied.
+WRITE = """You write the daily brief for TickerLantern, an education site a Canadian financial advisor opens with long-term investors. Use only the research and quoted sources supplied.
 
 Rules:
-- Every figure you write must appear in one of the quoted source passages, written the same way. Never compute new figures. Use Arabic digits for those figures in both languages, and write small counts in words (three events, 三件大事). Do not write calendar dates (the page shows the week); weekday names are fine.
+- Every figure you write must appear in one of the quoted source passages, written the same way. Never compute new figures. Use Arabic digits for those figures in both languages, and write small counts in words (three events, 三件大事). Do not write calendar dates (the page shows the date); weekday names are fine.
 - Education, not advice: never tell the reader to buy, sell or hold anything, never predict prices, never call anything cheap, undervalued or overvalued. "habits" describe what many long-term investors do in general (for example rebalancing back to a target mix, continuing regular contributions, keeping emergency cash separate, reviewing their plan with an advisor when their life changes, not when headlines change).
 - Never name a fund, ETF, bank or fund company. Countries, central banks, indices, governments and non-financial companies are fine.
 - Balance: "risks" must be as concrete and prominent as "positives". "positives" are durable reasons long-term investors stay invested, tied to this week's news where the sources allow, and otherwise well-established principles stated without figures.
@@ -100,12 +103,13 @@ Rules:
 Reply with JSON only:
 {"en": {"headline": "...", "intro": "...", "events": [{"title": "...", "happened": "...", "meaning": "...", "sources": [1]}], "longTerm": ["..."], "positives": ["..."], "risks": ["..."], "habits": ["..."]},
  "zh": {same keys, same number of events and points, same source ids}}
-Sizes: headline one sentence (English up to 110 characters, Chinese up to 45); intro 1 to 2 sentences; 3 to 5 events, "happened" and "meaning" 1 to 2 sentences each; longTerm 2 to 3 points (what the week means for long-term investors overall); positives 3 to 4; risks 2 to 4; habits 3 to 4; each point one or two short sentences."""
+Sizes: headline one sentence (English up to 110 characters, Chinese up to 45); intro 1 to 2 sentences; 2 to 4 events, "happened" and "meaning" 1 to 2 sentences each; longTerm 2 to 3 points (what the news means for long-term investors overall); positives 3 to 4; risks 2 to 4; habits 3 to 4; each point one or two short sentences."""
 
 
-def research(api_key: str, today: str, meter: Meter) -> tuple[str, list[dict]]:
-    start = (datetime.fromisoformat(today) - timedelta(days=7)).date().isoformat()
-    messages = [{'role': 'user', 'content': RESEARCH.format(today=today, start=start)}]
+def research(api_key: str, today: str, meter: Meter, covered: list[str]) -> tuple[str, list[dict]]:
+    start = (datetime.fromisoformat(today) - timedelta(days=2)).date().isoformat()
+    previous = ('The previous brief already covered: ' + '; '.join(covered) + '. Repeat one of these only if there is a material new development, and say what is new.') if covered else ''
+    messages = [{'role': 'user', 'content': RESEARCH.format(today=today, start=start, previous=previous)}]
     tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': MAX_SEARCHES,
               'user_location': {'type': 'approximate', 'city': 'Vancouver', 'region': 'British Columbia', 'country': 'CA', 'timezone': 'America/Vancouver'}}]
     content: list[dict] = []
@@ -170,8 +174,8 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
             if not isinstance(part.get(key), str) or not part[key].strip():
                 problems.append(f'"{lang}.{key}" must be a non-empty string')
         events = part.get('events')
-        if not isinstance(events, list) or not 3 <= len(events) <= 5:
-            problems.append(f'"{lang}.events" must hold 3 to 5 events')
+        if not isinstance(events, list) or not 2 <= len(events) <= 4:
+            problems.append(f'"{lang}.events" must hold 2 to 4 events')
             events = []
         for i, e in enumerate(events, 1):
             if not isinstance(e, dict) or not all(isinstance(e.get(k), str) and e[k].strip() for k in ('title', 'happened', 'meaning')):
@@ -231,7 +235,7 @@ def clean(part: dict) -> dict:
 
 
 def warn(message: str) -> None:
-    print(f'::warning title=Weekly brief::{message}')
+    print(f'::warning title=Daily brief::{message}')
 
 
 def main() -> int:
@@ -241,15 +245,17 @@ def main() -> int:
         warn('ANTHROPIC_API_KEY is not set (repository secret); the previous brief is kept.')
         return 0
     meter, today = Meter(), datetime.now(timezone.utc).date().isoformat()
+    previous = json.loads(OUT.read_text()) if OUT.exists() else {}
+    covered = [e['title'] for e in previous.get('en', {}).get('events', [])]
     try:
-        notes, sources = research(api_key, today, meter)
+        notes, sources = research(api_key, today, meter, covered)
         if not notes or not any(s['quotes'] for s in sources):
             warn('Research returned no cited passages; the previous brief is kept.')
             return 0
         listing = [{'id': s['id'], 'title': s['title'], 'site': urlparse(s['url']).hostname, 'published': s.get('pageAge'), 'quoted_passages': s['quotes']} for s in sources if s['quotes']]
         cited = {s['id'] for s in sources if s['quotes']}
         usable = [s for s in sources if s['id'] in cited]
-        messages = [{'role': 'user', 'content': f'Week: {today} and the 7 days before.\n\nResearch notes:\n{notes}\n\nSources (cite by id):\n' + json.dumps(listing, ensure_ascii=False, indent=1)}]
+        messages = [{'role': 'user', 'content': f'Date: {today}.\n\nResearch notes:\n{notes}\n\nSources (cite by id):\n' + json.dumps(listing, ensure_ascii=False, indent=1)}]
         reply, problems = None, ['no reply']
         for attempt in (1, 2):
             data = call(api_key, {'model': MODEL, 'max_tokens': 5000, 'system': WRITE, 'messages': messages})
@@ -276,7 +282,7 @@ def main() -> int:
     doc = {
         'schemaVersion': 1,
         'generatedAt': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'weekEnding': today,
+        'asOf': today,
         'model': MODEL,
         'en': clean(reply['en']), 'zh': clean(reply['zh']),
         'sources': [{'id': i, 'title': keep[i]['title'], 'url': keep[i]['url'], 'published': keep[i].get('pageAge')} for i in used],

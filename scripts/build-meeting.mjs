@@ -18,15 +18,15 @@ import { FACTS, TAX, MARKET } from '../src/meet/facts.js';
 import { planningGuides } from '../src/planning-guides.js';
 import { toHant } from './hant.mjs';
 import { commentaryHTML } from '../src/meet/commentary.js';
-import { weeklyBody } from '../src/meet/weekly.js';
+import { dailyBody } from '../src/meet/daily.js';
 
 const ORIGIN = 'https://tickerlantern.com', LANGS = ['en', 'zh'];
 // The Markets page's AI note (scripts/market_commentary.py); shown only while it matches the readings.
 const COMMENTARY = existsSync('data/market-commentary.json') ? JSON.parse(await readFile('data/market-commentary.json', 'utf8')) : null;
-// The weekly brief for long-term investors (scripts/weekly_brief.py).
-const WEEKLY = existsSync('data/weekly-brief.json') ? JSON.parse(await readFile('data/weekly-brief.json', 'utf8')) : null;
-const WEEK_TITLE = { en: 'This week, for long-term investors', zh: '本週大事：長線投資者須知' };
-const WEEK_DECK = { en: 'The week’s biggest market news, what it means for people investing for years, and why many stay invested. Updated every Monday.', zh: '本週最重要的市場新聞、對長線投資者的意義，以及為何很多人選擇繼續投資。逢星期一更新。' };
+// The daily brief for long-term investors (scripts/daily_brief.py).
+const DAILY = existsSync('data/daily-brief.json') ? JSON.parse(await readFile('data/daily-brief.json', 'utf8')) : null;
+const DAILY_TITLE = { en: 'Daily brief for long-term investors', zh: '每日簡報：長線投資者須知' };
+const DAILY_DECK = { en: 'The latest market news, what it means for people investing for years, and why many stay invested. Updated every morning.', zh: '最新的市場新聞、對長線投資者的意義，以及為何很多人選擇繼續投資。每天早上更新。' };
 const fileFor = path => (path === '/' ? 'index.html' : path.endsWith('/') ? path.slice(1) + 'index.html' : path.slice(1) + '.html');
 const written = { en: [], zh: [] };
 async function emit(lang, path, html, { listed = true } = {}) {
@@ -158,7 +158,7 @@ async function homePage(lang) {
 <section class="ml-section" aria-labelledby="more-title"><h2 id="more-title">${t('More on TickerLantern', 'TickerLantern的其他內容')}</h2><ul class="ml-linklist">
   <li><a href="${href('/plan', lang)}"><strong>${u.planTitle}</strong><span>${u.planDeck}</span></a></li>
   <li><a href="${href('/markets', lang)}"><strong>${u.marketsTitle}</strong><span>${u.marketsDeck}</span></a></li>
-  <li><a href="${href('/this-week', lang)}"><strong>${WEEK_TITLE[lang]}</strong><span>${WEEK_DECK[lang]}</span></a></li>
+  <li><a href="${href('/daily-brief', lang)}"><strong>${DAILY_TITLE[lang]}</strong><span>${DAILY_DECK[lang]}</span></a></li>
   <li><a href="${href('/research/', lang)}"><strong>${u.nav.library}</strong><span>${t(`${planningGuides.length} visual guides to financial planning, each with charts you can change.`, `${planningGuides.length}篇圖解理財規劃指南，圖表中的數字都可以更改。`)}</span></a></li>
   <li><a href="${href('/glossary', lang)}"><strong>${u.glossaryTitle}</strong><span>${u.glossaryDeck}</span></a></li>
 </ul></section>
@@ -191,11 +191,11 @@ ${commentaryHTML(COMMENTARY, MARKET, lang)}
   await emit(lang, '/markets', page({ lang, path: '/markets', title: u.marketsTitle, description: u.marketsDeck, body }));
 }
 
-async function weekPage(lang) {
-  const body = `<main id="main" class="ml-wrap">${head(WEEK_TITLE[lang], WEEK_DECK[lang], lang)}
-${weeklyBody(WEEKLY, lang)}
+async function dailyPage(lang) {
+  const body = `<main id="main" class="ml-wrap">${head(DAILY_TITLE[lang], DAILY_DECK[lang], lang)}
+${dailyBody(DAILY, lang)}
 </main>`;
-  await emit(lang, '/this-week', page({ lang, path: '/this-week', title: WEEK_TITLE[lang], description: WEEK_DECK[lang], body }));
+  await emit(lang, '/daily-brief', page({ lang, path: '/daily-brief', title: DAILY_TITLE[lang], description: DAILY_DECK[lang], body }));
 }
 
 async function meetingPage(lang) {
@@ -288,7 +288,7 @@ for (const card of CARDS) {
   catalog.cards.push({ id: card.id, slug: c.slug, chapter: c.chapter, kind: card.kind, q: c.q, short: c.short, think: c.notes.think, sources: sources.map(s => ({ text: s.text, url: s.url, asOf: s.asOf })) });
 }
 for (const lang of LANGS) {
-  await homePage(lang); await conversationsPage(lang); await planPage(lang); await marketsPage(lang); await weekPage(lang); await meetingPage(lang); await presentPage(lang); await recapPage(lang); await notFoundPage(lang); await glossaryPage(lang); await methodPage(lang); await hubPage(lang);
+  await homePage(lang); await conversationsPage(lang); await planPage(lang); await marketsPage(lang); await dailyPage(lang); await meetingPage(lang); await presentPage(lang); await recapPage(lang); await notFoundPage(lang); await glossaryPage(lang); await methodPage(lang); await hubPage(lang);
 }
 await designPage();
 

@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T15:49:08Z",
+  "asOf": "2026-12-05",
+  "model": "claude-opus-5-5",
+  "en": {
+    "headline": "Mixed jobs news, an AI-led stock slide and cheaper oil: three days that tested patience",
+    "intro": "Four developments from Thursday and Friday matter most to long-term investors: jobs reports in Canada and the U.S., a sharp drop in AI-related stocks, and falling oil prices. The Bank of Canada makes its final rate decision of the year on Wednesday, and the U.S. Federal Reserve also meets next week.",
+    "events": [
+      {
+        "title": "Canada's unemployment rate fell to 6.4%",
+        "happened": "Statistics Canada said the unemployment rate fell 0.3 percentage points to 6.4% in November, down from 6.7 per cent in October, as employment edged up (+24,000; +0.1%). Job gains were mostly in line with a Reuters poll that expected 20,000 positions.",
+        "meaning": "The drop came mostly from fewer people searching for work rather than a surge in hiring, so it looks better than it is. It was the last major data before the Bank of Canada's Wednesday decision, which matters for anyone with a mortgage, a line of credit or bonds.",
+        "sources": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          34
+        ]
+      },
+      {
+        "title": "U.S. employers cut jobs in November",
+        "happened": "U.S. payroll employment was essentially unchanged in November (-6,000), when economists had expected a gain of 86,000 jobs. The unemployment rate moved down to 4% because the labour force contracted, and September's gain was revised down from 60,000 to just 3,000.",
+        "meaning": "The U.S. is Canada's biggest trading partner, so a cooling U.S. job market can reach Canadian businesses. After the report, the 10-year Treasury yield fell to around 5% as traders pared bets on additional rate increases.",
+        "sources": [
+          14,
+          19,
+          20,
+          25
+        ]
+      },
+      {
+        "title": "AI stocks slid on Wall Street while the TSX ended the week higher",
+        "happened": "On Friday the S&P 500 fell 1.47% and chipmakers Nvidia and AMD fell over 7% after a report raised doubts about revenue growth at OpenAI. The S&P/TSX composite index was down 12.80 points on Friday, but on the week it gained 619 points, or 1.8%.",
+        "meaning": "The week showed how much a narrow group of AI stocks can move U.S. indexes, even though the major U.S. averages were close to flat on the week. The more diversified Canadian index still ended the week up, though Canadian tech names such as Celestica, which declined 11.15%, were not spared.",
+        "sources": [
+          10,
+          11,
+          12,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "title": "Oil prices kept falling on supply worries",
+        "happened": "Brent crude fell 1.61% on Friday as signs of ample global supplies outweighed concerns about U.S.-Iran clashes over the Strait of Hormuz. Over the past month Brent has fallen 6.97%, but it is still 43.44% higher than a year ago.",
+        "meaning": "Oil affects both Canadian energy stocks and the cost of living. One Canadian economist said that after sharp declines in pump prices over November, headline inflation is \"about to take a tumble.\"",
+        "sources": [
+          34,
+          42,
+          45
+        ]
+      }
+    ],
+    "longTerm": [
+      "Markets reacted quickly to single reports this week, but most of the moves were small over the full week. Short-term swings are a normal part of investing over many years.",
+      "Interest rates are now a central story in both Canada and the U.S. Rate decisions affect mortgages, lines of credit and bond values, which is why many investors look at their whole financial picture, not just their stocks.",
+      "The AI stock slide is a reminder that when a few large companies make up a big part of an index, their news can move the whole index."
+    ],
+    "positives": [
+      "The Canadian unemployment rate was down 0.2 percentage points from a year earlier, a sign the job market has not weakened over the past year.",
+      "The S&P/TSX composite index gained 1.8% on the week despite Friday's drop in tech stocks, showing how spreading money across different industries can soften a hit to one sector.",
+      "U.S. average hourly earnings rose 3% from a year ago, so workers' pay is still growing.",
+      "Over long periods, steady saving, diversification and time in the market have historically mattered more than any single week's news."
+    ],
+    "risks": [
+      "Inflation sat at 3.1 per cent in October, just above the Bank of Canada's target range, and the Bank already raised its policy rate to 2.5 per cent in October. Higher rates can raise borrowing costs and weigh on bond prices.",
+      "The U.S. job market is weakening: payrolls fell in November and September's job gain was revised down to just 3,000. A slowing U.S. economy can affect Canadian exports and earnings.",
+      "Concentration risk is real: Nvidia and AMD fell over 7% in one day and the S&P 500 fell 1.47%, showing how a few AI stocks can drag down broad U.S. indexes.",
+      "Oil remains volatile, with Middle East tensions on one side and oversupply worries on the other. That can swing Canadian energy stocks and inflation in either direction."
+    ],
+    "habits": [
+      "Many long-term investors rebalance back to their target mix of stocks, bonds and cash on a regular schedule rather than in response to one week's headlines.",
+      "Many keep making regular contributions through ups and downs, so their money goes in at a range of prices over time.",
+      "Many keep an emergency fund in cash, separate from their investments, so surprise costs do not force them to dip into investments during a market drop.",
+      "Many review their plan with an advisor when their life changes, such as a mortgage renewal, a new job or retirement, rather than when the news changes."
+    ]
+  },
+  "zh": {
+    "headline": "就業數據好壞參半、AI股急跌、油價回落：考驗耐性的幾天",
+    "intro": "週四及週五有四項發展對長線投資者最重要：加拿大及美國的就業報告、AI相關股份急跌，以及油價下滑。加拿大央行將於週三公布年內最後一次利率決定，美國聯儲局亦會於下週開會。",
+    "events": [
+      {
+        "title": "加拿大失業率跌至6.4%",
+        "happened": "加拿大統計局表示，11月失業率下跌0.3個百分點至6.4%，低於10月的6.7%，就業人數輕微增加（+24,000；+0.1%）。職位增幅大致符合路透調查預期的20,000個。",
+        "meaning": "失業率下跌主要是因為求職人數減少，而非招聘大增，所以實際情況未如數字般理想。這是加拿大央行週三議息前最後一份主要經濟數據，對有按揭、信貸額或債券的人都有影響。",
+        "sources": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          34
+        ]
+      },
+      {
+        "title": "美國11月職位減少",
+        "happened": "美國11月非農業職位基本上沒有變動（-6,000），而經濟學家原本預期增加86,000個。失業率降至4%，原因是勞動人口收縮；9月的職位增幅亦由60,000個大幅下修至只有3,000個。",
+        "meaning": "美國是加拿大最大的貿易夥伴，美國就業市場轉弱可能影響加拿大企業。報告公布後，交易員減少押注進一步加息，10年期美國國債孳息率回落至約5%。",
+        "sources": [
+          14,
+          19,
+          20,
+          25
+        ]
+      },
+      {
+        "title": "華爾街AI股下滑，多倫多股市全週仍上升",
+        "happened": "週五有報道令人質疑OpenAI的收入增長，標普500指數下跌1.47%，晶片商Nvidia及AMD跌逾7%。多倫多S&P/TSX綜合指數週五下跌12.80點，但全週上升619點，即1.8%。",
+        "meaning": "本週顯示少數AI股份足以左右美國指數，不過美國主要指數全週大致持平。較分散的加拿大指數全週仍錄得升幅，但加拿大科技股亦未能倖免，例如Celestica下跌11.15%。",
+        "sources": [
+          10,
+          11,
+          12,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "title": "供應憂慮下油價持續回落",
+        "happened": "由於全球供應充裕的跡象蓋過美國與伊朗在荷姆茲海峽衝突的憂慮，布蘭特期油週五下跌1.61%。布蘭特期油過去一個月下跌6.97%，但仍比一年前高43.44%。",
+        "meaning": "油價同時影響加拿大能源股及生活成本。一位加拿大經濟師指出，11月油站價格大幅下跌後，整體通脹「即將大幅回落」。",
+        "sources": [
+          34,
+          42,
+          45
+        ]
+      }
+    ],
+    "longTerm": [
+      "本週市場對個別報告反應迅速，但以全週計大部分變動都不大。短期波動是長年投資的正常部分。",
+      "利率已成為加拿大及美國的焦點。利率決定會影響按揭、信貸額及債券價值，因此不少投資者會檢視整體財務狀況，而不只是股票。",
+      "AI股下滑提醒我們，當少數大型公司佔指數很大比重時，它們的消息足以牽動整個指數。"
+    ],
+    "positives": [
+      "加拿大失業率按年下跌0.2個百分點，顯示就業市場在過去一年並未轉弱。",
+      "儘管週五科技股下跌，S&P/TSX綜合指數全週仍上升1.8%，說明分散投資於不同行業有助緩和單一行業的衝擊。",
+      "美國平均時薪按年上升3%，工人薪酬仍在增長。",
+      "長遠而言，持續儲蓄、分散投資及長期留在市場，歷來比任何一週的消息更重要。"
+    ],
+    "risks": [
+      "加拿大10月通脹為3.1%，略高於加拿大央行的目標範圍，而央行已於10月將政策利率上調至2.5%。利率上升會增加借貸成本，並可能拖累債券價格。",
+      "美國就業市場正在轉弱：11月職位減少，9月職位增幅更下修至只有3,000個。美國經濟放緩可能影響加拿大出口及企業盈利。",
+      "集中風險確實存在：Nvidia及AMD單日跌逾7%，標普500指數下跌1.47%，可見少數AI股足以拖低美國大市。",
+      "油價仍然波動，一方面有中東緊張局勢，另一方面有供應過剩憂慮，可令加拿大能源股及通脹大幅上落。"
+    ],
+    "habits": [
+      "不少長線投資者會定期把股票、債券及現金重新平衡至目標比例，而不是因應一週的新聞而行動。",
+      "不少人無論市況好壞都持續定期供款，讓資金在不同價位逐步投入。",
+      "不少人把緊急備用現金與投資分開存放，以免在市場下跌時因突發開支而要動用投資。",
+      "不少人會在人生出現變化時，例如按揭續期、轉工或退休，與顧問檢視計劃，而不是在新聞變化時才這樣做。"
+    ]
+  },
+  "sources": [
+    {
+      "id": 1,
+      "title": "The Daily — Labour Force Survey, November 2026",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
+      "published": "1 days ago"
+    },
+    {
+      "id": 3,
+      "title": "Labour Statistics",
+      "url": "https://www.statcan.gc.ca/en/subjects-start/labour_",
+      "published": "7 days ago"
+    },
+    {
+      "id": 4,
+      "title": "Canada's unemployment rate falls to 6.4% in November",
+      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/04/bank-of-canada-set-for-rate-hike-after-november-broke-ugly-streak-for-jobs-bmo/",
+      "published": "0 days ago"
+    },
+    {
+      "id": 6,
+      "title": "Canada's unemployment rate falls to 6.4 per cent",
+      "url": "https://www.hrreporter.com/focus-areas/recruitment-and-staffing/canadas-unemployment-rate-falls-to-64-per-cent/395249",
+      "published": "0 days ago"
+    },
+    {
+      "id": 8,
+      "title": "Canada Labour Force Survey, November 2026",
+      "url": "https://www.forexfactory.com/news/1440346-canada-labour-force-survey-november-2026",
+      "published": null
+    },
+    {
+      "id": 10,
+      "title": "Stock Market News for Dec 4, 2026",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-4-132300717.html",
+      "published": "1 days ago"
+    },
+    {
+      "id": 11,
+      "title": "TSX edges lower in Friday trading, U.S. stocks also down as AI ...",
+      "url": "https://ca.finance.yahoo.com/news/p-tsx-composite-edges-higher-163413177.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 12,
+      "title": "Stock market news for Dec. 4, 2026",
+      "url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 14,
+      "title": "Stock Market Today: Dow, S&P Live Updates for December 4, 2026 ...",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/stock-market-today-dow-s-p-live-updates",
+      "published": "0 days ago"
+    },
+    {
+      "id": 16,
+      "title": "Stock market today: Dow, S&P 500, Nasdaq sink as AI sell-off deepens, ...",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 17,
+      "title": "TSX Flat by Close",
+      "url": "https://ca.finance.yahoo.com/news/tsx-flat-close-214400324.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 18,
+      "title": "Canada stocks lower at close of trade; S&P/TSX Composite down 0.04% ...",
+      "url": "https://www.investing.com/news/stock-market-news/canada-stocks-lower-at-close-of-trade-sptsx-composite-down-004-5068062",
+      "published": "0 days ago"
+    },
+    {
+      "id": 19,
+      "title": "Jobs report November 2026: Payrolls drop 6,000, unemployment 4%",
+      "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 20,
+      "title": "Employment Situation Summary - 2026 M11 Results",
+      "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+      "published": "1 days ago"
+    },
+    {
+      "id": 25,
+      "title": "U.S. lost 6,000 jobs in November even as unemployment rate dropped ...",
+      "url": "https://www.coindesk.com/markets/2026/12/04/u-s-lost-6-000-jobs-in-november-even-as-unemployment-rate-dropped-to-4",
+      "published": "1 days ago"
+    },
+    {
+      "id": 34,
+      "title": "Bank of Canada set for rate hike after November broke 'ugly streak' ...",
+      "url": "https://www.nationalobserver.com/2026/12/04/news/bank-canada-set-rate-hike-after-november-broke-ugly-streak-jobs-bmo",
+      "published": "0 days ago"
+    },
+    {
+      "id": 42,
+      "title": "Latest Oil Market News and Analysis for Dec. 3 - Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/latest-oil-market-news-and-analysis-for-dec-3",
+      "published": "2 days ago"
+    },
+    {
+      "id": 45,
+      "title": "Brent oil - Price - Chart - Historical Data - News",
+      "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
+      "published": "823 days ago"
+    }
+  ],
+  "usage": {
+    "inputTokens": 108062,
+    "outputTokens": 13871,
+    "searches": 5,
+    "estimatedUsd": 0.76
+  }
+}

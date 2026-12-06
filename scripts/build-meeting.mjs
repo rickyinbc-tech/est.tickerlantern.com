@@ -18,7 +18,7 @@ import { FACTS, TAX, MARKET } from '../src/meet/facts.js';
 import { planningGuides } from '../src/planning-guides.js';
 import { toHant } from './hant.mjs';
 import { commentaryHTML } from '../src/meet/commentary.js';
-import { dailyBody } from '../src/meet/daily.js';
+import { dailyBody, dailyTeaser } from '../src/meet/daily.js';
 
 const ORIGIN = 'https://tickerlantern.com', LANGS = ['en', 'zh'];
 // The Markets page's AI note (scripts/market_commentary.py); shown only while it matches the readings.
@@ -182,6 +182,7 @@ async function marketsPage(lang) {
   const body = `<main id="main" class="ml-wrap ml-card" data-card="expensive">${head(u.marketsTitle, u.marketsDeck, lang)}
 <div class="ml-tools"><p class="ml-kind">${badge(card.kind, lang)}<span>${esc(L(KINDS[card.kind].note, lang))}</span></p><a class="ml-btn ml-btn--quiet ml-btn--small" href="${href('/valuations', lang)}">${u.proView}</a></div>
 <h2 class="ml-ask">${esc(L(CONTENT.expensive.q, lang))}</h2>
+${dailyTeaser(DAILY, lang, href('/daily-brief', lang))}
 ${stageHTML(card, view, lang, { heading: 'h3' })}
 ${commentaryHTML(COMMENTARY, MARKET, lang)}
 <section class="ml-fine" aria-label="${u.fine}"><div><h2>${u.assumptions}</h2><ul data-out="assume">${assumeHTML(view)}</ul></div><div><h2>${u.sources}</h2><ul class="ml-src">${sources.map(s => sourceItem(s, lang)).join('')}</ul></div></section>

@@ -20,10 +20,13 @@ def part(lang):
         'headline': 'Rates on hold and steady jobs set a calm week' if en else '利率不變，就業平穩，市場一週表現平靜',
         'intro': 'Three events shaped the week.' if en else '本週有三件大事。',
         'events': [
-            {'title': 'Rate held at 2.25%' if en else '利率維持2.25%', 'happened': 'The central bank held its rate.' if en else '央行維持利率不變。', 'meaning': 'Borrowing costs stay where they were.' if en else '借貸成本維持不變。', 'sources': [1]},
-            {'title': 'Jobs up 1,200' if en else '就業增加1,200個', 'happened': 'Unemployment was 6.5%.' if en else '失業率為6.5%。', 'meaning': 'Hiring is steady.' if en else '招聘情況平穩。', 'sources': [2]},
-            {'title': 'Stocks up 1.4%' if en else '股市上升1.4%', 'happened': 'The index rose for the week.' if en else '指數按週上升。', 'meaning': 'One week says little about the long run.' if en else '一週表現對長遠走勢參考價值不大。', 'sources': [3]},
+            {'title': 'Rate held at 2.25%' if en else '利率維持2.25%', 'happened': 'The central bank held its rate.' if en else '央行維持利率不變。', 'outlook': 'If inflation keeps easing, borrowing costs could stay steady.' if en else '如果通脹繼續回落，借貸成本或可保持平穩。', 'meaning': 'Borrowing costs stay where they were.' if en else '借貸成本維持不變。', 'sources': [1]},
+            {'title': 'Jobs up 1,200' if en else '就業增加1,200個', 'happened': 'Unemployment was 6.5%.' if en else '失業率為6.5%。', 'outlook': 'Steady hiring supports spending.' if en else '招聘平穩有助支持消費。', 'meaning': 'Hiring is steady.' if en else '招聘情況平穩。', 'sources': [2]},
+            {'title': 'Stocks up 1.4%' if en else '股市上升1.4%', 'happened': 'The index rose for the week.' if en else '指數按週上升。', 'outlook': 'Short moves often reverse.' if en else '短期升跌經常逆轉。', 'meaning': 'One week says little about the long run.' if en else '一週表現對長遠走勢參考價值不大。', 'sources': [3]},
         ],
+        'tailwinds': [{'sector': 'financials', 'why': 'Steady rates keep lending margins stable.' if en else '利率平穩令銀行息差保持穩定。'}],
+        'headwinds': [{'sector': 'real_estate', 'why': 'Rates staying high keep borrowing costly.' if en else '利率維持高企令借貸成本偏高。'}],
+        'watch': ['The next jobs report.', 'Next week\'s inflation data.'] if en else ['下一份就業報告。', '下週的通脹數據。'],
         'longTerm': ['Nothing this week changes a long-term plan.', 'Diversification did its job.'] if en else ['本週的事件不會改變長線計劃。', '分散投資發揮了作用。'],
         'positives': ['Company earnings tend to grow over time.', 'Dividends add to returns.', 'Time in the market has mattered more than timing.'] if en else ['企業盈利長遠傾向增長。', '股息會增加回報。', '留在市場的時間比捉時機更重要。'],
         'risks': ['Inflation could stay high.', 'Trade tensions could hurt growth.'] if en else ['通脹可能持續高企。', '貿易緊張可能拖慢增長。'],
@@ -95,6 +98,32 @@ class Research(unittest.TestCase):
                                  ('zh', '你應該留意。', '你應該'), ('zh', '这个市场。', 'Simplified')]:
             reply = good(); reply[lang]['habits'][0] = text
             self.assertTrue(any(word in p for p in wb.check(reply, SOURCES)), text)
+
+    def test_sectors_are_fixed_keys_listed_the_same_way_in_both_languages(self):
+        reply = good(); reply['en']['tailwinds'][0]['sector'] = 'banks'
+        self.assertTrue(any('allowed "sector" key' in p for p in wb.check(reply, SOURCES)))
+        reply = good(); reply['zh']['tailwinds'][0]['sector'] = 'energy'
+        self.assertTrue(any('same sectors' in p for p in wb.check(reply, SOURCES)))
+        reply = good()
+        for lang in ('en', 'zh'):
+            reply[lang]['headwinds'] = [dict(reply[lang]['tailwinds'][0])]
+        self.assertTrue(any('both tailwinds and headwinds' in p for p in wb.check(reply, SOURCES)))
+        reply = good()
+        for lang in ('en', 'zh'):
+            reply[lang]['tailwinds'] = [{'sector': k, 'why': 'x'} for k in ('financials', 'energy', 'materials')]
+        self.assertTrue(any('same number of entries' in p for p in wb.check(reply, SOURCES)))
+
+    def test_sector_calls_are_rejected(self):
+        reply = good(); reply['en']['tailwinds'][0]['why'] = 'Banks should outperform.'
+        self.assertTrue(any('outperform' in p for p in wb.check(reply, SOURCES)))
+        reply = good(); reply['zh']['tailwinds'][0]['why'] = '銀行股會跑贏大市。'
+        self.assertTrue(any('跑贏' in p for p in wb.check(reply, SOURCES)))
+
+    def test_page_and_script_share_the_sector_keys(self):
+        js = (Path(__file__).resolve().parent.parent / 'src/meet/daily.js').read_text()
+        import re
+        block = js[js.index('export const SECTORS = {'):js.index('};', js.index('export const SECTORS = {'))]
+        self.assertEqual(sorted(re.findall(r'(\w+): \[', block)), sorted(wb.SECTORS))
 
     def test_a_sell_off_can_be_reported(self):
         reply = good(); reply['en']['events'][2]['happened'] = 'A midweek sell-off reversed by Friday.'

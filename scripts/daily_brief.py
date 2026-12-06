@@ -5,7 +5,9 @@ Two Claude calls:
   1. Research, with web search: the 2 to 4 most important market and economic
      developments of the past day or two for Canadian long-term investors, with
      quoted sources, skipping what the previous brief already covered.
-  2. Writing, without tools: a bilingual brief built only from that research.
+  2. Writing, without tools: a bilingual brief built only from that research: what
+     happened, what it could mean ahead, how a long-term investor might see it, the
+     sectors it tends to help or pressure, and what to watch next.
 
 Checks before anything is written (otherwise the previous brief is kept):
   * every event cites at least one source the search actually returned;
@@ -45,17 +47,22 @@ PRICE_PER_SEARCH = 0.01                         # USD 10 per 1,000 searches
 API_URL = 'https://api.anthropic.com/v1/messages'
 MAX_SEARCHES = 5
 
-ADVICE_EN = re.compile(r"\b(?:buy|sell(?!-off)|recommend\w*|you should|you must|guarantee\w*|overweight|underweight|undervalued|overvalued|bargain|will (?:rise|fall|drop|climb|rebound|recover))\b", re.I)
+ADVICE_EN = re.compile(r"\b(?:buy|sell(?!-off)|recommend\w*|you should|you must|guarantee\w*|overweight|underweight|undervalued|overvalued|bargain|outperform\w*|underperform\w*|top picks?|will (?:rise|fall|drop|climb|rebound|recover|surge|soar|plunge))\b", re.I)
 # Chinese names of the same banks and fund companies.
 NAMES_ZH = re.compile(r"皇家銀行|道明|滿地可銀行|豐業銀行|帝國商業銀行|加拿大國家銀行|匯豐|宏利|永明|貝萊德|先鋒領航|富達|景順|萬信")
-ADVICE_ZH = re.compile(r"買入|賣出|沽出|沽售|你應該|建議你|必定|保證|增持|減持|抄底|一定會|必然會|低估|高估")
+ADVICE_ZH = re.compile(r"買入|賣出|沽出|沽售|你應該|建議你|必定|保證|增持|減持|抄底|一定會|必然會|低估|高估|跑贏|跑輸|首選|必升|必跌|將會上升|將會下跌")
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
 # Numbers that are part of names and terms (S&P 500, Nasdaq-100, S&P/TSX 60, Russell 2000, Nikkei 225,
 # STOXX 600, DAX 40, G7, G20, 10-year yield, third quarter written Q3): allowed without a quote, and
 # left out of the English/Chinese comparison, which covers the figures that matter (rates, percentages, decimals).
 LABELS = {'1', '2', '3', '4', '5', '7', '10', '20', '30', '40', '50', '60', '100', '225', '300', '500', '600', '2000'}
 FIGURE = re.compile(r"\d+\.\d+|\d+(?=\s*(?:%|percent|per cent|percentage point|個百分點|基點|basis point|bps))", re.I)
-SECTIONS = {'longTerm': (2, 3), 'positives': (3, 4), 'risks': (2, 4), 'habits': (3, 4)}
+SECTIONS = {'longTerm': (2, 3), 'positives': (3, 4), 'risks': (2, 4), 'habits': (2, 3), 'watch': (2, 3)}
+# Sectors use fixed keys (the 11 GICS sectors plus bonds) so both languages and the page name them the same way;
+# src/meet/daily.js holds the display names. Tailwinds and headwinds get equal room.
+SECTORS = ['energy', 'materials', 'industrials', 'consumer_discretionary', 'consumer_staples', 'health_care',
+           'financials', 'information_technology', 'communication_services', 'utilities', 'real_estate', 'bonds']
+SECTOR_LISTS = ('tailwinds', 'headwinds')
 
 
 def today_year() -> str:
@@ -104,7 +111,7 @@ class Meter:
 RESEARCH = """You research the latest market and economic news for TickerLantern, an education site a Canadian financial advisor uses with long-term investors (people investing for retirement, a home or their children's education over 5 years or more).
 Today is {today}. Search the web and find the 2 to 4 developments from {start} to {today} that matter most to such investors: central bank decisions, inflation, jobs and growth data, large market moves, major policy or tax changes in Canada, and global events that moved markets. Cover Canada and the world.
 Prefer primary and established sources (central banks, Statistics Canada, government sites, Reuters, AP, The Canadian Press, The Globe and Mail, CBC, BNN Bloomberg, Financial Times, Wall Street Journal, CNBC). Ignore opinion pieces, forecasts and stock tips.
-For each event, report what happened, when, and the key figures, citing the source for every figure.
+For each event, report what happened, when, and the key figures, citing the source for every figure. Note which sectors (energy, materials, industrials, consumer discretionary, consumer staples, health care, financials, technology, communication services, utilities, real estate, and bonds) it most affects and why, as reported by the sources. Also list scheduled events in the next two weeks that the sources mention (central bank decisions, major data releases).
 {previous}"""
 
 WRITE = """You write the daily brief for TickerLantern, an education site a Canadian financial advisor opens with long-term investors. Use only the research and quoted sources supplied.
@@ -116,9 +123,12 @@ Rules:
 - Balance: "risks" must be as concrete and prominent as "positives". "positives" are durable reasons long-term investors stay invested, tied to this week's news where the sources allow, and otherwise well-established principles stated without figures.
 - Plain, calm language a client understands. English for Canadian readers. Chinese in Traditional characters, standard written Chinese for Hong Kong readers (not Mandarin wording), saying the same thing with the same figures.
 - Each event cites the ids of the sources it relies on (at least one).
+- For each event: "happened" is what happened; "outlook" is what it could mean for markets in the weeks and months ahead, written as conditions and possibilities ("if inflation keeps easing, ..."), never as a prediction; "meaning" is how a long-term investor might look at it.
+- "tailwinds" and "headwinds": the sectors this news tends to help or pressure, each with the mechanism in one sentence (for example, higher rates tend to weigh on utilities and real estate, which borrow heavily, while lifting banks' lending margins). Use only the sector keys the schema allows, never the same sector in both lists, and give both lists about the same number of entries. These describe how this kind of news usually works, not a forecast.
+- "watch": scheduled events or data in the next week or two from the research, and why each matters. Weekday names are fine; no dates.
 
 Reply with the JSON object the schema describes, with "en" and "zh" holding the same number of events and points and the same source ids.
-Sizes: headline one sentence (English up to 110 characters, Chinese up to 45); intro 1 to 2 sentences; 2 to 4 events, "happened" and "meaning" 1 to 2 sentences each; longTerm 2 to 3 points (what the news means for long-term investors overall); positives 3 to 4; risks 2 to 4; habits 3 to 4; each point one or two short sentences."""
+Sizes: headline one sentence (English up to 110 characters, Chinese up to 45); intro 1 to 2 sentences; 2 to 4 events, "happened", "outlook" and "meaning" 1 to 2 sentences each; tailwinds 1 to 4 and headwinds 1 to 4; watch 2 to 3; longTerm 2 to 3 points (what the news means for long-term investors overall); positives 3 to 4; risks 2 to 4; habits 2 to 3; each point one or two short sentences."""
 
 
 def research(api_key: str, today: str, meter: Meter, covered: list[str]) -> tuple[str, list[dict]]:
@@ -170,7 +180,9 @@ def passages(part: dict) -> list[str]:
     bits = [part.get('headline', ''), part.get('intro', '')]
     for e in part.get('events', []):
         if isinstance(e, dict):
-            bits += [e.get('title', ''), e.get('happened', ''), e.get('meaning', '')]
+            bits += [e.get('title', ''), e.get('happened', ''), e.get('outlook', ''), e.get('meaning', '')]
+    for key in SECTOR_LISTS:
+        bits += [x.get('why', '') for x in part.get(key, []) if isinstance(x, dict)] if isinstance(part.get(key), list) else []
     for key in SECTIONS:
         bits += part.get(key, []) if isinstance(part.get(key), list) else []
     return [b for b in bits if isinstance(b, str)]
@@ -195,14 +207,20 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
             problems.append(f'"{lang}.events" must hold 2 to 4 events')
             events = []
         for i, e in enumerate(events, 1):
-            if not isinstance(e, dict) or not all(isinstance(e.get(k), str) and e[k].strip() for k in ('title', 'happened', 'meaning')):
-                problems.append(f'{lang} event {i} needs "title", "happened" and "meaning"')
+            if not isinstance(e, dict) or not all(isinstance(e.get(k), str) and e[k].strip() for k in ('title', 'happened', 'outlook', 'meaning')):
+                problems.append(f'{lang} event {i} needs "title", "happened", "outlook" and "meaning"')
             elif not isinstance(e.get('sources'), list) or not e['sources'] or not all(isinstance(x, int) and x in ids for x in e['sources']):
                 problems.append(f'{lang} event {i} must cite at least one of the supplied source ids')
         for key, (low, high) in SECTIONS.items():
             items = part.get(key)
             if not isinstance(items, list) or not low <= len(items) <= high or not all(isinstance(x, str) and x.strip() for x in items):
                 problems.append(f'"{lang}.{key}" must hold {low} to {high} non-empty points')
+        for key in SECTOR_LISTS:
+            items = part.get(key)
+            if not isinstance(items, list) or not 1 <= len(items) <= 4 or not all(isinstance(x, dict) and x.get('sector') in SECTORS and isinstance(x.get('why'), str) and x['why'].strip() for x in items):
+                problems.append(f'"{lang}.{key}" must hold 1 to 4 entries, each an allowed "sector" key with a "why"')
+            elif len({x['sector'] for x in items}) != len(items):
+                problems.append(f'"{lang}.{key}" lists a sector twice')
         long_limit = 420 if lang == 'en' else 200
         if any(len(x) > long_limit for x in passages(part)) or len(str(part.get('headline', ''))) > (130 if lang == 'en' else 55):
             problems.append(f'{lang} has a headline or passage that is too long')
@@ -217,6 +235,13 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
         problems.append('each Chinese event must cite the same source ids as its English event')
     if len(en['risks']) < len(en['positives']) - 1:
         problems.append('give the risks about as much room as the positives')
+    for key in SECTOR_LISTS:
+        if sorted(x['sector'] for x in en[key]) != sorted(x['sector'] for x in zh[key]):
+            problems.append(f'English and Chinese "{key}" must list the same sectors')
+    if {x['sector'] for x in en['tailwinds']} & {x['sector'] for x in en['headwinds']}:
+        problems.append('a sector cannot be in both tailwinds and headwinds')
+    if abs(len(en['tailwinds']) - len(en['headwinds'])) > 1:
+        problems.append('give tailwinds and headwinds about the same number of entries')
     if found := ADVICE_EN.search(text_of(en)):
         problems.append(f'English uses "{found.group(0)}"; describe and explain, never advise or predict')
     if found := ADVICE_ZH.search(text_of(zh)):
@@ -237,10 +262,14 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
     return problems
 
 
-EVENT = {'type': 'object', 'additionalProperties': False, 'required': ['title', 'happened', 'meaning', 'sources'], 'properties': {
-    'title': {'type': 'string'}, 'happened': {'type': 'string'}, 'meaning': {'type': 'string'}, 'sources': {'type': 'array', 'items': {'type': 'integer'}}}}
-PART = {'type': 'object', 'additionalProperties': False, 'required': ['headline', 'intro', 'events', *SECTIONS], 'properties': {
+EVENT = {'type': 'object', 'additionalProperties': False, 'required': ['title', 'happened', 'outlook', 'meaning', 'sources'], 'properties': {
+    'title': {'type': 'string'}, 'happened': {'type': 'string'}, 'outlook': {'type': 'string'}, 'meaning': {'type': 'string'},
+    'sources': {'type': 'array', 'items': {'type': 'integer'}}}}
+SECTOR_ITEM = {'type': 'object', 'additionalProperties': False, 'required': ['sector', 'why'], 'properties': {
+    'sector': {'type': 'string', 'enum': SECTORS}, 'why': {'type': 'string'}}}
+PART = {'type': 'object', 'additionalProperties': False, 'required': ['headline', 'intro', 'events', *SECTOR_LISTS, *SECTIONS], 'properties': {
     'headline': {'type': 'string'}, 'intro': {'type': 'string'}, 'events': {'type': 'array', 'items': EVENT},
+    **{k: {'type': 'array', 'items': SECTOR_ITEM} for k in SECTOR_LISTS},
     **{k: {'type': 'array', 'items': {'type': 'string'}} for k in SECTIONS}}}
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['en', 'zh'], 'properties': {'en': PART, 'zh': PART}}
 
@@ -268,7 +297,9 @@ def parse(text: str) -> dict:
 
 def clean(part: dict) -> dict:
     out = {k: part[k].strip() for k in ('headline', 'intro')}
-    out['events'] = [{'title': e['title'].strip(), 'happened': e['happened'].strip(), 'meaning': e['meaning'].strip(), 'sources': sorted(set(e['sources']))} for e in part['events']]
+    out['events'] = [{'title': e['title'].strip(), 'happened': e['happened'].strip(), 'outlook': e['outlook'].strip(), 'meaning': e['meaning'].strip(), 'sources': sorted(set(e['sources']))} for e in part['events']]
+    for key in SECTOR_LISTS:
+        out[key] = [{'sector': x['sector'], 'why': x['why'].strip()} for x in part[key]]
     for key in SECTIONS:
         out[key] = [x.strip() for x in part[key]]
     return out

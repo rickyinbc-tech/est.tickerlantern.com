@@ -63,3 +63,22 @@ test('the built page matches the committed reading in both languages', async () 
   const markets = await readFile('dist/markets.html', 'utf8');
   assert.equal(markets.includes('href="/sentiment"'), sentimentValid(data));
 });
+
+test('one- and three-year table, economy readings and the summary show only with their data', () => {
+  const d = doc();
+  assert.doesNotMatch(sentimentBody(d, 'en'), /Over one and three years|Underneath the mood|Putting it together/, 'older files without these fields still render');
+  const row = (mean, worst) => ({ days: 100, mean, up: 0.8, worst });
+  d.average = 52.5; d.longCuts = [30, 60];
+  d.longRun = { '1y': { low: row(0.17, -0.168), mid: row(0.133, -0.21), high: row(0.141, -0.202), all: row(0.14, -0.21) }, '3y': { low: row(0.148, 0.07), mid: row(0.125, -0.015), high: row(0.123, 0.05), all: row(0.127, -0.015) }, share: { low: 0.107, mid: 0.543, high: 0.35 }, lastStart: { '1y': '2025-12-10', '3y': '2023-12-06' } };
+  d.economy = { since: '1993', consumerSentiment: { date: '2026-10-01', value: 48, previous: 48.1, average: 84.1 }, retailSales: { date: '2026-10-01', value: 6.8, previous: 6.6, average: 4.6 }, gdp: { date: '2026-07-01', value: 4.3, previous: 2.2, average: 2.6 }, unemployment: { date: '2026-11-01', value: 4, previous: 4.5, average: 5.6 } };
+  const market = { pe: 17.7, mean: 19.1, asOf: '2026-11-06', publisher: 'FactSet', url: 'https://insight.factset.com/x', growth: { year: 2026, growth: 33.3 } };
+  const en = sentimentBody(d, 'en', market), zh = sentimentBody(d, 'zh', market);
+  assert.match(en, /Average since 2015: 52\.5/);
+  assert.match(en, /Below 30[\s\S]*11%[\s\S]*\+17\.0%[\s\S]*−16\.8%/); assert.match(en, /No 10-year column/); assert.match(en, /worst year after a low reading was −16\.8%/);
+  assert.match(en, /Retail sales, change from a year earlier[\s\S]*\+6\.8%[\s\S]*October 2026[\s\S]*average since 1993 \+4\.6%/);
+  assert.match(en, /Q3 2026/); assert.match(en, /17\.7×[\s\S]*10-year average 19\.1×/); assert.match(en, /expected for 2026[\s\S]*\+33\.3%/);
+  assert.match(en, /3 of 4 readings are on the stronger side/, 'consumer sentiment below its average counts as weaker; low unemployment counts as stronger');
+  assert.match(en, /fred\.stlouisfed\.org/); assert.match(en, /insight\.factset\.com/);
+  assert.match(zh, /一年和三年之後/); assert.match(zh, /2026年第三季/); assert.match(zh, /有3項好過1993年以來的平均水平/); assert.match(zh, /沒有10年一欄/);
+  assert.doesNotMatch(en + zh, / style="|<script/);
+});

@@ -104,6 +104,47 @@ def read_feed() -> list[dict]:
         return []
 
 
+# ---- Economic readings (FRED, public CSV, standard library) -------------------------------------
+FRED = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id='
+SINCE = '1993-01-01'
+
+
+def fred(series_id: str) -> list[tuple[str, float]]:
+    with urllib.request.urlopen(urllib.request.Request(FRED + series_id, headers={'User-Agent': UA}), timeout=40) as r:
+        rows = r.read().decode('utf-8').strip().splitlines()[1:]
+    out = []
+    for line in rows:
+        d, _, v = line.partition(',')
+        if v not in ('', '.'):
+            out.append((d, float(v)))
+    return out
+
+
+def economy_from(series: dict[str, list[tuple[str, float]]]) -> dict:
+    """Latest readings, each with the comparison the page prints beside it."""
+    avg = lambda pts: sum(v for _, v in pts) / len(pts)  # noqa: E731
+    um = series['UMCSENT']; rs = series['RSAFS']; gdp = series['A191RL1Q225SBEA']; un = series['UNRATE']
+    yoy = [(rs[i][0], (rs[i][1] / rs[i - 12][1] - 1) * 100) for i in range(12, len(rs))]
+    since = lambda pts: [p for p in pts if p[0] >= SINCE]  # noqa: E731
+    year_ago = next(v for d, v in reversed(un) if d <= f'{int(un[-1][0][:4]) - 1}{un[-1][0][4:]}')
+    r1 = lambda v: round(v, 1)  # noqa: E731
+    return {
+        'consumerSentiment': {'date': um[-1][0], 'value': r1(um[-1][1]), 'previous': r1(um[-2][1]), 'average': r1(avg(since(um))), 'series': 'UMCSENT'},
+        'retailSales': {'date': yoy[-1][0], 'value': r1(yoy[-1][1]), 'previous': r1(yoy[-2][1]), 'average': r1(avg(since(yoy))), 'series': 'RSAFS'},
+        'gdp': {'date': gdp[-1][0], 'value': r1(gdp[-1][1]), 'previous': r1(gdp[-2][1]), 'average': r1(avg(since(gdp))), 'series': 'A191RL1Q225SBEA'},
+        'unemployment': {'date': un[-1][0], 'value': r1(un[-1][1]), 'previous': r1(year_ago), 'average': r1(avg(since(un))), 'series': 'UNRATE'},
+        'since': SINCE[:4],
+    }
+
+
+def economy(previous: dict | None) -> dict | None:
+    try:
+        return economy_from({k: fred(k) for k in ('UMCSENT', 'RSAFS', 'A191RL1Q225SBEA', 'UNRATE')})
+    except Exception as e:  # noqa: BLE001  (keep the last readings, each with its own date)
+        warn(f'FRED not read ({type(e).__name__}); keeping the last economic readings')
+        return previous
+
+
 # ---- Market data ---------------------------------------------------------------------------------
 def get_json(url: str, tries: int = 3):
     for k in range(tries):
@@ -275,6 +316,25 @@ def forward_stats(series, spx) -> dict:
     return out
 
 
+LONG_CUTS = (30, 60)
+
+
+def long_run(series, spx) -> dict:
+    """S&P 500 price change 1 year and 3 years (a year) after each day, by the 30 / 60 cut-offs."""
+    out = {}
+    groups = {'low': series < LONG_CUTS[0], 'mid': (series >= LONG_CUTS[0]) & (series <= LONG_CUTS[1]), 'high': series > LONG_CUTS[1], 'all': series == series}
+    for h, label in ((252, '1y'), (756, '3y')):
+        fwd = (spx.shift(-h) / spx).reindex(series.index) ** (252 / h) - 1
+        rows = {}
+        for key, mask in groups.items():
+            v = fwd[mask].dropna()
+            rows[key] = {'days': int(len(v)), 'mean': round(float(v.mean()), 4), 'up': round(float((v > 0).mean()), 3), 'worst': round(float(v.min()), 4)}
+        out[label] = rows
+    out['share'] = {k: round(float(m.mean()), 3) for k, m in groups.items() if k != 'all'}
+    out['lastStart'] = {label: series.index[series.index <= spx.index[-1 - h]][-1].strftime('%Y-%m-%d') for h, label in ((252, '1y'), (756, '3y'))}
+    return out
+
+
 def main() -> int:
     import pandas as pd
     params = json.loads((DIR / 'params.json').read_text())
@@ -320,6 +380,10 @@ def main() -> int:
         'quartiles': [round(float(series.quantile(q)), 1) for q in (0.25, 0.75)],
         'forward': forward_stats(series, spx),
         'statsFrom': series.index[0].strftime('%Y-%m-%d'),
+        'average': round(float(series.mean()), 1),
+        'longRun': long_run(series, spx),
+        'longCuts': list(LONG_CUTS),
+        'economy': economy(json.loads(OUT.read_text()).get('economy') if OUT.exists() else None),
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f"Gauge {doc['asOf']}: {doc['value']} ({doc['zone']}); survey {doc['survey']['weekEnding']} spread {doc['survey']['spread']:+}; families {doc['families']}")

@@ -19,12 +19,15 @@ import { planningGuides } from '../src/planning-guides.js';
 import { toHant } from './hant.mjs';
 import { commentaryHTML } from '../src/meet/commentary.js';
 import { dailyBody, dailyTeaser } from '../src/meet/daily.js';
+import { sentimentBody, sentimentTeaser, SENTIMENT_TITLE, SENTIMENT_DECK } from '../src/meet/sentiment.js';
 
 const ORIGIN = 'https://tickerlantern.com', LANGS = ['en', 'zh'];
 // The Markets page's AI note (scripts/market_commentary.py); shown only while it matches the readings.
 const COMMENTARY = existsSync('data/market-commentary.json') ? JSON.parse(await readFile('data/market-commentary.json', 'utf8')) : null;
 // The daily brief for long-term investors (scripts/daily_brief.py).
 const DAILY = existsSync('data/daily-brief.json') ? JSON.parse(await readFile('data/daily-brief.json', 'utf8')) : null;
+// The short-term sentiment gauge (scripts/sentiment_gauge.py, public data, no AI).
+const SENTIMENT = existsSync('data/sentiment-gauge.json') ? JSON.parse(await readFile('data/sentiment-gauge.json', 'utf8')) : null;
 const DAILY_TITLE = { en: 'Daily brief for long-term investors', zh: '每日簡報：長線投資者須知' };
 const DAILY_DECK = { en: 'The latest market news, what it means for people investing for years, and why many stay invested. Updated every morning.', zh: '最新的市場新聞、對長線投資者的意義，以及為何很多人選擇繼續投資。每天早上更新。' };
 const fileFor = path => (path === '/' ? 'index.html' : path.endsWith('/') ? path.slice(1) + 'index.html' : path.slice(1) + '.html');
@@ -159,6 +162,7 @@ async function homePage(lang) {
   <li><a href="${href('/plan', lang)}"><strong>${u.planTitle}</strong><span>${u.planDeck}</span></a></li>
   <li><a href="${href('/markets', lang)}"><strong>${u.marketsTitle}</strong><span>${u.marketsDeck}</span></a></li>
   <li><a href="${href('/daily-brief', lang)}"><strong>${DAILY_TITLE[lang]}</strong><span>${DAILY_DECK[lang]}</span></a></li>
+  <li><a href="${href('/sentiment', lang)}"><strong>${SENTIMENT_TITLE[lang]}</strong><span>${SENTIMENT_DECK[lang]}</span></a></li>
   <li><a href="${href('/research/', lang)}"><strong>${u.nav.library}</strong><span>${t(`${planningGuides.length} visual guides to financial planning, each with charts you can change.`, `${planningGuides.length}篇圖解理財規劃指南，圖表中的數字都可以更改。`)}</span></a></li>
   <li><a href="${href('/glossary', lang)}"><strong>${u.glossaryTitle}</strong><span>${u.glossaryDeck}</span></a></li>
 </ul></section>
@@ -185,6 +189,7 @@ async function marketsPage(lang) {
 ${dailyTeaser(DAILY, lang, href('/daily-brief', lang))}
 ${stageHTML(card, view, lang, { heading: 'h3' })}
 ${commentaryHTML(COMMENTARY, MARKET, lang)}
+${sentimentTeaser(SENTIMENT, lang, href('/sentiment', lang))}
 <section class="ml-fine" aria-label="${u.fine}"><div><h2>${u.assumptions}</h2><ul data-out="assume">${assumeHTML(view)}</ul></div><div><h2>${u.sources}</h2><ul class="ml-src">${sources.map(s => sourceItem(s, lang)).join('')}</ul></div></section>
 <section class="ml-section"><h2>${t('Related conversations', '相關的客戶對話')}</h2><ul class="ml-qlist">${['tenyear', 'timing', 'drop', 'range'].map(id => questionRow(cardById(id), lang)).join('')}</ul></section>
 <section class="ml-section"><div class="ml-panel"><h3>${t('Pro view: the valuation workbench', '專業版：估值工作台')}</h3><p>${t('All 21 benchmarks with forward price-to-earnings ratios, dividend yields, earnings-growth paths, a ten-year scenario lab and a sensitivity grid. Built for study, not for the meeting table.', '涵蓋全部21個基準指數的預測市盈率、股息率、盈利增長路徑、十年情景分析和敏感度分析。為研究而設，不適合在會議桌上使用。')}</p><p><a class="ml-btn ml-btn--small" href="${href('/valuations', lang)}">${u.proView}</a></p></div></section>
@@ -197,6 +202,15 @@ async function dailyPage(lang) {
 ${dailyBody(DAILY, lang)}
 </main>`;
   await emit(lang, '/daily-brief', page({ lang, path: '/daily-brief', title: DAILY_TITLE[lang], description: DAILY_DECK[lang], body }));
+}
+
+async function sentimentPage(lang) {
+  const t = T(lang);
+  const body = `<main id="main" class="ml-wrap" data-gauge>${head(SENTIMENT_TITLE[lang], SENTIMENT_DECK[lang], lang)}
+${sentimentBody(SENTIMENT, lang)}
+<section class="ml-section"><h2>${t('Related', '相關內容')}</h2><ul class="ml-linklist"><li><a href="${href('/markets', lang)}"><strong>${UI[lang].marketsTitle}</strong><span>${UI[lang].marketsDeck}</span></a></li><li><a href="${href('/daily-brief', lang)}"><strong>${DAILY_TITLE[lang]}</strong><span>${DAILY_DECK[lang]}</span></a></li></ul><ul class="ml-qlist">${['drop', 'timing'].map(id => questionRow(cardById(id), lang)).join('')}</ul></section>
+</main>`;
+  await emit(lang, '/sentiment', page({ lang, path: '/sentiment', title: SENTIMENT_TITLE[lang], description: SENTIMENT_DECK[lang], body }));
 }
 
 async function meetingPage(lang) {
@@ -289,7 +303,7 @@ for (const card of CARDS) {
   catalog.cards.push({ id: card.id, slug: c.slug, chapter: c.chapter, kind: card.kind, q: c.q, short: c.short, think: c.notes.think, sources: sources.map(s => ({ text: s.text, url: s.url, asOf: s.asOf })) });
 }
 for (const lang of LANGS) {
-  await homePage(lang); await conversationsPage(lang); await planPage(lang); await marketsPage(lang); await dailyPage(lang); await meetingPage(lang); await presentPage(lang); await recapPage(lang); await notFoundPage(lang); await glossaryPage(lang); await methodPage(lang); await hubPage(lang);
+  await homePage(lang); await conversationsPage(lang); await planPage(lang); await marketsPage(lang); await dailyPage(lang); await sentimentPage(lang); await meetingPage(lang); await presentPage(lang); await recapPage(lang); await notFoundPage(lang); await glossaryPage(lang); await methodPage(lang); await hubPage(lang);
 }
 await designPage();
 

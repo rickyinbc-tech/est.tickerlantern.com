@@ -64,6 +64,17 @@ OAS changes every quarter (January, April, July, October). CPP and the federal t
 
 Education, not advice. No fund, bank or fund company is named on a meeting page (a test enforces it). Every chart is labelled Historical data, Published data, Illustration from history, Hypothetical or Current rules. Every figure carries its source and date. Nothing typed into a card leaves the browser; a shared link or QR code holds only card names and changed numbers.
 
+## Short-term sentiment gauge (12 December 2026)
+
+`/sentiment` (and `/zh/sentiment`) shows one 0-100 reading of short-term trader sentiment, its last 12 months, what is moving it, and what the S&P 500 did next in the past by zone, with the worst 3-month outcome beside the averages. A panel on `/markets` and a link on the home page point to it.
+
+- **No AI, no API key.** `scripts/sentiment_gauge.py` is arithmetic on public data: Cboe daily options statistics (put/call ratios), Yahoo Finance daily prices (the S&P 500, its volatility indices, stock, bond, credit and leveraged ETFs used as measures; no fund is named on the page) and AAII's weekly survey from its public RSS feed (`insights.aaii.com/feed`; aaii.com itself refuses scripts, so it is not fetched).
+- **Daily run:** `.github/workflows/sentiment-gauge.yml`, Tuesday to Saturday at 11:40 UTC, after the previous trading day's Cboe file is out. It commits `data/sentiment-gauge.json` and the two growing input files, and Cloudflare deploys the commit. If a source fails, the run warns and the last reading stays; the page flags a reading older than 5 days.
+- **Model:** 67 inputs scored 0/50/100 against their own moving mean and standard deviation, fixed non-negative weights (`data/sentiment/params.json`), two-day smoothing. Zones are the bottom and top quarter of the gauge's readings since 2015 (below 42, above 63). If the survey is more than 21 days old the job switches to weights fitted without it.
+- **Files:** `data/sentiment/pc.csv` (put/call history), `aaii.csv` (weekly bull-bear spread from June 2022, by Thursday publication), `history.csv` (the gauge before 2025, fixed; the job recalculates everything from 1 January 2025, which the stored inputs reproduce exactly).
+- **Tests:** `tests/sentiment.test.mjs` (page), `tests/test_sentiment_gauge.py` (feed reader, standard library only), and `/sentiment` is in the meeting-page rules in `tests/meeting-pages.test.mjs`.
+- Run it by hand: `pip install pandas==3.0.5 numpy==2.5.3 && python3 scripts/sentiment_gauge.py && npm run build`.
+
 ## Ten-year holding period (8 November 2026)
 
 The index workbench, the 21-benchmark comparison, the sensitivity grid, the fixed teaching example and both CSV exports now use a ten-year holding period (policy `tickerlantern-forward-bridge-long-term-ten-year-v7`). Eleven calendar inputs feed ten NTM transitions. Long-term EPS proxies use Invesco's 2026 CMA Q3 update (estimates as of 30 June 2026), whose 10-year horizon matches the holding period. Saved browser scenarios migrate automatically; custom yearly paths keep every edited year and fill added years with the custom constant rate. See [docs/five-year-forecast-policy.md](docs/five-year-forecast-policy.md) (file name retained for existing links).

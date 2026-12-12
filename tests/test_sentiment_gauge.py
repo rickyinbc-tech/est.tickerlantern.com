@@ -50,3 +50,18 @@ class Zones(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Economy(unittest.TestCase):
+    def test_readings_and_comparisons(self):
+        months = [f'{y}-{m:02d}-01' for y in range(1992, 2027) for m in range(1, 13)][:-1]
+        series = {'UMCSENT': [(d, 80.0) for d in months[:-1]] + [(months[-1], 50.0)],
+                  'RSAFS': [(d, 100 * 1.05 ** (i / 12)) for i, d in enumerate(months)],
+                  'A191RL1Q225SBEA': [(d, 2.0) for d in months[::3][:-1]] + [(months[::3][-1], 4.3)],
+                  'UNRATE': [(d, 5.0) for d in months[:-12]] + [(d, 4.0) for d in months[-12:]]}
+        e = G.economy_from(series)
+        self.assertEqual(e['consumerSentiment']['value'], 50.0); self.assertEqual(e['consumerSentiment']['previous'], 80.0)
+        self.assertAlmostEqual(e['retailSales']['value'], 5.0, places=1); self.assertAlmostEqual(e['retailSales']['average'], 5.0, places=1)
+        self.assertEqual(e['gdp']['value'], 4.3); self.assertEqual(e['gdp']['previous'], 2.0)
+        self.assertEqual(e['unemployment']['value'], 4.0); self.assertEqual(e['unemployment']['previous'], 5.0)
+        self.assertEqual(e['since'], '1993')

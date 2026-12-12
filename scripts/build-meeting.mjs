@@ -6,7 +6,7 @@
 // uses, so each card reads fully before any script runs.
 import { libraryTags } from './library-tags.mjs';
 import { mkdir, writeFile, copyFile, readFile, readdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { CARDS, renderCard, cardById } from '../src/meet/cards.js';
 import { CONTENT, CHAPTERS, STAGES, KINDS, PLAYLISTS, PLAN, EXTRA_SOURCES } from '../src/meet/content.js';
@@ -28,6 +28,8 @@ const COMMENTARY = existsSync('data/market-commentary.json') ? JSON.parse(await 
 const DAILY = existsSync('data/daily-brief.json') ? JSON.parse(await readFile('data/daily-brief.json', 'utf8')) : null;
 // The short-term sentiment gauge (scripts/sentiment_gauge.py, public data, no AI).
 const SENTIMENT = existsSync('data/sentiment-gauge.json') ? JSON.parse(await readFile('data/sentiment-gauge.json', 'utf8')) : null;
+// The S&P 500 valuation and earnings-growth readings the Markets card already uses (data/indices.json), shown beside the gauge.
+const SP500 = (() => { const row = JSON.parse(readFileSync('data/indices.json', 'utf8')).indices.find(r => r.id === 'sp500'); if (!row || row.forwardPE == null) return null; const year = Number((row.asOf || '').slice(0, 4)); const growth = row.growthForecast?.estimates?.find(e => Number(e.year) === year) || null; return { pe: row.forwardPE, mean: row.mean10YearForwardPE, asOf: row.asOf, publisher: row.source?.publisher || '', url: row.source?.url || row.profileUrl, growth: growth && { year, growth: Number(growth.growth) } }; })();
 const DAILY_TITLE = { en: 'Daily brief for long-term investors', zh: '每日簡報：長線投資者須知' };
 const DAILY_DECK = { en: 'The latest market news, what it means for people investing for years, and why many stay invested. Updated every morning.', zh: '最新的市場新聞、對長線投資者的意義，以及為何很多人選擇繼續投資。每天早上更新。' };
 const fileFor = path => (path === '/' ? 'index.html' : path.endsWith('/') ? path.slice(1) + 'index.html' : path.slice(1) + '.html');
@@ -207,7 +209,7 @@ ${dailyBody(DAILY, lang)}
 async function sentimentPage(lang) {
   const t = T(lang);
   const body = `<main id="main" class="ml-wrap" data-gauge>${head(SENTIMENT_TITLE[lang], SENTIMENT_DECK[lang], lang)}
-${sentimentBody(SENTIMENT, lang)}
+${sentimentBody(SENTIMENT, lang, SP500)}
 <section class="ml-section"><h2>${t('Related', '相關內容')}</h2><ul class="ml-linklist"><li><a href="${href('/markets', lang)}"><strong>${UI[lang].marketsTitle}</strong><span>${UI[lang].marketsDeck}</span></a></li><li><a href="${href('/daily-brief', lang)}"><strong>${DAILY_TITLE[lang]}</strong><span>${DAILY_DECK[lang]}</span></a></li></ul><ul class="ml-qlist">${['drop', 'timing'].map(id => questionRow(cardById(id), lang)).join('')}</ul></section>
 </main>`;
   await emit(lang, '/sentiment', page({ lang, path: '/sentiment', title: SENTIMENT_TITLE[lang], description: SENTIMENT_DECK[lang], body }));

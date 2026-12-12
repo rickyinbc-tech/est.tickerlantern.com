@@ -40,7 +40,7 @@ test('the built Markets page carries the committed note exactly when it matches'
   const doc = JSON.parse(await readFile('data/market-commentary.json', 'utf8'));
   for (const [lang, file] of [['en', 'dist/markets.html'], ['zh', 'dist/zh/markets.html']]) {
     if (!existsSync(file)) continue;
-    const html = await readFile(file, 'utf8'), shown = html.includes('class="ml-section ml-ai"');
+    const html = await readFile(file, 'utf8'), shown = html.includes('aria-labelledby="ml-ai-title"'); // the daily-brief teaser shares the panel class
     assert.equal(shown, commentaryMatches(doc, MARKET), `${lang}: note shown only when it matches`);
   }
 });

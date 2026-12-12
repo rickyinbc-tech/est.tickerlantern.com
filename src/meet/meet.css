@@ -399,3 +399,8 @@ body.ml-spot-on .ml-pstage{touch-action:none}
   .ml-wrap,.ml-narrow{width:auto}
   .ml a{color:#000}
 }
+/* Short-term sentiment gauge (/sentiment): no script redraws its charts, so each is drawn wide and narrow and the screen picks one; the history table scrolls sideways on a phone. */
+.sg-narrow{display:none}
+@media(max-width:600px){.sg-wide{display:none}.sg-narrow{display:block}}
+.sg-table .ml-table{min-width:680px}
+.sg-table .ml-table th[scope=row]{min-width:8.5em}

@@ -288,5 +288,20 @@ class CutOff(unittest.TestCase):
         self.assertIn('research', written)
 
 
+class Backstage(unittest.TestCase):
+    def test_notes_about_the_research_never_reach_readers(self):
+        for lang, text in [('en', 'Canada releases inflation data (the research did not give a weekday).'),
+                           ('en', 'U.S. inflation details, which could not be confirmed.'),
+                           ('zh', '加拿大公布通脹數據（研究資料未有提供具體星期）。')]:
+            reply = good(); reply[lang]['watch'][0] = text
+            self.assertTrue(any('write for readers only' in p for p in wb.check(reply, SOURCES)), text)
+        self.assertEqual(wb.check(good(), SOURCES), [])
+
+    def test_research_looks_up_the_calendar_and_the_writer_is_told_to_write_for_readers(self):
+        self.assertIn('one search for the calendar of the next two weeks', wb.RESEARCH)
+        self.assertIn('never mention the research', wb.WRITE)
+        self.assertIn('"next week" when the day is not given', wb.WRITE)
+
+
 if __name__ == '__main__':
     unittest.main()

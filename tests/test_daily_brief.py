@@ -59,6 +59,8 @@ class Checks(unittest.TestCase):
     def test_languages_must_quote_the_same_rates_and_percentages(self):
         reply = good(); reply['zh']['events'][1]['happened'] = '失業率上升。'
         self.assertTrue(any('same rates, percentages' in p for p in wb.check(reply, SOURCES)))
+        # The retry is told exactly which figures differ, so the second attempt can fix them.
+        self.assertTrue(any('(differs: 6.5: 1 in English, 0 in Chinese)' in p for p in wb.check(reply, SOURCES)))
         reply = good(); reply['zh']['events'][0]['title'] = '利率維持2.5%'
         self.assertTrue(wb.check(reply, SOURCES))
 

@@ -261,8 +261,13 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
         stray = sorted(set(numbers(text)) - quoted, key=lambda n: float(n))
         if stray:
             problems.append(f'{lang} quotes figures that are not in any quoted source passage: {", ".join(stray)}')
-    if Counter(figures(text_of(en))) != Counter(figures(text_of(zh))):
-        problems.append('English and Chinese must quote the same rates, percentages and decimal figures, each the same number of times')
+    en_figures, zh_figures = Counter(figures(text_of(en))), Counter(figures(text_of(zh)))
+    if en_figures != zh_figures:
+        differ = sorted((n for n in set(en_figures) | set(zh_figures) if en_figures[n] != zh_figures[n]), key=float)
+        detail = '; '.join(f'{n}: {en_figures[n]} in English, {zh_figures[n]} in Chinese' for n in differ)
+        problems.append('English and Chinese must quote the same rates, percentages and decimal figures, each the same number of times '
+                        f'(differs: {detail}). Write each one as digits the same number of times in both languages, for example '
+                        '0.25 percentage point and 0.25個百分點, never "a quarter point" in one language and a number in the other')
     return problems
 
 

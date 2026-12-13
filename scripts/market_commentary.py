@@ -15,14 +15,15 @@ Checks before anything is written:
 A reply that fails is retried once with the problems listed; if it still fails,
 the previous file is kept and the run reports a warning.
 
-Needs ANTHROPIC_API_KEY (the TickerLantern workspace key in the Claude Console).
-Without it the script reports a warning and changes nothing. Standard library only.
+Signs in with scripts/claude_auth.py: workload identity in GitHub Actions (no stored
+key, charged to the TickerLantern workspace in the Claude Console), ANTHROPIC_API_KEY
+only for a local run. Without credentials the script reports a warning and changes
+nothing. Standard library only.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 import urllib.error
@@ -31,6 +32,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from claude_auth import AuthError, credentials  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FACTS_JS = ROOT / 'src/meet/facts.js'
@@ -165,12 +169,12 @@ NOTE_PART = {'type': 'object', 'additionalProperties': False, 'required': ['head
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['en', 'zh'], 'properties': {'en': NOTE_PART, 'zh': NOTE_PART}}
 
 
-def ask(api_key: str, messages: list[dict]) -> tuple[str, dict]:
+def ask(auth, messages: list[dict]) -> tuple[str, dict]:
     """One call with a JSON schema (structured outputs), so the reply always parses."""
     body = json.dumps({'model': MODEL, 'max_tokens': 1500, 'system': SYSTEM, 'messages': messages,
                        'output_config': {'format': {'type': 'json_schema', 'schema': SCHEMA}}}).encode()
     request = urllib.request.Request(API_URL, data=body, method='POST', headers={
-        'x-api-key': api_key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+        **auth.headers(), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
     try:
         with urllib.request.urlopen(request, timeout=120) as response:
             data = json.load(response)
@@ -206,9 +210,10 @@ def main() -> int:
     if previous and previous.get('inputs', {}).get('rows') == inputs['rows'] and not args.force:
         print('Readings unchanged since the last summary; no API call.')
         return 0
-    api_key = os.environ.get('ANTHROPIC_API_KEY', '').strip()
-    if not api_key:
-        warn('ANTHROPIC_API_KEY is not set (repository secret); the previous summary is kept.')
+    try:
+        auth = credentials()
+    except AuthError as error:
+        warn(f'{error} The previous summary is kept.')
         return 0
 
     prompt = {k: v for k, v in inputs.items() if k != 'rows'}
@@ -217,7 +222,7 @@ def main() -> int:
     reply, problems = None, ['no reply']
     for attempt in (1, 2):
         try:
-            text, usage = ask(api_key, messages)
+            text, usage = ask(auth, messages)
         except RuntimeError as error:
             warn(f'{error}. The previous summary is kept.')
             return 0

@@ -359,9 +359,9 @@ class ResearchFallback(unittest.TestCase):
 
 class DryRun(unittest.TestCase):
     def test_extra_sites_for_a_test_run_are_added_once_and_checked(self):
-        domains = wb.search_domains({'BRIEF_EXTRA_DOMAINS': 'finance.yahoo.com, google.com/finance  cbc.ca, https://bad, ;rm'})
+        domains = wb.search_domains({'BRIEF_EXTRA_DOMAINS': 'example-news.com, google.com/finance  cbc.ca, https://bad, ;rm'})
         self.assertEqual(domains[:len(wb.ALLOWED_DOMAINS)], wb.ALLOWED_DOMAINS)
-        self.assertEqual(domains[len(wb.ALLOWED_DOMAINS):], ['finance.yahoo.com', 'google.com/finance'])
+        self.assertEqual(domains[len(wb.ALLOWED_DOMAINS):], ['example-news.com', 'google.com/finance'])
         self.assertEqual(wb.search_domains({}), wb.ALLOWED_DOMAINS)
 
     def test_a_dry_run_prints_the_brief_and_leaves_the_live_file_alone(self):
@@ -383,6 +383,46 @@ class DryRun(unittest.TestCase):
         text = (Path(__file__).resolve().parent.parent / '.github/workflows/daily-brief.yml').read_text()
         self.assertIn("if: ${{ !inputs.dry_run }}", text)
         self.assertIn("python scripts/daily_brief.py ${{ inputs.dry_run && '--dry-run' || '' }}", text)
+
+
+class RateMoves(unittest.TestCase):
+    def test_one_rate_move_written_different_ways_is_one_figure(self):
+        self.assertEqual(wb.figures('The bank raised its rate by 25 basis points to 2.75%.'), ['25bp', '2.75'])
+        self.assertEqual(wb.figures('央行把利率上調四分之一個百分點至2.75%。'), ['25bp', '2.75'])
+        self.assertEqual(wb.figures('上調25個基點至2.75%'), ['25bp', '2.75'])
+        self.assertEqual(wb.figures('raised by a quarter of a percentage point'), ['25bp'])
+        self.assertEqual(wb.figures('a half-point cut, 0.5 percentage point, 半個百分點'), ['50bp', '50bp', '50bp'])
+        self.assertEqual(wb.figures('unemployment rose 0.3 percentage point'), ['0.3'])
+
+    def test_check_accepts_basis_points_in_english_and_words_in_chinese(self):
+        sources = copy.deepcopy(SOURCES); sources[0]['quotes'].append('The bank raised its rate by 25 basis points.')
+        reply = good()
+        reply['en']['events'][0]['happened'] = 'The central bank raised its rate by 25 basis points.'
+        reply['zh']['events'][0]['happened'] = '央行加息四分之一個百分點。'
+        self.assertEqual(wb.check(reply, sources), [])
+        reply['zh']['events'][0]['happened'] = '央行加息。'
+        self.assertTrue(any('25bp: 1 in English, 0 in Chinese' in p for p in wb.check(reply, sources)))
+
+
+class Portals(unittest.TestCase):
+    def test_yahoo_is_searched_but_stock_tip_articles_are_never_sources(self):
+        self.assertIn('finance.yahoo.com', wb.ALLOWED_DOMAINS)
+        self.assertNotIn('google.com/finance', wb.ALLOWED_DOMAINS)
+        reply = {'stop_reason': 'end_turn', 'usage': {}, 'content': [
+            {'type': 'web_search_tool_result', 'content': [
+                {'type': 'web_search_result', 'url': 'https://finance.yahoo.com/a', 'title': '3 TSX Stocks to Buy Now'},
+                {'type': 'web_search_result', 'url': 'https://finance.yahoo.com/b', 'title': 'TSX moves lower on falling oil prices'}]},
+            {'type': 'text', 'text': 'Stocks fell.', 'citations': [
+                {'url': 'https://finance.yahoo.com/a', 'title': '3 TSX Stocks to Buy Now', 'cited_text': 'Buy these 3 stocks.'},
+                {'url': 'https://finance.yahoo.com/b', 'title': 'TSX moves lower on falling oil prices', 'cited_text': 'The TSX fell 0.4%.'}]}]}
+        original = wb.call
+        wb.call = lambda auth, body: reply
+        try:
+            notes, sources = wb.research('k', '2026-12-14', wb.Meter(), [])
+        finally:
+            wb.call = original
+        self.assertEqual([(s['url'], s['quotes']) for s in sources], [('https://finance.yahoo.com/b', ['The TSX fell 0.4%.'])])
+        self.assertGreaterEqual(wb.RESEARCH_MAX_TOKENS, 16000)
 
 
 if __name__ == '__main__':

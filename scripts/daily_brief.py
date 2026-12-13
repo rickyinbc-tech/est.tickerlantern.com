@@ -55,6 +55,7 @@ PRICE_PER_MTOK = PRICES[MODEL]
 PRICE_PER_SEARCH = 0.01                         # USD 10 per 1,000 searches
 API_URL = 'https://api.anthropic.com/v1/messages'
 MAX_SEARCHES = 5
+RESEARCH_MAX_TOKENS = 16000  # Sonnet thinks before writing notes; 4,000 left it no room to write any (12 Dec 2026)
 LOCAL = ZoneInfo('America/Vancouver')  # the brief is dated by the Vancouver day
 # Research searches only established outlets and official sites. On 12 Dec 2026, without this list,
 # 6 of the brief's 11 sources were aggregators, a stock-tips site and a foreign tabloid. Sites that block
@@ -69,7 +70,13 @@ ALLOWED_DOMAINS = [
     'thecanadianpress.com', 'cbc.ca', 'ctvnews.ca', 'globalnews.ca', 'cp24.com', 'theglobeandmail.com',
     'bnnbloomberg.ca', 'bloomberg.com', 'cnbc.com', 'cnn.com', 'axios.com', 'npr.org', 'cbsnews.com',
     'asia.nikkei.com', 'scmp.com',
+    # finance portal: carries Reuters, AP and Canadian Press wire stories and market recaps (dry run, 12 Dec 2026);
+    # the research prompt limits it to wire stories and market data, and TIPS drops stock-tip articles
+    'finance.yahoo.com', 'ca.finance.yahoo.com',
 ]
+# Stock-tip and promotional articles that portals republish: never used as sources.
+TIPS = re.compile(r"stocks? to (?:buy|own|hold)|buy now|top \d+ (?:stocks?|dividend)|should you buy|millionaire|no-brainer|"
+                  r"undervalued|motley fool|zacks|simply wall st|investorplace|gurufocus|benzinga|24/7 wall st", re.I)
 DOMAIN = re.compile(r'^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/[A-Za-z0-9._/-]*)?$')
 UNREACHABLE = re.compile(r"domains are not accessible to our user agent: \[([^\]]*)")
 STALE_AFTER_DAYS = 2  # a brief this old with no new one fails the run
@@ -105,10 +112,21 @@ def today_year() -> str:
     return local_today()[:4]
 
 
+RATE_MOVES = [  # each becomes one token such as "25bp", so "25 basis points" and 四分之一個百分點 count as the same figure
+    (re.compile(r"(\d+)\s*(?:basis points?|bps?\b|個基點|基點|點子)", re.I), lambda m: f'{int(m.group(1))}bp'),
+    (re.compile(r"(0\.25|0\.50?|0\.75)\s*(?:percentage points?|個百分點|厘)", re.I), lambda m: f'{round(float(m.group(1)) * 100)}bp'),
+    (re.compile(r"\ba quarter(?:-| of a | )(?:percentage[- ])?point\b|四分之一個?百分點|四分之一厘", re.I), lambda m: '25bp'),
+    (re.compile(r"\bhalf (?:of )?a (?:percentage[- ])?point\b|\ba half(?:-| )(?:percentage[- ])?point\b|半個百分點|半厘", re.I), lambda m: '50bp'),
+]
+
+
 def figures(text: str) -> list[str]:
-    """The figures the two languages must share: decimals and percentages."""
+    """The figures the two languages must share: decimals, percentages and rate moves."""
     text = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', text)
-    return [n[:-2] if n.endswith('.0') else n for n in FIGURE.findall(text)]
+    moves: list[str] = []
+    for pattern, token in RATE_MOVES:
+        text = pattern.sub(lambda m: moves.append(token(m)) or ' ', text)
+    return moves + [n[:-2] if n.endswith('.0') else n for n in FIGURE.findall(text)]
 
 
 def numbers(text: str) -> list[str]:
@@ -299,7 +317,7 @@ def research(auth, today: str, meter: Meter, covered: list[str], start: str | No
     content: list[dict] = []
     stops: list[str] = []
     for _ in range(4):  # long searches may pause the turn; continue it
-        data = searching(auth, {'model': model, 'max_tokens': 4000, 'messages': messages, 'tools': tools})
+        data = searching(auth, {'model': model, 'max_tokens': RESEARCH_MAX_TOKENS, 'messages': messages, 'tools': tools})
         meter.add(data, model)
         stops.append(str(data.get('stop_reason')))
         content += data.get('content', [])
@@ -321,12 +339,12 @@ def research(auth, today: str, meter: Meter, covered: list[str], start: str | No
     for block in content:
         if block.get('type') == 'web_search_tool_result' and isinstance(block.get('content'), list):
             for r in block['content']:
-                if r.get('type') == 'web_search_result' and r.get('url', '').startswith('https://'):
+                if r.get('type') == 'web_search_result' and r.get('url', '').startswith('https://') and not TIPS.search(r.get('title') or ''):
                     source(r['url'], r.get('title', ''), r.get('page_age'))
         elif block.get('type') == 'text':
             marks = []
             for c in block.get('citations') or []:
-                if c.get('url', '').startswith('https://'):
+                if c.get('url', '').startswith('https://') and not TIPS.search(c.get('title') or ''):
                     s = source(c['url'], c.get('title', ''))
                     if c.get('cited_text') and c['cited_text'] not in s['quotes']:
                         s['quotes'].append(c['cited_text'])
@@ -430,7 +448,7 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
             problems.append(f'{lang} quotes figures that are not in any quoted source passage: {", ".join(stray)}')
     en_figures, zh_figures = Counter(figures(text_of(en))), Counter(figures(text_of(zh)))
     if en_figures != zh_figures:
-        differ = sorted((n for n in set(en_figures) | set(zh_figures) if en_figures[n] != zh_figures[n]), key=float)
+        differ = sorted((n for n in set(en_figures) | set(zh_figures) if en_figures[n] != zh_figures[n]), key=lambda n: (n.endswith('bp'), float(n.rstrip('bp'))))
         detail = '; '.join(f'{n}: {en_figures[n]} in English, {zh_figures[n]} in Chinese' for n in differ)
         problems.append('English and Chinese must quote the same rates, percentages and decimal figures, each the same number of times '
                         f'(differs: {detail}). Write each the same way in both languages: the same digits where a quoted source has '

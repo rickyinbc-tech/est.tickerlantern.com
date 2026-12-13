@@ -42,7 +42,8 @@ FEEDS = [  # (name, url, only items whose title matches, at most this many items
     ('Federal Reserve', 'https://www.federalreserve.gov/feeds/press_monetary.xml', None, 6),
     ('Statistics Canada', 'https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom', STATCAN_MAJOR, 8),
     ('European Central Bank', 'https://www.ecb.europa.eu/rss/press.html', ECB_POLICY, 4),
-    ('CBC Business', 'https://www.cbc.ca/webfeed/rss/rss-business', None, 10),
+    ('The Globe and Mail', 'https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/', None, 8),
+    ('Global News Money', 'https://globalnews.ca/money/feed/', None, 6),
 ]
 MARKETS = [  # (Yahoo symbol, name, kind)
     ('^GSPTSE', 'S&P/TSX Composite', 'index'),
@@ -96,19 +97,25 @@ def absolute(link: str, base: str) -> str:
     return 'https://' + url[len('http://'):] if url.startswith('http://') else url
 
 
+def text_of(element) -> str:
+    """All the text inside an element, including nested XHTML (Statistics Canada wraps titles in a div)."""
+    return '' if element is None else ''.join(element.itertext())
+
+
 def parse_feed(raw: bytes, base: str = '') -> list[dict]:
     """Items of an RSS 2.0 or Atom feed: title, url, published (aware datetime or None), summary."""
     root = ET.fromstring(raw)
     items = []
     for item in root.iter('item'):
-        items.append({'title': clean(item.findtext('title'), 300), 'url': absolute(item.findtext('link') or item.findtext('guid'), base),
+        items.append({'title': clean(text_of(item.find('title')), 300), 'url': absolute(item.findtext('link') or item.findtext('guid'), base),
                       'published': when(item.findtext('pubDate') or item.findtext('{http://purl.org/dc/elements/1.1/}date')),
-                      'summary': clean(item.findtext('description'))})
+                      'summary': clean(text_of(item.find('description')))})
     for entry in root.iter(ATOM + 'entry'):
         link = next((l.get('href') for l in entry.findall(ATOM + 'link') if l.get('rel', 'alternate') == 'alternate'), None)
-        items.append({'title': clean(entry.findtext(ATOM + 'title'), 300), 'url': absolute(link or entry.findtext(ATOM + 'id'), base),
+        summary = entry.find(ATOM + 'summary')
+        items.append({'title': clean(text_of(entry.find(ATOM + 'title')), 300), 'url': absolute(link or entry.findtext(ATOM + 'id'), base),
                       'published': when(entry.findtext(ATOM + 'published') or entry.findtext(ATOM + 'updated')),
-                      'summary': clean(entry.findtext(ATOM + 'summary') or entry.findtext(ATOM + 'content'))})
+                      'summary': clean(text_of(summary if summary is not None else entry.find(ATOM + 'content')))})
     return items
 
 
@@ -119,9 +126,13 @@ def feed_documents(start: str, today: str, fetch=get) -> tuple[list[dict], list[
     blocks, log, published, seen = [], [], {}, set()
     for name, url, only, cap in FEEDS:
         try:
-            items = parse_feed(fetch(url), url)
+            raw = fetch(url)
+            items = parse_feed(raw, url)
         except Exception as error:  # noqa: BLE001
             log.append(f'{name} failed ({str(error)[:80]})')
+            continue
+        if not items:
+            log.append(f'{name} empty ({raw[:70]!r})')
             continue
         dated = [i['published'] for i in items if i['published']]
         kept = []

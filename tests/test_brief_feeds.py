@@ -16,7 +16,7 @@ BOC_RSS = b"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>
 <pubDate>Wed, 28 Oct 2026 14:45:00 GMT</pubDate><description>Old.</description></item>
 </channel></rss>"""
 STATCAN_ATOM = b"""<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>The Daily</title>
-<entry><title>Consumer Price Index, November 2026</title><link href="https://www150.statcan.gc.ca/n1/daily-quotidien/261210/dq261210a-eng.htm"/>
+<entry><title type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">Consumer Price Index, <span class="refper">November 2026</span></div></title><link href="https://www150.statcan.gc.ca/n1/daily-quotidien/261210/dq261210a-eng.htm"/>
 <updated>2026-12-10T13:30:00Z</updated><summary>The CPI rose 3.2% year over year in November.</summary></entry>
 <entry><title>Aquaculture statistics, 2025</title><link href="https://www150.statcan.gc.ca/n1/daily-quotidien/261210/dq261210c-eng.htm"/>
 <updated>2026-12-10T13:30:00Z</updated><summary>Aquaculture.</summary></entry>
@@ -39,8 +39,10 @@ def feeds_fetch(url):
         return STATCAN_ATOM
     if 'federalreserve.gov' in url:
         return FED_RSS
-    if 'cbc.ca' in url:
+    if 'theglobeandmail.com' in url:
         return CBC_RSS
+    if 'globalnews.ca' in url:
+        return b'<rss version="2.0"><channel><title>Money</title></channel></rss>'
     raise TimeoutError('timed out')  # the ECB feed is down in this test
 
 
@@ -84,6 +86,7 @@ class Feeds(unittest.TestCase):
         self.assertEqual(boc[0]['published'], datetime(2026, 12, 9, 14, 45, tzinfo=timezone.utc))
         atom = bf.parse_feed(STATCAN_ATOM)
         self.assertEqual(atom[0]['url'], 'https://www150.statcan.gc.ca/n1/daily-quotidien/261210/dq261210a-eng.htm')
+        self.assertEqual(atom[0]['title'], 'Consumer Price Index, November 2026')  # nested XHTML title
         self.assertEqual(atom[0]['published'], datetime(2026, 12, 10, 13, 30, tzinfo=timezone.utc))
         self.assertEqual(bf.parse_feed(CBC_RSS)[1]['summary'], 'Stocks ended lower.')
 
@@ -95,7 +98,8 @@ class Feeds(unittest.TestCase):
         self.assertEqual(blocks[4]['source'], 'https://www.cbc.ca/news/business/loonie-1.1')  # plain http upgraded
         self.assertEqual(log, ['Bank of Canada 1 of 2, newest 2026-12-09', 'Federal Reserve 1 of 1, newest 2026-12-09',
                                'Statistics Canada 1 of 3, newest 2026-12-10', 'European Central Bank failed (timed out)',
-                               'CBC Business 2 of 2, newest 2026-12-11'])
+                               'The Globe and Mail 2 of 2, newest 2026-12-11',
+                               'Global News Money empty (b\'<rss version="2.0"><channel><title>Money</title></channel></rss>\')'])
         first = blocks[0]
         self.assertEqual(first['type'], 'search_result')
         self.assertEqual(first['citations'], {'enabled': True})

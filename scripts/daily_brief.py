@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -69,6 +70,7 @@ ALLOWED_DOMAINS = [
     'bnnbloomberg.ca', 'bloomberg.com', 'cnbc.com', 'cnn.com', 'axios.com', 'npr.org', 'cbsnews.com',
     'asia.nikkei.com', 'scmp.com',
 ]
+DOMAIN = re.compile(r'^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/[A-Za-z0-9._/-]*)?$')
 UNREACHABLE = re.compile(r"domains are not accessible to our user agent: \[([^\]]*)")
 STALE_AFTER_DAYS = 2  # a brief this old with no new one fails the run
 WRITE_MAX_TOKENS = 16000  # the bilingual reply is often about 8,000 tokens (Chinese is token-heavy)
@@ -158,7 +160,7 @@ What matters, roughly in this order:
 5. Other global events that moved markets.
 Leave out single-company news unless it moved a whole market, and leave out forecasts, opinion pieces and stock tips.
 
-Search results are limited to established news outlets and official sites. For every figure prefer the official source (the central bank or statistics agency itself), then The Canadian Press and the other established newsrooms. If sources disagree on a figure, report the official one.
+Search results are limited to established news outlets, official sites and finance portals. On a portal such as Yahoo Finance, use only wire-service articles (The Canadian Press, Reuters, AP, Bloomberg) and market data, never opinion, stock tips or promotional articles. For every figure prefer the official source (the central bank or statistics agency itself), then The Canadian Press and the other established newsrooms. If sources disagree on a figure, report the official one.
 
 For each development give: what happened and on which day; the key figures, each quoted with its citation; why it matters to long-term investors, as the sources explain it; and the sectors it most affects and why (energy, materials, industrials, consumer discretionary, consumer staples, health care, financials, information technology, communication services, utilities, real estate, bonds).
 Finally, use one search for the calendar of the next two weeks (Statistics Canada and major U.S. data releases, central bank decisions) and list the scheduled events with the day of each, citing where you found them.
@@ -261,6 +263,13 @@ def plan(previous: dict, today: str) -> tuple[str, list[str]]:
     return (day - timedelta(days=min(max(gap, 2), 7))).isoformat(), covered
 
 
+def search_domains(env=None) -> list[str]:
+    """ALLOWED_DOMAINS plus any sites a manual test run adds (BRIEF_EXTRA_DOMAINS, comma-separated)."""
+    env = os.environ if env is None else env
+    extra = [d.strip().lower() for d in re.split(r'[,\s]+', env.get('BRIEF_EXTRA_DOMAINS', '')) if d.strip()]
+    return list(dict.fromkeys(ALLOWED_DOMAINS + [d for d in extra if DOMAIN.match(d)]))
+
+
 def searching(auth, body: dict) -> dict:
     """call() for the research step. If the API refuses some allowed domains (their sites block its crawler),
     drops them for the rest of the run, says so in a warning, and asks again once."""
@@ -285,7 +294,7 @@ def research(auth, today: str, meter: Meter, covered: list[str], start: str | No
     prompt = RESEARCH.format(weekday=day.strftime('%A'), today=today, start=start, previous=previous,
                              day_note=DAY_NOTES.get(day.weekday(), WEEKDAY_NOTE))
     messages = [{'role': 'user', 'content': prompt}]
-    tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': MAX_SEARCHES, 'allowed_domains': list(ALLOWED_DOMAINS),
+    tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': MAX_SEARCHES, 'allowed_domains': search_domains(),
               'user_location': {'type': 'approximate', 'city': 'Vancouver', 'region': 'British Columbia', 'country': 'CA', 'timezone': 'America/Vancouver'}}]
     content: list[dict] = []
     stops: list[str] = []
@@ -488,8 +497,24 @@ def kept(previous: dict, today: str) -> int:
     return 1
 
 
+def show(doc: dict) -> None:
+    """A test brief, readable in the Actions log."""
+    for lang in ('en', 'zh'):
+        part = doc[lang]
+        print(f'--- {lang}: {part["headline"]}\n{part["intro"]}')
+        for e in part['events']:
+            print(f'* {e["title"]} {e["sources"]}\n  {e["happened"]}\n  {e["outlook"]}\n  {e["meaning"]}')
+        for key in (*SECTOR_LISTS, *SECTIONS):
+            items = [f'{x["sector"]}: {x["why"]}' if isinstance(x, dict) else x for x in part[key]]
+            print(f'{key}: ' + ' | '.join(items))
+    for src in doc['sources']:
+        print(f'[{src["id"]}] {urlparse(src["url"]).hostname} | {src["title"]} | {src["url"]}')
+
+
 def main() -> int:
-    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--dry-run', action='store_true', help='print the brief and its sources; leave data/daily-brief.json alone')
+    args = parser.parse_args()
     meter, today = Meter(), local_today()
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
     try:
@@ -546,6 +571,10 @@ def main() -> int:
         'usage': {'inputTokens': meter.input, 'outputTokens': meter.output, 'searches': meter.searches, 'estimatedUsd': round(meter.usd, 3)},
         'research': {'from': start, 'covered': covered},
     }
+    if args.dry_run:
+        show(doc)
+        print(f'Dry run, the live brief was not changed: {doc["en"]["headline"]} ({meter.searches} searches, about US${meter.usd:.2f})')
+        return 0
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n')
     print(f'Wrote {OUT.relative_to(ROOT)}: {doc["en"]["headline"]} ({meter.searches} searches, about US${meter.usd:.2f})')
     return 0

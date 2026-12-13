@@ -28,6 +28,9 @@ from zoneinfo import ZoneInfo
 UA = 'Mozilla/5.0 (compatible; TickerLantern daily brief; +https://tickerlantern.com/daily-brief)'
 LOCAL = ZoneInfo('America/Vancouver')
 ATOM = '{http://www.w3.org/2005/Atom}'
+RSS1 = '{http://purl.org/rss/1.0/}'  # RSS 1.0 (RDF), used by the Bank of Canada
+DC = '{http://purl.org/dc/elements/1.1/}'
+OPINION = re.compile(r'/(?:commentary|opinion|editorials?)/', re.I)  # columns are not news
 STALE_DAYS = 6  # market data older than this is left out rather than shown as current
 
 # Major releases only: The Daily publishes dozens of niche tables a week.
@@ -106,10 +109,12 @@ def parse_feed(raw: bytes, base: str = '') -> list[dict]:
     """Items of an RSS 2.0 or Atom feed: title, url, published (aware datetime or None), summary."""
     root = ET.fromstring(raw)
     items = []
-    for item in root.iter('item'):
-        items.append({'title': clean(text_of(item.find('title')), 300), 'url': absolute(item.findtext('link') or item.findtext('guid'), base),
-                      'published': when(item.findtext('pubDate') or item.findtext('{http://purl.org/dc/elements/1.1/}date')),
-                      'summary': clean(text_of(item.find('description')))})
+    for ns in ('', RSS1):  # RSS 2.0 items have no namespace; RSS 1.0 items do
+        for item in root.iter(ns + 'item'):
+            items.append({'title': clean(text_of(item.find(ns + 'title')), 300),
+                          'url': absolute(item.findtext(ns + 'link') or item.findtext('guid') or item.get('{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about'), base),
+                          'published': when(item.findtext('pubDate') or item.findtext(DC + 'date')),
+                          'summary': clean(text_of(item.find(ns + 'description')))})
     for entry in root.iter(ATOM + 'entry'):
         link = next((l.get('href') for l in entry.findall(ATOM + 'link') if l.get('rel', 'alternate') == 'alternate'), None)
         summary = entry.find(ATOM + 'summary')
@@ -138,7 +143,7 @@ def feed_documents(start: str, today: str, fetch=get) -> tuple[list[dict], list[
         kept = []
         for item in sorted((i for i in items if i['published']), key=lambda i: i['published'], reverse=True):
             day = item['published'].astimezone(LOCAL).date()
-            if not (first <= day <= last) or not item['url'].startswith('https://') or item['url'] in seen:
+            if not (first <= day <= last) or not item['url'].startswith('https://') or item['url'] in seen or OPINION.search(item['url']):
                 continue
             if only and not only.search(item['title']):
                 continue

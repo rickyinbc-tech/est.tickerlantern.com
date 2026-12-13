@@ -260,5 +260,33 @@ class UnreachableSites(unittest.TestCase):
             self.assertNotIn(domain, wb.ALLOWED_DOMAINS)
 
 
+class CutOff(unittest.TestCase):
+    def test_a_cut_off_draft_is_asked_again_shorter_and_the_limit_has_room(self):
+        self.assertGreaterEqual(wb.WRITE_MAX_TOKENS, 16000)
+        asked = []
+
+        def fake_write(auth, messages, meter):
+            asked.append(messages)
+            if len(asked) == 1:
+                raise ValueError('the reply was cut off at the token limit; keep every passage short')
+            return json.dumps(good()), good()
+
+        with tempfile.TemporaryDirectory() as folder:
+            out_file = Path(folder) / 'daily-brief.json'
+            out_file.write_text(json.dumps({'asOf': '2000-01-01'}))
+            with mock.patch.object(wb, 'OUT', out_file), mock.patch.object(wb, 'ROOT', Path(folder)), mock.patch.object(wb, 'credentials', lambda: 'auth'), \
+                    mock.patch.object(wb, 'research', lambda *a: ('Notes. [sources 1, 2, 3]', copy.deepcopy(SOURCES))), \
+                    mock.patch.object(wb, 'write', fake_write), mock.patch.object(sys, 'argv', ['daily_brief.py']), \
+                    redirect_stdout(io.StringIO()):
+                self.assertEqual(wb.main(), 0)
+            written = json.loads(out_file.read_text())
+        self.assertEqual(len(asked), 2)
+        self.assertNotIn('cut off', asked[0][0]['content'])
+        self.assertTrue(asked[1][0]['content'].endswith(wb.SHORTER))
+        self.assertEqual(len(asked[1]), 1)
+        self.assertEqual(written['en']['headline'], good()['en']['headline'])
+        self.assertIn('research', written)
+
+
 if __name__ == '__main__':
     unittest.main()

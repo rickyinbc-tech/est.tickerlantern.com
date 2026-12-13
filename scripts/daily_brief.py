@@ -54,18 +54,22 @@ LOCAL = ZoneInfo('America/Vancouver')  # the brief is dated by the Vancouver day
 # Research searches only established outlets and official sites. On 12 Dec 2026, without this list,
 # 6 of the brief's 11 sources were aggregators, a stock-tips site and a foreign tabloid. Sites that block
 # the search tool's crawler are refused by the API (Reuters, AP, FT, WSJ, NYT, BBC, MarketWatch, Financial
-# Post and The Economist on 12 Dec 2026), so they are not listed; research() also drops any that start to.
+# Post, The Economist, Politico, The Guardian and the Toronto Star on 12 Dec 2026), so they are not listed;
+# research() also drops any that start to.
 ALLOWED_DOMAINS = [
     # official and market sources
     'bankofcanada.ca', 'statcan.gc.ca', 'canada.ca', 'federalreserve.gov', 'bls.gov', 'bea.gov', 'ecb.europa.eu',
     'bankofengland.co.uk', 'boj.or.jp', 'imf.org', 'oecd.org', 'eia.gov', 'tmx.com', 'spglobal.com',
     # established newsrooms
-    'thecanadianpress.com', 'cbc.ca', 'ctvnews.ca', 'globalnews.ca', 'cp24.com', 'theglobeandmail.com', 'thestar.com',
-    'bnnbloomberg.ca', 'bloomberg.com', 'cnbc.com', 'cnn.com', 'axios.com', 'npr.org', 'cbsnews.com', 'politico.com',
-    'theguardian.com', 'asia.nikkei.com', 'scmp.com',
+    'thecanadianpress.com', 'cbc.ca', 'ctvnews.ca', 'globalnews.ca', 'cp24.com', 'theglobeandmail.com',
+    'bnnbloomberg.ca', 'bloomberg.com', 'cnbc.com', 'cnn.com', 'axios.com', 'npr.org', 'cbsnews.com',
+    'asia.nikkei.com', 'scmp.com',
 ]
 UNREACHABLE = re.compile(r"domains are not accessible to our user agent: \[([^\]]*)")
 STALE_AFTER_DAYS = 2  # a brief this old with no new one fails the run
+WRITE_MAX_TOKENS = 16000  # the bilingual reply is often about 8,000 tokens (Chinese is token-heavy)
+SHORTER = ('\n\nYour previous reply was cut off because it was too long. This time use 3 events at most '
+           'and keep every passage to one sentence.')
 
 ADVICE_EN = re.compile(r"\b(?:buy|sell(?!-off)|recommend\w*|you should|you must|guarantee\w*|overweight|underweight|undervalued|overvalued|bargain|outperform\w*|underperform\w*|top picks?|will (?:rise|fall|drop|climb|rebound|recover|surge|soar|plunge))\b", re.I)
 # Chinese names of the same banks and fund companies.
@@ -111,7 +115,7 @@ def call(auth, body: dict) -> dict:
     request = urllib.request.Request(API_URL, data=json.dumps(body).encode(), method='POST', headers={
         **auth.headers(), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
     try:
-        with urllib.request.urlopen(request, timeout=300) as response:
+        with urllib.request.urlopen(request, timeout=540) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
         raise RuntimeError(f'Claude API returned HTTP {error.code}: {error.read().decode(errors="replace")[:1200]}') from None
@@ -413,7 +417,7 @@ SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['en', 'z
 
 def write(auth, messages: list[dict], meter: Meter) -> tuple[str, dict]:
     """One call with a JSON schema (structured outputs), so the reply always parses."""
-    data = call(auth, {'model': MODEL, 'max_tokens': 8000, 'system': WRITE, 'messages': messages,
+    data = call(auth, {'model': MODEL, 'max_tokens': WRITE_MAX_TOKENS, 'system': WRITE, 'messages': messages,
                           'output_config': {'format': {'type': 'json_schema', 'schema': SCHEMA}}})
     meter.add(data)
     text = ''.join(b.get('text', '') for b in data.get('content', []) if b.get('type') == 'text')
@@ -490,8 +494,8 @@ def main() -> int:
             print(f'Attempt {attempt} rejected: ' + '; '.join(problems))
             fix = 'Please fix these problems and reply with the corrected JSON:\n- ' + '\n- '.join(problems)
             messages += ([{'role': 'assistant', 'content': text}] if text else []) + [{'role': 'user', 'content': fix}]
-            if not text:  # nothing to correct: ask again from the same research
-                messages = messages[:1]
+            if not text:  # nothing to correct (cut off or unreadable): ask again from the same research, shorter
+                messages = [{'role': 'user', 'content': messages[0]['content'] + (SHORTER if 'cut off' in problems[0] else '')}]
     except RuntimeError as error:
         warn(f'{str(error).rstrip(".")}. The previous brief is kept.')
         return kept(previous, today)

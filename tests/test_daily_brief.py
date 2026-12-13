@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from datetime import datetime, timedelta, timezone
+from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -159,7 +159,7 @@ class StuckBrief(unittest.TestCase):
         self.assertIn('::error title=Daily brief::The brief on the site is from 2026-12-05, 7 days ago', out.getvalue())
 
     def test_main_in_actions_without_sign_in_keeps_the_brief_and_ignores_a_personal_key(self):
-        today = datetime.now(timezone.utc).date()
+        today = date.fromisoformat(wb.local_today())
         env = {'GITHUB_ACTIONS': 'true', 'ANTHROPIC_API_KEY': 'sk-personal', 'ACTIONS_ID_TOKEN_REQUEST_URL': 'https://token.example/req',
                'ACTIONS_ID_TOKEN_REQUEST_TOKEN': 't', 'ANTHROPIC_FEDERATION_RULE_ID': '', 'ANTHROPIC_ORGANIZATION_ID': '',
                'ANTHROPIC_SERVICE_ACCOUNT_ID': '', 'ANTHROPIC_WORKSPACE_ID': ''}
@@ -174,6 +174,51 @@ class StuckBrief(unittest.TestCase):
                 self.assertEqual(out_file.read_text(), written)
                 self.assertIn('repository variables', log.getvalue())
                 self.assertNotIn('sk-personal', log.getvalue())
+
+
+class Prompts(unittest.TestCase):
+    """The research window, the search sources and the prompt's word lists."""
+
+    def test_window_runs_from_the_previous_brief_and_a_same_day_rerun_rewrites_it(self):
+        brief = lambda as_of, **extra: {'asOf': as_of, 'en': {'events': [{'title': 'Rate held'}]}, **extra}
+        self.assertEqual(wb.plan(brief('2026-12-11'), '2026-12-12'), ('2026-12-10', ['Rate held']))   # daily: at least 2 days
+        self.assertEqual(wb.plan(brief('2026-12-05'), '2026-12-12'), ('2026-12-05', ['Rate held']))   # a gap: since the last brief
+        self.assertEqual(wb.plan(brief('2026-11-20'), '2026-12-12'), ('2026-12-05', ['Rate held']))   # at most 7 days
+        self.assertEqual(wb.plan({}, '2026-12-12'), ('2026-12-10', []))
+        rerun = brief('2026-12-12', research={'from': '2026-12-08', 'covered': ['Jobs report']})
+        self.assertEqual(wb.plan(rerun, '2026-12-12'), ('2026-12-08', ['Jobs report']))           # same day: same plan as the first run
+        self.assertEqual(wb.plan(brief('2026-12-13'), '2026-12-12'), ('2026-12-05', []))           # older file without a plan
+
+    def test_research_searches_established_sources_and_knows_the_weekday(self):
+        sent = []
+        original = wb.call
+        wb.call = lambda auth, body: sent.append(body) or {'stop_reason': 'end_turn', 'usage': {}, 'content': []}
+        try:
+            wb.research('k', '2026-12-12', wb.Meter(), [], '2026-12-05')
+        finally:
+            wb.call = original
+        tool, prompt = sent[0]['tools'][0], sent[0]['messages'][0]['content']
+        self.assertIn('reuters.com', tool['allowed_domains'])
+        self.assertIn('statcan.gc.ca', tool['allowed_domains'])
+        self.assertNotIn('fool.ca', tool['allowed_domains'])
+        self.assertIn('Today is Saturday, 2026-12-12', prompt)
+        self.assertIn('from 2026-12-05 to 2026-12-12', prompt)
+        self.assertIn('markets are closed', prompt)
+
+    def test_the_prompt_lists_exactly_the_words_the_checks_reject(self):
+        for word in wb.ADVICE_EN_WORDS:
+            self.assertTrue(wb.ADVICE_EN.search(f'Markets {word} today.'), word)
+            self.assertIn(word, wb.WRITE)
+        for word in ('selling', 'buyers', 'sell-off', 'stay invested', 'long-term holding'):
+            self.assertIsNone(wb.ADVICE_EN.search(word), word)
+        for word in wb.ADVICE_ZH.pattern.split('|'):
+            self.assertIn(word, wb.WRITE)
+        for word in ('繼續投資', '長線持有', '一家加拿大大型銀行', '四分之一個百分點', '77.20美元'):
+            self.assertIsNone(wb.ADVICE_ZH.search(word) or wb.NAMES_ZH.search(word), word)
+
+    def test_the_brief_is_dated_by_the_vancouver_day(self):
+        self.assertRegex(wb.local_today(), r'^\d{4}-\d{2}-\d{2}$')
+        self.assertEqual(wb.LOCAL.key, 'America/Vancouver')
 
 
 if __name__ == '__main__':

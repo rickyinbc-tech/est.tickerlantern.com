@@ -37,6 +37,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from market_commentary import NAMES, SIMPLIFIED  # noqa: E402  (same rules as the Markets note)
@@ -49,6 +50,18 @@ PRICE_PER_MTOK = {'input': 4.0, 'output': 20.0}  # USD, Claude API pricing page,
 PRICE_PER_SEARCH = 0.01                         # USD 10 per 1,000 searches
 API_URL = 'https://api.anthropic.com/v1/messages'
 MAX_SEARCHES = 5
+LOCAL = ZoneInfo('America/Vancouver')  # the brief is dated by the Vancouver day
+# Research searches only established outlets and official sites. On 12 Dec 2026, without this list,
+# 6 of the brief's 11 sources were aggregators, a stock-tips site and a foreign tabloid.
+ALLOWED_DOMAINS = [
+    # official and market sources
+    'bankofcanada.ca', 'statcan.gc.ca', 'canada.ca', 'federalreserve.gov', 'bls.gov', 'bea.gov', 'ecb.europa.eu',
+    'bankofengland.co.uk', 'boj.or.jp', 'imf.org', 'oecd.org', 'eia.gov', 'tmx.com', 'spglobal.com',
+    # wire services and established newsrooms
+    'reuters.com', 'apnews.com', 'thecanadianpress.com', 'cbc.ca', 'ctvnews.ca', 'globalnews.ca', 'cp24.com',
+    'theglobeandmail.com', 'financialpost.com', 'bnnbloomberg.ca', 'bloomberg.com', 'cnbc.com', 'wsj.com', 'ft.com',
+    'marketwatch.com', 'nytimes.com', 'bbc.com', 'economist.com', 'scmp.com',
+]
 STALE_AFTER_DAYS = 2  # a brief this old with no new one fails the run
 
 ADVICE_EN = re.compile(r"\b(?:buy|sell(?!-off)|recommend\w*|you should|you must|guarantee\w*|overweight|underweight|undervalued|overvalued|bargain|outperform\w*|underperform\w*|top picks?|will (?:rise|fall|drop|climb|rebound|recover|surge|soar|plunge))\b", re.I)
@@ -69,8 +82,12 @@ SECTORS = ['energy', 'materials', 'industrials', 'consumer_discretionary', 'cons
 SECTOR_LISTS = ('tailwinds', 'headwinds')
 
 
+def local_today() -> str:
+    return datetime.now(LOCAL).date().isoformat()
+
+
 def today_year() -> str:
-    return datetime.now(timezone.utc).strftime('%Y')
+    return local_today()[:4]
 
 
 def figures(text: str) -> list[str]:
@@ -112,34 +129,126 @@ class Meter:
         return self.input / 1e6 * PRICE_PER_MTOK['input'] + self.output / 1e6 * PRICE_PER_MTOK['output'] + self.searches * PRICE_PER_SEARCH
 
 
-RESEARCH = """You research the latest market and economic news for TickerLantern, an education site a Canadian financial advisor uses with long-term investors (people investing for retirement, a home or their children's education over 5 years or more).
-Today is {today}. Search the web and find the 2 to 4 developments from {start} to {today} that matter most to such investors: central bank decisions, inflation, jobs and growth data, large market moves, major policy or tax changes in Canada, and global events that moved markets. Cover Canada and the world.
-Prefer primary and established sources (central banks, Statistics Canada, government sites, Reuters, AP, The Canadian Press, The Globe and Mail, CBC, BNN Bloomberg, Financial Times, Wall Street Journal, CNBC). Ignore opinion pieces, forecasts and stock tips.
-For each event, report what happened, when, and the key figures, citing the source for every figure. Note which sectors (energy, materials, industrials, consumer discretionary, consumer staples, health care, financials, technology, communication services, utilities, real estate, and bonds) it most affects and why, as reported by the sources. Also list scheduled events in the next two weeks that the sources mention (central bank decisions, major data releases).
+RESEARCH = """You research market and economic news for the daily brief of TickerLantern, an education site a Canadian financial advisor uses with long-term investors: people investing for retirement, a home or their children's education over 5 years or more. Many of them read the brief's Traditional Chinese edition.
+
+Today is {weekday}, {today} (Vancouver time). Find the 2 to 4 developments from {start} to {today} that matter most to these investors, most important first. {day_note}
+
+What matters, roughly in this order:
+1. Central bank decisions and what the bank said (Bank of Canada, U.S. Federal Reserve, European Central Bank, Bank of England, Bank of Japan, People's Bank of China).
+2. Inflation, jobs, growth and housing data, above all from Statistics Canada and the United States.
+3. Large moves in the main markets (S&P/TSX Composite, S&P 500, Nasdaq, Hang Seng, government bond yields, the Canadian dollar, oil, gold) and the reasons the sources give.
+4. Government policy that changes the picture: trade and tariffs, budgets, taxes, and the rules for registered accounts (TFSA, RRSP, FHSA, RESP).
+5. Other global events that moved markets.
+Leave out single-company news unless it moved a whole market, and leave out forecasts, opinion pieces and stock tips.
+
+Search results are limited to established news outlets and official sites. For every figure prefer the official source (the central bank or statistics agency itself), then wire services such as Reuters, AP and The Canadian Press. If sources disagree on a figure, report the official one.
+
+For each development give: what happened and on which day; the key figures, each quoted with its citation; why it matters to long-term investors, as the sources explain it; and the sectors it most affects and why (energy, materials, industrials, consumer discretionary, consumer staples, health care, financials, information technology, communication services, utilities, real estate, bonds).
+Then list the scheduled events in the next two weeks that the sources mention (central bank decisions, major data releases) and the day of each.
 {previous}"""
 
-WRITE = """You write the daily brief for TickerLantern, an education site a Canadian financial advisor opens with long-term investors. Use only the research and quoted sources supplied.
+DAY_NOTES = {
+    0: 'It is Monday: include how markets closed on Friday and anything that happened over the weekend.',
+    5: 'It is Saturday and markets are closed: cover the most important developments of the week that the previous brief did not, and how the main markets ended the week.',
+    6: "It is Sunday and markets are closed: cover anything important from the weekend, otherwise the week's main themes that the previous brief did not cover, and look carefully at what is scheduled for the week ahead.",
+}
+WEEKDAY_NOTE = 'Focus on the latest trading day and anything since.'
 
-Rules:
-- Every figure you write must appear in one of the quoted source passages, written the same way. Never compute new figures. Leave out large money amounts (millions, billions, trillions); rates, percentages and directions are what readers need. Use Arabic digits for those figures in both languages, and write small counts in words (three events, 三件大事). Do not write calendar dates (the page shows the date); weekday names are fine.
-- Education, not advice: never tell the reader to buy, sell or hold anything, never predict prices, never call anything cheap, undervalued or overvalued. "habits" describe what many long-term investors do in general (for example rebalancing back to a target mix, continuing regular contributions, keeping emergency cash separate, reviewing their plan with an advisor when their life changes, not when headlines change).
-- Never name a fund, ETF, bank or fund company. Countries, central banks, indices, governments and non-financial companies are fine.
-- Balance: "risks" must be as concrete and prominent as "positives". "positives" are durable reasons long-term investors stay invested, tied to this week's news where the sources allow, and otherwise well-established principles stated without figures.
-- Plain, calm language a client understands. English for Canadian readers. Chinese in Traditional characters, standard written Chinese for Hong Kong readers (not Mandarin wording), saying the same thing with the same figures.
-- Each event cites the ids of the sources it relies on (at least one).
-- For each event: "happened" is what happened; "outlook" is what it could mean for markets in the weeks and months ahead, written as conditions and possibilities ("if inflation keeps easing, ..."), never as a prediction; "meaning" is how a long-term investor might look at it.
-- "tailwinds" and "headwinds": the sectors this news tends to help or pressure, each with the mechanism in one sentence (for example, higher rates tend to weigh on utilities and real estate, which borrow heavily, while lifting banks' lending margins). Use only the sector keys the schema allows, never the same sector in both lists, and give both lists about the same number of entries. These describe how this kind of news usually works, not a forecast.
-- "watch": scheduled events or data in the next week or two from the research, and why each matters. Weekday names are fine; no dates.
+# Words the checks reject, listed in the writing prompt so drafts avoid them the first time
+# (tests/test_daily_brief.py keeps these lists in step with ADVICE_EN and ADVICE_ZH).
+ADVICE_EN_WORDS = ['buy', 'sell', 'recommend', 'you should', 'you must', 'guarantee', 'overweight', 'underweight', 'undervalued',
+                   'overvalued', 'bargain', 'outperform', 'underperform', 'top pick', 'will rise', 'will fall', 'will drop',
+                   'will climb', 'will rebound', 'will recover', 'will surge', 'will soar', 'will plunge']
+ADVICE_ZH_WORDS = ADVICE_ZH.pattern.split('|')
 
-Reply with the JSON object the schema describes, with "en" and "zh" holding the same number of events and points and the same source ids.
-Sizes: headline one sentence (English up to 110 characters, Chinese up to 45); intro 1 to 2 sentences; 2 to 4 events, "happened", "outlook" and "meaning" 1 to 2 sentences each; tailwinds 1 to 4 and headwinds 1 to 4; watch 2 to 3; longTerm 2 to 3 points (what the news means for long-term investors overall); positives 3 to 4; risks 2 to 4; habits 2 to 3; each point one or two short sentences."""
+WRITE = (
+    "You write the daily brief for TickerLantern, an education site a Canadian financial advisor opens with long-term investors: "
+    "clients and families in Canada investing for 5 years or more, many of whom are not finance experts and many of whom read the "
+    "Traditional Chinese edition. Use only the research notes and quoted sources supplied.\n\n"
+    "<goal>\nIn about two minutes a reader should understand what happened, what it could mean in the months ahead, how a long-term "
+    "investor might look at it, and why a diversified long-term plan still makes sense, with the risks shown as honestly as the "
+    "reasons for confidence.\n</goal>\n\n"
+    "<figures>\nA program checks every figure and rejects the whole draft if one fails, so follow these exactly:\n"
+    "- Every number must appear in one of the quoted source passages, written the same way. Never calculate, round or convert a figure.\n"
+    "- Every percentage, rate and decimal figure must appear the same number of times in the English and in the Chinese, in Arabic "
+    "digits in both. Check this before you reply.\n"
+    "- If a source gives a change only in words, such as \"a quarter of a percentage point\", write it in words in both languages "
+    "(四分之一個百分點); never turn it into digits.\n"
+    "- Prefer percentage changes to index points, give an index level at most once, and leave out large money amounts (millions, "
+    "billions). Use two figures or fewer in a sentence.\n"
+    "- Write money as US$77.20 in English and 77.20美元 in Chinese (C$ and 加元 for Canadian dollars).\n"
+    "- Do not write calendar dates (the page shows the date); weekday names are fine. Write small counts in words (three events, 三件大事).\n"
+    "</figures>\n\n"
+    "<rules>\n"
+    "- Education, not advice: describe and explain. Never tell the reader to buy, sell or hold anything, never predict prices, and "
+    "never call anything cheap or expensive. The program rejects these words. English: " + ', '.join(ADVICE_EN_WORDS) + ". Chinese: "
+    + '、'.join(ADVICE_ZH_WORDS) + ". \"selling\", \"buyers\" and \"sell-off\" are fine. Write \"stay invested\" or \"long-term "
+    "holding\" (繼續投資、長線持有), never \"buy and hold\".\n"
+    "- Never name a bank, fund, ETF or fund company in either language, even when the news is about one: write \"a large Canadian "
+    "bank\" (一家加拿大大型銀行). Countries, central banks, indices, governments and non-financial companies are fine.\n"
+    "- Balance: the risks must be as concrete and prominent as the positives, with at least as many risks as positives minus one.\n"
+    "- An outlook is never a prediction: write it as conditions and possibilities (\"if inflation keeps easing, ...; if it does not, ...\").\n"
+    "</rules>\n\n"
+    "<sections>\nEach section has its own job; do not repeat a point from one section in another.\n"
+    "- headline: the one takeaway that matters most to long-term investors, in one sentence, not a list of every story (English up "
+    "to 110 characters, Chinese up to 45).\n"
+    "- intro: 1 to 2 sentences that connect the stories.\n"
+    "- events: 2 to 4, most important first, one development each; a central bank decision is its own event, not a clause in a "
+    "market story. \"title\": a short title. \"happened\": what happened, 1 to 2 sentences. \"outlook\": what it could mean for "
+    "markets in the weeks and months ahead, 1 to 2 sentences. \"meaning\": how a long-term investor might look at this particular "
+    "event, 1 to 2 sentences. \"sources\": the ids of the sources it relies on (at least one).\n"
+    "- tailwinds and headwinds: the sectors this news tends to help or pressure, each with the mechanism in one sentence (for "
+    "example, higher rates tend to weigh on utilities and real estate, which borrow heavily). Use only the schema's sector keys, "
+    "never the same sector in both lists, 1 to 4 in each and about the same number in each. They describe how this kind of news "
+    "usually works, not a forecast.\n"
+    "- watch: 2 to 3 scheduled events or data releases in the next week or two from the research, each with its weekday and why it matters.\n"
+    "- longTerm: 2 to 3 points on what this news means for a long-term plan overall.\n"
+    "- positives: 3 to 4 durable reasons long-term investors stay invested, tied to this week's news where the sources allow, and "
+    "otherwise well-established principles stated without figures.\n"
+    "- risks: 2 to 4 concrete things from the research that could go wrong.\n"
+    "- habits: 2 to 3 things many long-term investors do in general, chosen to fit this week's news (for example rebalancing to a "
+    "target mix after a big move in one sector, keeping up regular contributions, keeping emergency cash separate, or reviewing a "
+    "plan with an advisor when their life changes rather than when headlines change). Describe what many investors do; never tell "
+    "the reader what to do.\n"
+    "Keep every passage to one or two short sentences: English under 400 characters, Chinese under 190.\n</sections>\n\n"
+    "<language>\nEnglish: plain and calm, for Canadian readers; explain in a few words any term a client may not know.\n"
+    "Chinese: Traditional characters, standard written Chinese for Hong Kong readers (not Mandarin wording and not spoken "
+    "Cantonese), saying the same thing as the English with the same figures. Use Hong Kong financial terms: 聯儲局, 加拿大央行, "
+    "歐洲央行, 英倫銀行, 日本央行, 加息, 減息, 息口, 通脹, 債息, 多倫多綜合指數, 標普500指數, 納斯達克指數, 恒生指數, 美元, 加元, "
+    "百分點, 基點.\n</language>\n\n"
+    "Reply with the JSON object the schema describes, with \"en\" and \"zh\" holding the same number of events and points and the "
+    "same source ids."
+)
 
 
-def research(auth, today: str, meter: Meter, covered: list[str]) -> tuple[str, list[dict]]:
-    start = (datetime.fromisoformat(today) - timedelta(days=2)).date().isoformat()
+def plan(previous: dict, today: str) -> tuple[str, list[str]]:
+    """The research window's first day and the stories to skip.
+
+    Normally the window runs from the previous brief (at least 2 days, at most 7), so a gap of
+    several days is covered, and the previous brief's stories are skipped. A second run on the
+    same day rewrites that day's brief: it reuses the window and skip list of the first run.
+    """
+    day = date.fromisoformat(today)
+    try:
+        previous_day = date.fromisoformat(previous.get('asOf', ''))
+    except ValueError:
+        previous_day = None
+    if previous_day and previous_day >= day:
+        research = previous.get('research') or {}
+        return research.get('from') or (day - timedelta(days=7)).isoformat(), list(research.get('covered') or [])
+    gap = (day - previous_day).days if previous_day else 2
+    covered = [e['title'] for e in previous.get('en', {}).get('events', []) if isinstance(e, dict) and e.get('title')]
+    return (day - timedelta(days=min(max(gap, 2), 7))).isoformat(), covered
+
+
+def research(auth, today: str, meter: Meter, covered: list[str], start: str | None = None) -> tuple[str, list[dict]]:
+    day = date.fromisoformat(today)
+    start = start or (day - timedelta(days=2)).isoformat()
     previous = ('The previous brief already covered: ' + '; '.join(covered) + '. Repeat one of these only if there is a material new development, and say what is new.') if covered else ''
-    messages = [{'role': 'user', 'content': RESEARCH.format(today=today, start=start, previous=previous)}]
-    tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': MAX_SEARCHES,
+    prompt = RESEARCH.format(weekday=day.strftime('%A'), today=today, start=start, previous=previous,
+                             day_note=DAY_NOTES.get(day.weekday(), WEEKDAY_NOTE))
+    messages = [{'role': 'user', 'content': prompt}]
+    tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': MAX_SEARCHES, 'allowed_domains': ALLOWED_DOMAINS,
               'user_location': {'type': 'approximate', 'city': 'Vancouver', 'region': 'British Columbia', 'country': 'CA', 'timezone': 'America/Vancouver'}}]
     content: list[dict] = []
     for _ in range(4):  # long searches may pause the turn; continue it
@@ -332,16 +441,16 @@ def kept(previous: dict, today: str) -> int:
 
 def main() -> int:
     argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
-    meter, today = Meter(), datetime.now(timezone.utc).date().isoformat()
+    meter, today = Meter(), local_today()
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
     try:
         auth = credentials()
     except AuthError as error:
         warn(f'{error} The previous brief is kept.')
         return kept(previous, today)
-    covered = [e['title'] for e in previous.get('en', {}).get('events', [])]
+    start, covered = plan(previous, today)
     try:
-        notes, sources = research(auth, today, meter, covered)
+        notes, sources = research(auth, today, meter, covered, start)
         if not notes or not any(s['quotes'] for s in sources):
             warn('Research returned no cited passages; the previous brief is kept.')
             return kept(previous, today)
@@ -380,6 +489,7 @@ def main() -> int:
         'en': clean(reply['en']), 'zh': clean(reply['zh']),
         'sources': [{'id': i, 'title': keep[i]['title'], 'url': keep[i]['url'], 'published': keep[i].get('pageAge')} for i in used],
         'usage': {'inputTokens': meter.input, 'outputTokens': meter.output, 'searches': meter.searches, 'estimatedUsd': round(meter.usd, 3)},
+        'research': {'from': start, 'covered': covered},
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n')
     print(f'Wrote {OUT.relative_to(ROOT)}: {doc["en"]["headline"]} ({meter.searches} searches, about US${meter.usd:.2f})')

@@ -565,9 +565,16 @@ def show(doc: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--dry-run', action='store_true', help='print the brief and its sources; leave data/daily-brief.json alone')
+    parser.add_argument('--feeds-only', action='store_true', help='print what the feeds return for this run; no Claude calls')
     args = parser.parse_args()
     meter, today = Meter(), local_today()
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
+    if args.feeds_only:
+        start, _ = plan(previous, today)
+        documents, _, market = gather(start, today)
+        for d in documents:
+            print(f'- {d["title"]} | {d["source"]}\n  ' + ' / '.join(c['text'] for c in d['content'])[:300])
+        return 0
     try:
         auth = credentials()
     except AuthError as error:

@@ -381,8 +381,8 @@ class DryRun(unittest.TestCase):
 
     def test_the_workflow_skips_publishing_on_a_dry_run(self):
         text = (Path(__file__).resolve().parent.parent / '.github/workflows/daily-brief.yml').read_text()
-        self.assertIn("if: ${{ !inputs.dry_run }}", text)
-        self.assertIn("python scripts/daily_brief.py ${{ inputs.dry_run && '--dry-run' || '' }}", text)
+        self.assertIn("if: ${{ !inputs.dry_run && !inputs.feeds_only }}", text)
+        self.assertIn("python scripts/daily_brief.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.feeds_only && '--feeds-only' || '' }}", text)
 
 
 class RateMoves(unittest.TestCase):
@@ -477,6 +477,21 @@ class FeedsInResearch(unittest.TestCase):
     def test_the_writer_is_told_how_to_use_market_data_and_everyday_situations(self):
         self.assertIn('For market moves use the market data sources', wb.WRITE)
         self.assertIn('retirees drawing income from their investments', wb.WRITE)
+
+
+class FeedsOnly(unittest.TestCase):
+    def test_feeds_only_prints_the_feed_items_without_signing_in(self):
+        docs = [{'type': 'search_result', 'source': 'https://www.federalreserve.gov/a', 'title': 'Federal Reserve issues FOMC statement',
+                 'content': [{'type': 'text', 'text': 'Federal Reserve, Wednesday December 9, 2026: statement'}], 'citations': {'enabled': True}}]
+        with tempfile.TemporaryDirectory() as folder:
+            out_file = Path(folder) / 'daily-brief.json'
+            out_file.write_text(json.dumps({'asOf': '2000-01-01'}))
+            with mock.patch.object(wb, 'OUT', out_file), mock.patch.object(wb, 'gather', lambda *a: (docs, {}, [])), \
+                    mock.patch.object(wb, 'credentials', lambda: self.fail('no sign-in in a feeds-only run')), \
+                    mock.patch.object(sys, 'argv', ['daily_brief.py', '--feeds-only']), redirect_stdout(io.StringIO()) as log:
+                self.assertEqual(wb.main(), 0)
+            self.assertEqual(json.loads(out_file.read_text()), {'asOf': '2000-01-01'})
+        self.assertIn('- Federal Reserve issues FOMC statement | https://www.federalreserve.gov/a', log.getvalue())
 
 
 if __name__ == '__main__':

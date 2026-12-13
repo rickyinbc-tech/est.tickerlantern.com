@@ -91,8 +91,11 @@ class Feeds(unittest.TestCase):
         blocks, log, published = bf.feed_documents('2026-12-05', '2026-12-12', fetch=feeds_fetch)
         titles = [b['title'] for b in blocks]
         self.assertEqual(titles, ['Bank of Canada raises policy rate by 25 basis points to 2¾%', 'Federal Reserve issues FOMC statement',
-                                  'Consumer Price Index, November 2026', 'TSX ends week lower'])
-        self.assertEqual(log, ['Bank of Canada 1', 'Federal Reserve 1', 'Statistics Canada 1', 'European Central Bank failed (timed out)', 'CBC Business 1'])
+                                  'Consumer Price Index, November 2026', 'TSX ends week lower', 'Loonie slips as oil falls'])
+        self.assertEqual(blocks[4]['source'], 'https://www.cbc.ca/news/business/loonie-1.1')  # plain http upgraded
+        self.assertEqual(log, ['Bank of Canada 1 of 2, newest 2026-12-09', 'Federal Reserve 1 of 1, newest 2026-12-09',
+                               'Statistics Canada 1 of 3, newest 2026-12-10', 'European Central Bank failed (timed out)',
+                               'CBC Business 2 of 2, newest 2026-12-11'])
         first = blocks[0]
         self.assertEqual(first['type'], 'search_result')
         self.assertEqual(first['citations'], {'enabled': True})
@@ -134,6 +137,18 @@ class Markets(unittest.TestCase):
         self.assertEqual(blocks[0]['source'], bf.YAHOO_PAGE)
         self.assertEqual(len(blocks[0]['content']), 5)
         self.assertTrue(all(b['citations'] == {'enabled': True} for b in blocks))
+
+
+class Links(unittest.TestCase):
+    def test_relative_and_plain_http_links_are_made_absolute_https(self):
+        base = 'https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom'
+        self.assertEqual(bf.absolute('/n1/daily-quotidien/261211/dq261211b-eng.htm', base),
+                         'https://www150.statcan.gc.ca/n1/daily-quotidien/261211/dq261211b-eng.htm')
+        self.assertEqual(bf.absolute('dq261211b-eng.htm', 'https://www150.statcan.gc.ca/n1/daily-quotidien/261211/'),
+                         'https://www150.statcan.gc.ca/n1/daily-quotidien/261211/dq261211b-eng.htm')
+        self.assertEqual(bf.absolute('http://www.cbc.ca/news/x', base), 'https://www.cbc.ca/news/x')
+        atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Building permits, October 2026</title><link href="/n1/daily-quotidien/261211/dq261211b-eng.htm"/><updated>2026-12-11T08:30:00-05:00</updated></entry></feed>'
+        self.assertEqual(bf.parse_feed(atom, base)[0]['url'], 'https://www150.statcan.gc.ca/n1/daily-quotidien/261211/dq261211b-eng.htm')
 
 
 if __name__ == '__main__':

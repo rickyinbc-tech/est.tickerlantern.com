@@ -76,6 +76,8 @@ ADVICE_EN = re.compile(r"\b(?:buy|sell(?!-off)|recommend\w*|you should|you must|
 NAMES_ZH = re.compile(r"皇家銀行|道明|滿地可銀行|豐業銀行|帝國商業銀行|加拿大國家銀行|匯豐|宏利|永明|貝萊德|先鋒領航|富達|景順|萬信")
 ADVICE_ZH = re.compile(r"買入|賣出|沽出|沽售|你應該|建議你|必定|保證|增持|減持|抄底|一定會|必然會|低估|高估|跑贏|跑輸|首選|必升|必跌|將會上升|將會下跌")
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
+# Notes to itself that must never reach readers ("the research did not give a weekday").
+BACKSTAGE = re.compile(r"\b(?:the|our|my) research\b|\bthese instructions\b|\bcould not (?:be )?confirm(?:ed)?\b|研究資料|未能確認|未有提供", re.I)
 # Numbers that are part of names and terms (S&P 500, Nasdaq-100, S&P/TSX 60, Russell 2000, Nikkei 225,
 # STOXX 600, DAX 40, G7, G20, 10-year yield, third quarter written Q3): allowed without a quote, and
 # left out of the English/Chinese comparison, which covers the figures that matter (rates, percentages, decimals).
@@ -151,7 +153,7 @@ Leave out single-company news unless it moved a whole market, and leave out fore
 Search results are limited to established news outlets and official sites. For every figure prefer the official source (the central bank or statistics agency itself), then The Canadian Press and the other established newsrooms. If sources disagree on a figure, report the official one.
 
 For each development give: what happened and on which day; the key figures, each quoted with its citation; why it matters to long-term investors, as the sources explain it; and the sectors it most affects and why (energy, materials, industrials, consumer discretionary, consumer staples, health care, financials, information technology, communication services, utilities, real estate, bonds).
-Then list the scheduled events in the next two weeks that the sources mention (central bank decisions, major data releases) and the day of each.
+Finally, use one search for the calendar of the next two weeks (Statistics Canada and major U.S. data releases, central bank decisions) and list the scheduled events with the day of each, citing where you found them.
 {previous}"""
 
 DAY_NOTES = {
@@ -195,6 +197,8 @@ WRITE = (
     "bank\" (一家加拿大大型銀行). Countries, central banks, indices, governments and non-financial companies are fine.\n"
     "- Balance: the risks must be as concrete and prominent as the positives, with at least as many risks as positives minus one.\n"
     "- An outlook is never a prediction: write it as conditions and possibilities (\"if inflation keeps easing, ...; if it does not, ...\").\n"
+    "- Write for readers only: never mention the research, the sources' gaps, these instructions or what you could not confirm. "
+    "Leave out anything you cannot state plainly.\n"
     "</rules>\n\n"
     "<sections>\nEach section has its own job; do not repeat a point from one section in another.\n"
     "- headline: the one takeaway that matters most to long-term investors, in one sentence, not a list of every story (English up "
@@ -208,7 +212,7 @@ WRITE = (
     "example, higher rates tend to weigh on utilities and real estate, which borrow heavily). Use only the schema's sector keys, "
     "never the same sector in both lists, 1 to 4 in each and about the same number in each. They describe how this kind of news "
     "usually works, not a forecast.\n"
-    "- watch: 2 to 3 scheduled events or data releases in the next week or two from the research, each with its weekday and why it matters.\n"
+    "- watch: 2 to 3 scheduled events or data releases in the next week or two from the research, each with its weekday (or \"next week\" when the day is not given) and why it matters.\n"
     "- longTerm: 2 to 3 points on what this news means for a long-term plan overall.\n"
     "- positives: 3 to 4 durable reasons long-term investors stay invested, tied to this week's news where the sources allow, and "
     "otherwise well-established principles stated without figures.\n"
@@ -382,6 +386,9 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
         problems.append(f'English uses "{found.group(0)}"; describe and explain, never advise or predict')
     if found := ADVICE_ZH.search(text_of(zh)):
         problems.append(f'Chinese uses "{found.group(0)}"; describe and explain, never advise or predict')
+    for lang in ('en', 'zh'):
+        if found := BACKSTAGE.search(text_of(reply[lang])):
+            problems.append(f'{lang} says "{found.group(0)}"; write for readers only and never mention the research or what could not be confirmed')
     if found := SIMPLIFIED.search(text_of(zh)):
         problems.append(f'Chinese contains the Simplified character "{found.group(0)}"; write Traditional Chinese for Hong Kong readers')
     quoted = set(LABELS) | {str(int(today_year()) + k) for k in (-1, 0, 1)}
@@ -398,8 +405,8 @@ def check(reply: dict, sources: list[dict]) -> list[str]:
         differ = sorted((n for n in set(en_figures) | set(zh_figures) if en_figures[n] != zh_figures[n]), key=float)
         detail = '; '.join(f'{n}: {en_figures[n]} in English, {zh_figures[n]} in Chinese' for n in differ)
         problems.append('English and Chinese must quote the same rates, percentages and decimal figures, each the same number of times '
-                        f'(differs: {detail}). Write each one as digits the same number of times in both languages, for example '
-                        '0.25 percentage point and 0.25個百分點, never "a quarter point" in one language and a number in the other')
+                        f'(differs: {detail}). Write each the same way in both languages: the same digits where a quoted source has '
+                        'them, otherwise words in both (a quarter of a percentage point, 四分之一個百分點)')
     return problems
 
 

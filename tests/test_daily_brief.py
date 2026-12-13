@@ -198,7 +198,7 @@ class Prompts(unittest.TestCase):
         finally:
             wb.call = original
         tool, prompt = sent[0]['tools'][0], sent[0]['messages'][0]['content']
-        self.assertIn('reuters.com', tool['allowed_domains'])
+        self.assertIn('cbc.ca', tool['allowed_domains'])
         self.assertIn('statcan.gc.ca', tool['allowed_domains'])
         self.assertNotIn('fool.ca', tool['allowed_domains'])
         self.assertIn('Today is Saturday, 2026-12-12', prompt)
@@ -219,6 +219,45 @@ class Prompts(unittest.TestCase):
     def test_the_brief_is_dated_by_the_vancouver_day(self):
         self.assertRegex(wb.local_today(), r'^\d{4}-\d{2}-\d{2}$')
         self.assertEqual(wb.LOCAL.key, 'America/Vancouver')
+
+
+class UnreachableSites(unittest.TestCase):
+    def test_refused_domains_are_dropped_and_the_search_asked_again_once(self):
+        sent = []
+        refusal = ("Claude API returned HTTP 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":"
+                   "\"The following domains are not accessible to our user agent: ['cnn.com', 'npr.org']. Read more: ...\"}}")
+
+        def fake(auth, body):
+            sent.append(list(body['tools'][0]['allowed_domains']))
+            if len(sent) == 1:
+                raise RuntimeError(refusal)
+            return {'stop_reason': 'end_turn', 'usage': {}, 'content': []}
+
+        original = wb.call
+        wb.call = fake
+        try:
+            with redirect_stdout(io.StringIO()) as log:
+                wb.research('k', '2026-12-14', wb.Meter(), [])
+        finally:
+            wb.call = original
+        self.assertEqual(len(sent), 2)
+        self.assertIn('cnn.com', sent[0])
+        self.assertNotIn('cnn.com', sent[1]); self.assertNotIn('npr.org', sent[1]); self.assertIn('cbc.ca', sent[1])
+        self.assertIn('Web search cannot reach cnn.com, npr.org', log.getvalue())
+        self.assertIn('cnn.com', wb.ALLOWED_DOMAINS)  # the module list itself is left alone
+
+    def test_other_errors_are_not_retried(self):
+        original = wb.call
+        wb.call = lambda auth, body: (_ for _ in ()).throw(RuntimeError('Claude API returned HTTP 529: overloaded'))
+        try:
+            with self.assertRaises(RuntimeError):
+                wb.research('k', '2026-12-14', wb.Meter(), [])
+        finally:
+            wb.call = original
+
+    def test_no_known_blocked_site_is_listed(self):
+        for domain in ('reuters.com', 'apnews.com', 'ft.com', 'wsj.com', 'nytimes.com', 'bbc.com', 'marketwatch.com', 'financialpost.com', 'economist.com'):
+            self.assertNotIn(domain, wb.ALLOWED_DOMAINS)
 
 
 if __name__ == '__main__':

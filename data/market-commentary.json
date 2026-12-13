@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T23:41:59Z",
+  "generatedAt": "2026-12-13T02:41:07Z",
   "model": "claude-sonnet-5-5",
-  "snapshotId": "1e2a8def3d3d09126dbff9cdb1015dc0a612e7e0585bb4d760c17ab5d14c45f8",
-  "feedPublishedAt": "2026-12-05T04:26:51Z",
+  "snapshotId": "9fbd04999ca1677bf06300c926787927924df618a34a07e1ad648853ab2108dc",
+  "feedPublishedAt": "2026-12-12T12:22:12Z",
   "readingsFrom": "2026-10-28",
-  "readingsTo": "2026-11-06",
+  "readingsTo": "2026-12-10",
   "en": {
     "headline": "Three of four markets sit at or below their ten-year average forward P/E",
     "points": [
-      "The Russell 2000 is at 23.9 against a ten-year average of 23.3, a gap of 2% above its average.",
-      "The STOXX Europe 600 is at 14.1 against 14.2 (1% below), the S&P 500 is at 17.7 against 19.1 (7% below), and the Nasdaq-100 is at 20.3 against 23.1 (12% below).",
-      "A valuation gap says little about what markets will do over the next year or two, so treat these as a snapshot, not a signal."
+      "Of 4 markets compared, 3 are at or below their ten-year average, and the Russell 2000 is above it at 23.9 versus 23.3, a gap of 2%.",
+      "The STOXX Europe 600 is at 13.7, 4% below its ten-year average of 14.2, and lower than the 14.1 at the previous summary.",
+      "A valuation gap says little about what markets will do over the next year or two."
     ]
   },
   "zh": {
-    "headline": "四個市場中有三個的預測市盈率處於十年平均水平或以下",
+    "headline": "四個市場中有三個處於十年平均預測市盈率或以下",
     "points": [
-      "羅素2000指數的預測市盈率為23.9,十年平均為23.3,高於其平均水平2%。",
-      "STOXX歐洲600指數為14.1,對比14.2,低於平均1%;標普500指數為17.7,對比19.1,低於平均7%;納斯達克100指數為20.3,對比23.1,低於平均12%。",
-      "估值差距對未來一兩年的市場走勢參考價值有限,這些數字只是現況快照,並非訊號。"
+      "在比較的 4 個市場中，有 3 個處於十年平均水平或以下，羅素 2000 則高於平均，為 23.9，對比平均 23.3，差距 2%。",
+      "STOXX 歐洲 600 為 13.7，較十年平均 14.2 低 4%，亦低於上次摘要時的 14.1。",
+      "估值差距對未來一兩年的市場走勢幾乎沒有說明作用。"
     ]
   },
   "inputs": {
@@ -41,14 +41,14 @@
       },
       {
         "id": "stoxx600",
-        "pe": 14.1,
+        "pe": 13.7,
         "mean": 14.2
       }
     ]
   },
   "usage": {
-    "input_tokens": 1362,
-    "output_tokens": 404,
-    "estimatedUsd": 0.0068
+    "input_tokens": 1415,
+    "output_tokens": 1209,
+    "estimatedUsd": 0.0149
   }
 }

@@ -45,8 +45,11 @@ from claude_auth import AuthError, credentials  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/daily-brief.json'
-MODEL = 'claude-opus-5-5'
-PRICE_PER_MTOK = {'input': 4.0, 'output': 20.0}  # USD, Claude API pricing page, read 5 Dec 2026
+MODEL = 'claude-opus-5-5'           # writes the brief
+RESEARCH_MODEL = 'claude-sonnet-5-5'  # searches and takes notes: about half the cost on 100,000+ tokens of search results
+PRICES = {'claude-opus-5-5': {'input': 4.0, 'output': 20.0},     # USD per million tokens, Claude API pricing page, read 5 Dec 2026
+          'claude-sonnet-5-5': {'input': 2.0, 'output': 10.0}}
+PRICE_PER_MTOK = PRICES[MODEL]
 PRICE_PER_SEARCH = 0.01                         # USD 10 per 1,000 searches
 API_URL = 'https://api.anthropic.com/v1/messages'
 MAX_SEARCHES = 5
@@ -126,16 +129,20 @@ def call(auth, body: dict) -> dict:
 class Meter:
     def __init__(self):
         self.input = self.output = self.searches = 0
+        self.cost = 0.0
 
-    def add(self, data: dict):
+    def add(self, data: dict, model: str = MODEL):
         usage = data.get('usage', {})
-        self.input += int(usage.get('input_tokens', 0)) + int(usage.get('cache_creation_input_tokens', 0)) + int(usage.get('cache_read_input_tokens', 0))
-        self.output += int(usage.get('output_tokens', 0))
-        self.searches += int((usage.get('server_tool_use') or {}).get('web_search_requests', 0))
+        tokens_in = int(usage.get('input_tokens', 0)) + int(usage.get('cache_creation_input_tokens', 0)) + int(usage.get('cache_read_input_tokens', 0))
+        tokens_out = int(usage.get('output_tokens', 0))
+        searches = int((usage.get('server_tool_use') or {}).get('web_search_requests', 0))
+        price = PRICES.get(model, PRICE_PER_MTOK)
+        self.input, self.output, self.searches = self.input + tokens_in, self.output + tokens_out, self.searches + searches
+        self.cost += tokens_in / 1e6 * price['input'] + tokens_out / 1e6 * price['output'] + searches * PRICE_PER_SEARCH
 
     @property
     def usd(self) -> float:
-        return self.input / 1e6 * PRICE_PER_MTOK['input'] + self.output / 1e6 * PRICE_PER_MTOK['output'] + self.searches * PRICE_PER_SEARCH
+        return self.cost
 
 
 RESEARCH = """You research market and economic news for the daily brief of TickerLantern, an education site a Canadian financial advisor uses with long-term investors: people investing for retirement, a home or their children's education over 5 years or more. Many of them read the brief's Traditional Chinese edition.
@@ -181,6 +188,7 @@ WRITE = (
     "- Every number must appear in one of the quoted source passages, written the same way. Never calculate, round or convert a figure.\n"
     "- Every percentage, rate and decimal figure must appear the same number of times in the English and in the Chinese, in Arabic "
     "digits in both. Check this before you reply.\n"
+    "- When the English has a figure in digits, the Chinese has the same digits: 25 basis points is 25個基點, 2.75% is 2.75%.\n"
     "- If a source gives a change only in words, such as \"a quarter of a percentage point\", write it in words in both languages "
     "(四分之一個百分點); never turn it into digits.\n"
     "- Prefer percentage changes to index points, give an index level at most once, and leave out large money amounts (millions, "
@@ -279,8 +287,8 @@ def research(auth, today: str, meter: Meter, covered: list[str], start: str | No
               'user_location': {'type': 'approximate', 'city': 'Vancouver', 'region': 'British Columbia', 'country': 'CA', 'timezone': 'America/Vancouver'}}]
     content: list[dict] = []
     for _ in range(4):  # long searches may pause the turn; continue it
-        data = searching(auth, {'model': MODEL, 'max_tokens': 4000, 'messages': messages, 'tools': tools})
-        meter.add(data)
+        data = searching(auth, {'model': RESEARCH_MODEL, 'max_tokens': 4000, 'messages': messages, 'tools': tools})
+        meter.add(data, RESEARCH_MODEL)
         content += data.get('content', [])
         if data.get('stop_reason') != 'pause_turn':
             break
@@ -516,6 +524,7 @@ def main() -> int:
         'generatedAt': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'asOf': today,
         'model': MODEL,
+        'researchModel': RESEARCH_MODEL,
         'en': clean(reply['en']), 'zh': clean(reply['zh']),
         'sources': [{'id': i, 'title': keep[i]['title'], 'url': keep[i]['url'], 'published': keep[i].get('pageAge')} for i in used],
         'usage': {'inputTokens': meter.input, 'outputTokens': meter.output, 'searches': meter.searches, 'estimatedUsd': round(meter.usd, 3)},

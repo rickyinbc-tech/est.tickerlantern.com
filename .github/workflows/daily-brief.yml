@@ -1,8 +1,8 @@
 name: Write daily brief
 # Every morning (12:23 UTC: about 4:20 am Vancouver in winter, 5:20 am in summer),
 # writes /daily-brief: the latest market news for long-term investors, in English and
-# Traditional Chinese (scripts/daily_brief.py: Claude Opus 5.5 with web search, about
-# US$0.80 a run).
+# Traditional Chinese (scripts/daily_brief.py: Claude Sonnet 5.5 researches with web search,
+# Claude Opus 5.5 writes; about US$0.60 to 0.90 a run).
 # Signs in to the Claude API with workload identity (scripts/claude_auth.py): GitHub
 # signs a short-lived token for this run and the Claude API swaps it for a token of the
 # TickerLantern service account, charged to the TickerLantern workspace. No API key is

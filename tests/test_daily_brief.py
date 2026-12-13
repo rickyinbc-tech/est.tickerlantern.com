@@ -357,5 +357,33 @@ class ResearchFallback(unittest.TestCase):
         self.assertIn('citations 0', log.getvalue())
 
 
+class DryRun(unittest.TestCase):
+    def test_extra_sites_for_a_test_run_are_added_once_and_checked(self):
+        domains = wb.search_domains({'BRIEF_EXTRA_DOMAINS': 'finance.yahoo.com, google.com/finance  cbc.ca, https://bad, ;rm'})
+        self.assertEqual(domains[:len(wb.ALLOWED_DOMAINS)], wb.ALLOWED_DOMAINS)
+        self.assertEqual(domains[len(wb.ALLOWED_DOMAINS):], ['finance.yahoo.com', 'google.com/finance'])
+        self.assertEqual(wb.search_domains({}), wb.ALLOWED_DOMAINS)
+
+    def test_a_dry_run_prints_the_brief_and_leaves_the_live_file_alone(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out_file = Path(folder) / 'daily-brief.json'
+            out_file.write_text(json.dumps({'asOf': '2000-01-01'}))
+            with mock.patch.object(wb, 'OUT', out_file), mock.patch.object(wb, 'ROOT', Path(folder)), \
+                    mock.patch.object(wb, 'credentials', lambda: 'auth'), \
+                    mock.patch.object(wb, 'research', lambda *a: ('Notes. [sources 1, 2, 3]', copy.deepcopy(SOURCES))), \
+                    mock.patch.object(wb, 'write', lambda auth, messages, meter: (json.dumps(good()), good())), \
+                    mock.patch.object(sys, 'argv', ['daily_brief.py', '--dry-run']), redirect_stdout(io.StringIO()) as log:
+                self.assertEqual(wb.main(), 0)
+            self.assertEqual(json.loads(out_file.read_text()), {'asOf': '2000-01-01'})
+        self.assertIn('Dry run, the live brief was not changed', log.getvalue())
+        self.assertIn(good()['zh']['headline'], log.getvalue())
+        self.assertIn('www.example-central-bank.ca | Policy rate held at 2.25%', log.getvalue())
+
+    def test_the_workflow_skips_publishing_on_a_dry_run(self):
+        text = (Path(__file__).resolve().parent.parent / '.github/workflows/daily-brief.yml').read_text()
+        self.assertIn("if: ${{ !inputs.dry_run }}", text)
+        self.assertIn("python scripts/daily_brief.py ${{ inputs.dry_run && '--dry-run' || '' }}", text)
+
+
 if __name__ == '__main__':
     unittest.main()

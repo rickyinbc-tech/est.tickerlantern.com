@@ -303,5 +303,23 @@ class Backstage(unittest.TestCase):
         self.assertIn('"next week" when the day is not given', wb.WRITE)
 
 
+class Cost(unittest.TestCase):
+    def test_research_runs_on_the_cheaper_model_and_is_priced_as_such(self):
+        sent = []
+        original = wb.call
+        wb.call = lambda auth, body: sent.append(body) or {'stop_reason': 'end_turn', 'content': [],
+                                                           'usage': {'input_tokens': 1_000_000, 'output_tokens': 0, 'server_tool_use': {'web_search_requests': 5}}}
+        meter = wb.Meter()
+        try:
+            wb.research('k', '2026-12-14', meter, [])
+        finally:
+            wb.call = original
+        self.assertEqual(sent[0]['model'], wb.RESEARCH_MODEL)
+        self.assertAlmostEqual(meter.usd, wb.PRICES[wb.RESEARCH_MODEL]['input'] + 5 * wb.PRICE_PER_SEARCH)
+        meter.add({'usage': {'input_tokens': 0, 'output_tokens': 1_000_000}})  # a writing call: Opus prices
+        self.assertAlmostEqual(meter.usd, wb.PRICES[wb.RESEARCH_MODEL]['input'] + 5 * wb.PRICE_PER_SEARCH + wb.PRICES[wb.MODEL]['output'])
+        self.assertIn('25個基點', wb.WRITE)
+
+
 if __name__ == '__main__':
     unittest.main()

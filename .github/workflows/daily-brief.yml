@@ -3,6 +3,9 @@ name: Write daily brief
 # writes /daily-brief: the latest market news for long-term investors, in English and
 # Traditional Chinese (scripts/daily_brief.py: Claude Sonnet 5.5 researches with web search,
 # Claude Opus 5.5 writes; about US$0.60 to 0.90 a run).
+# Research starts from official release feeds (Bank of Canada, Federal Reserve,
+# Statistics Canada, ECB), CBC Business headlines and closing market data
+# (scripts/brief_feeds.py: Yahoo Finance, Bank of Canada Valet, FRED; no keys).
 # Signs in to the Claude API with workload identity (scripts/claude_auth.py): GitHub
 # signs a short-lived token for this run and the Claude API swaps it for a token of the
 # TickerLantern service account, charged to the TickerLantern workspace. No API key is

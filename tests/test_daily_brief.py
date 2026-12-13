@@ -274,8 +274,8 @@ class CutOff(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             out_file = Path(folder) / 'daily-brief.json'
             out_file.write_text(json.dumps({'asOf': '2000-01-01'}))
-            with mock.patch.object(wb, 'OUT', out_file), mock.patch.object(wb, 'ROOT', Path(folder)), mock.patch.object(wb, 'credentials', lambda: 'auth'), \
-                    mock.patch.object(wb, 'research', lambda *a: ('Notes. [sources 1, 2, 3]', copy.deepcopy(SOURCES))), \
+            with mock.patch.object(wb, 'OUT', out_file), mock.patch.object(wb, 'ROOT', Path(folder)), mock.patch.object(wb, 'credentials', lambda: 'auth'), mock.patch.object(wb, 'gather', lambda *a: ([], {}, [])), \
+                    mock.patch.object(wb, 'research', lambda *a, **k: ('Notes. [sources 1, 2, 3]', copy.deepcopy(SOURCES))), \
                     mock.patch.object(wb, 'write', fake_write), mock.patch.object(sys, 'argv', ['daily_brief.py']), \
                     redirect_stdout(io.StringIO()):
                 self.assertEqual(wb.main(), 0)
@@ -325,7 +325,7 @@ class ResearchFallback(unittest.TestCase):
     def test_opus_researches_again_when_the_cheaper_model_finds_nothing_citable(self):
         used = []
 
-        def fake_research(auth, today, meter, covered, start, model):
+        def fake_research(auth, today, meter, covered, start, model, **feeds):
             used.append(model)
             return ('', []) if model == wb.RESEARCH_MODEL else ('Notes. [sources 1, 2, 3]', copy.deepcopy(SOURCES))
 
@@ -333,7 +333,7 @@ class ResearchFallback(unittest.TestCase):
             out_file = Path(folder) / 'daily-brief.json'
             out_file.write_text(json.dumps({'asOf': '2000-01-01'}))
             with mock.patch.object(wb, 'OUT', out_file), mock.patch.object(wb, 'ROOT', Path(folder)), \
-                    mock.patch.object(wb, 'credentials', lambda: 'auth'), mock.patch.object(wb, 'research', fake_research), \
+                    mock.patch.object(wb, 'credentials', lambda: 'auth'), mock.patch.object(wb, 'gather', lambda *a: ([], {}, [])), mock.patch.object(wb, 'research', fake_research), \
                     mock.patch.object(wb, 'write', lambda auth, messages, meter: (json.dumps(good()), good())), \
                     mock.patch.object(sys, 'argv', ['daily_brief.py']), redirect_stdout(io.StringIO()) as log:
                 self.assertEqual(wb.main(), 0)
@@ -369,8 +369,8 @@ class DryRun(unittest.TestCase):
             out_file = Path(folder) / 'daily-brief.json'
             out_file.write_text(json.dumps({'asOf': '2000-01-01'}))
             with mock.patch.object(wb, 'OUT', out_file), mock.patch.object(wb, 'ROOT', Path(folder)), \
-                    mock.patch.object(wb, 'credentials', lambda: 'auth'), \
-                    mock.patch.object(wb, 'research', lambda *a: ('Notes. [sources 1, 2, 3]', copy.deepcopy(SOURCES))), \
+                    mock.patch.object(wb, 'credentials', lambda: 'auth'), mock.patch.object(wb, 'gather', lambda *a: ([], {}, [])), \
+                    mock.patch.object(wb, 'research', lambda *a, **k: ('Notes. [sources 1, 2, 3]', copy.deepcopy(SOURCES))), \
                     mock.patch.object(wb, 'write', lambda auth, messages, meter: (json.dumps(good()), good())), \
                     mock.patch.object(sys, 'argv', ['daily_brief.py', '--dry-run']), redirect_stdout(io.StringIO()) as log:
                 self.assertEqual(wb.main(), 0)
@@ -423,6 +423,60 @@ class Portals(unittest.TestCase):
             wb.call = original
         self.assertEqual([(s['url'], s['quotes']) for s in sources], [('https://finance.yahoo.com/b', ['The TSX fell 0.4%.'])])
         self.assertGreaterEqual(wb.RESEARCH_MAX_TOKENS, 16000)
+
+
+class FeedsInResearch(unittest.TestCase):
+    def test_feed_items_go_to_research_and_their_citations_become_sources(self):
+        sent = []
+        block = {'type': 'search_result', 'source': 'https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/',
+                 'title': 'Bank of Canada raises policy rate', 'content': [{'type': 'text', 'text': 'The Bank raised its rate to 2.75%.'}],
+                 'citations': {'enabled': True}}
+        reply = {'stop_reason': 'end_turn', 'usage': {}, 'content': [{'type': 'text', 'text': 'The Bank of Canada raised its rate.', 'citations': [
+            {'type': 'search_result_location', 'source': block['source'], 'title': block['title'],
+             'cited_text': 'The Bank raised its rate to 2.75%.', 'search_result_index': 0, 'start_block_index': 0, 'end_block_index': 0}]}]}
+        original = wb.call
+        wb.call = lambda auth, body: sent.append(body) or reply
+        try:
+            notes, sources = wb.research('k', '2026-12-12', wb.Meter(), [], '2026-12-05', documents=[block],
+                                         published={block['source']: '2026-12-09'})
+        finally:
+            wb.call = original
+        content = sent[0]['messages'][0]['content']
+        self.assertEqual(content[0], block)
+        self.assertEqual(content[-1]['type'], 'text')
+        self.assertIn('Start from them: they are the official word on decisions and data.', content[-1]['text'])
+        self.assertEqual(sources, [{'id': 1, 'url': block['source'], 'title': 'Bank of Canada raises policy rate', 'pageAge': '2026-12-09',
+                                    'quotes': ['The Bank raised its rate to 2.75%.']}])
+        self.assertTrue(notes.endswith('[sources 1]'))
+
+    def test_without_feeds_the_prompt_stays_plain_text(self):
+        sent = []
+        original = wb.call
+        wb.call = lambda auth, body: sent.append(body) or {'stop_reason': 'end_turn', 'usage': {}, 'content': []}
+        try:
+            wb.research('k', '2026-12-12', wb.Meter(), [])
+        finally:
+            wb.call = original
+        self.assertIsInstance(sent[0]['messages'][0]['content'], str)
+        self.assertNotIn('Start from them', sent[0]['messages'][0]['content'])
+
+    def test_every_market_line_reaches_the_writer(self):
+        sources = [{'id': 1, 'url': 'https://www.cbc.ca/a', 'title': 'CBC', 'pageAge': None, 'quotes': ['Stocks fell.']},
+                   {'id': 2, 'url': 'https://finance.yahoo.com/markets/world-indices/', 'title': 'x', 'pageAge': None,
+                    'quotes': ['S&P/TSX Composite: closed at 109.56 on Friday.']}]
+        market = [{'title': 'Market data: closing levels and changes (Yahoo Finance)', 'url': 'https://finance.yahoo.com/markets/world-indices/',
+                   'pageAge': '2026-12-11', 'quotes': ['S&P/TSX Composite: closed at 109.56 on Friday.', 'S&P 500: closed at 6,800.10 on Friday.']},
+                  {'title': 'Bank of Canada: exchange rate, bond yield and policy rate', 'url': 'https://www.bankofcanada.ca/rates/',
+                   'pageAge': '2026-12-11', 'quotes': ['Bank of Canada policy interest rate (target for the overnight rate): 2.75%.']}]
+        wb.add_market(sources, market)
+        self.assertEqual(sources[1]['quotes'], ['S&P/TSX Composite: closed at 109.56 on Friday.', 'S&P 500: closed at 6,800.10 on Friday.'])
+        self.assertEqual(sources[1]['title'], 'Market data: closing levels and changes (Yahoo Finance)')
+        self.assertEqual(sources[2]['id'], 3)
+        self.assertEqual(sources[2]['url'], 'https://www.bankofcanada.ca/rates/')
+
+    def test_the_writer_is_told_how_to_use_market_data_and_everyday_situations(self):
+        self.assertIn('For market moves use the market data sources', wb.WRITE)
+        self.assertIn('retirees drawing income from their investments', wb.WRITE)
 
 
 if __name__ == '__main__':

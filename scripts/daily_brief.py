@@ -52,16 +52,19 @@ API_URL = 'https://api.anthropic.com/v1/messages'
 MAX_SEARCHES = 5
 LOCAL = ZoneInfo('America/Vancouver')  # the brief is dated by the Vancouver day
 # Research searches only established outlets and official sites. On 12 Dec 2026, without this list,
-# 6 of the brief's 11 sources were aggregators, a stock-tips site and a foreign tabloid.
+# 6 of the brief's 11 sources were aggregators, a stock-tips site and a foreign tabloid. Sites that block
+# the search tool's crawler are refused by the API (Reuters, AP, FT, WSJ, NYT, BBC, MarketWatch, Financial
+# Post and The Economist on 12 Dec 2026), so they are not listed; research() also drops any that start to.
 ALLOWED_DOMAINS = [
     # official and market sources
     'bankofcanada.ca', 'statcan.gc.ca', 'canada.ca', 'federalreserve.gov', 'bls.gov', 'bea.gov', 'ecb.europa.eu',
     'bankofengland.co.uk', 'boj.or.jp', 'imf.org', 'oecd.org', 'eia.gov', 'tmx.com', 'spglobal.com',
-    # wire services and established newsrooms
-    'reuters.com', 'apnews.com', 'thecanadianpress.com', 'cbc.ca', 'ctvnews.ca', 'globalnews.ca', 'cp24.com',
-    'theglobeandmail.com', 'financialpost.com', 'bnnbloomberg.ca', 'bloomberg.com', 'cnbc.com', 'wsj.com', 'ft.com',
-    'marketwatch.com', 'nytimes.com', 'bbc.com', 'economist.com', 'scmp.com',
+    # established newsrooms
+    'thecanadianpress.com', 'cbc.ca', 'ctvnews.ca', 'globalnews.ca', 'cp24.com', 'theglobeandmail.com', 'thestar.com',
+    'bnnbloomberg.ca', 'bloomberg.com', 'cnbc.com', 'cnn.com', 'axios.com', 'npr.org', 'cbsnews.com', 'politico.com',
+    'theguardian.com', 'asia.nikkei.com', 'scmp.com',
 ]
+UNREACHABLE = re.compile(r"domains are not accessible to our user agent: \[([^\]]*)")
 STALE_AFTER_DAYS = 2  # a brief this old with no new one fails the run
 
 ADVICE_EN = re.compile(r"\b(?:buy|sell(?!-off)|recommend\w*|you should|you must|guarantee\w*|overweight|underweight|undervalued|overvalued|bargain|outperform\w*|underperform\w*|top picks?|will (?:rise|fall|drop|climb|rebound|recover|surge|soar|plunge))\b", re.I)
@@ -111,7 +114,7 @@ def call(auth, body: dict) -> dict:
         with urllib.request.urlopen(request, timeout=300) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
-        raise RuntimeError(f'Claude API returned HTTP {error.code}: {error.read().decode(errors="replace")[:400]}') from None
+        raise RuntimeError(f'Claude API returned HTTP {error.code}: {error.read().decode(errors="replace")[:1200]}') from None
 
 
 class Meter:
@@ -141,7 +144,7 @@ What matters, roughly in this order:
 5. Other global events that moved markets.
 Leave out single-company news unless it moved a whole market, and leave out forecasts, opinion pieces and stock tips.
 
-Search results are limited to established news outlets and official sites. For every figure prefer the official source (the central bank or statistics agency itself), then wire services such as Reuters, AP and The Canadian Press. If sources disagree on a figure, report the official one.
+Search results are limited to established news outlets and official sites. For every figure prefer the official source (the central bank or statistics agency itself), then The Canadian Press and the other established newsrooms. If sources disagree on a figure, report the official one.
 
 For each development give: what happened and on which day; the key figures, each quoted with its citation; why it matters to long-term investors, as the sources explain it; and the sectors it most affects and why (energy, materials, industrials, consumer discretionary, consumer staples, health care, financials, information technology, communication services, utilities, real estate, bonds).
 Then list the scheduled events in the next two weeks that the sources mention (central bank decisions, major data releases) and the day of each.
@@ -241,6 +244,22 @@ def plan(previous: dict, today: str) -> tuple[str, list[str]]:
     return (day - timedelta(days=min(max(gap, 2), 7))).isoformat(), covered
 
 
+def searching(auth, body: dict) -> dict:
+    """call() for the research step. If the API refuses some allowed domains (their sites block its crawler),
+    drops them for the rest of the run, says so in a warning, and asks again once."""
+    try:
+        return call(auth, body)
+    except RuntimeError as error:
+        found = UNREACHABLE.search(str(error))
+        gone = set(re.findall(r"'([^']+)'", found.group(1))) if found else set()
+        tool = body['tools'][0]
+        if not gone or not gone & set(tool['allowed_domains']):
+            raise
+        tool['allowed_domains'] = [d for d in tool['allowed_domains'] if d not in gone]
+        warn(f'Web search cannot reach {", ".join(sorted(gone))}; left out (remove from ALLOWED_DOMAINS).')
+        return call(auth, body)
+
+
 def research(auth, today: str, meter: Meter, covered: list[str], start: str | None = None) -> tuple[str, list[dict]]:
     day = date.fromisoformat(today)
     start = start or (day - timedelta(days=2)).isoformat()
@@ -248,11 +267,11 @@ def research(auth, today: str, meter: Meter, covered: list[str], start: str | No
     prompt = RESEARCH.format(weekday=day.strftime('%A'), today=today, start=start, previous=previous,
                              day_note=DAY_NOTES.get(day.weekday(), WEEKDAY_NOTE))
     messages = [{'role': 'user', 'content': prompt}]
-    tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': MAX_SEARCHES, 'allowed_domains': ALLOWED_DOMAINS,
+    tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': MAX_SEARCHES, 'allowed_domains': list(ALLOWED_DOMAINS),
               'user_location': {'type': 'approximate', 'city': 'Vancouver', 'region': 'British Columbia', 'country': 'CA', 'timezone': 'America/Vancouver'}}]
     content: list[dict] = []
     for _ in range(4):  # long searches may pause the turn; continue it
-        data = call(auth, {'model': MODEL, 'max_tokens': 4000, 'messages': messages, 'tools': tools})
+        data = searching(auth, {'model': MODEL, 'max_tokens': 4000, 'messages': messages, 'tools': tools})
         meter.add(data)
         content += data.get('content', [])
         if data.get('stop_reason') != 'pause_turn':

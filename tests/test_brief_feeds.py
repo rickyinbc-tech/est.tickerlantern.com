@@ -155,5 +155,21 @@ class Links(unittest.TestCase):
         self.assertEqual(bf.parse_feed(atom, base)[0]['url'], 'https://www150.statcan.gc.ca/n1/daily-quotidien/261211/dq261211b-eng.htm')
 
 
+class Rss1(unittest.TestCase):
+    def test_bank_of_canada_rss_1_items_and_opinion_columns(self):
+        rdf = (b'<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" '
+               b'xmlns:dc="http://purl.org/dc/elements/1.1/"><channel rdf:about="https://www.bankofcanada.ca/"><title>Press releases</title></channel>'
+               b'<item rdf:about="https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"><title>Bank of Canada raises the policy rate by 25 basis points</title>'
+               b'<link>https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/</link><description>The Bank of Canada today increased its target.</description>'
+               b'<dc:date>2026-12-09T09:45:00-05:00</dc:date></item></rdf:RDF>')
+        items = bf.parse_feed(rdf, 'https://www.bankofcanada.ca/content_type/press-releases/feed/')
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]['title'], 'Bank of Canada raises the policy rate by 25 basis points')
+        self.assertEqual(items[0]['url'], 'https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/')
+        self.assertEqual(items[0]['published'].isoformat(), '2026-12-09T09:45:00-05:00')
+        self.assertTrue(bf.OPINION.search('https://www.theglobeandmail.com/business/commentary/article-new-centrism/'))
+        self.assertIsNone(bf.OPINION.search('https://www.theglobeandmail.com/business/article-bc-oil-gas-royalties/'))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -57,7 +57,7 @@ BOC_PAGE = 'https://www.bankofcanada.ca/rates/'
 FRED_PAGE = 'https://fred.stlouisfed.org/series/DGS10'
 
 
-def get(url: str, timeout: int = 30, tries: int = 2) -> bytes:
+def get(url: str, timeout: int = 20, tries: int = 2) -> bytes:
     last = None
     for _ in range(tries):
         try:
@@ -90,17 +90,23 @@ def when(value: str | None) -> datetime | None:
     return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
 
 
-def parse_feed(raw: bytes) -> list[dict]:
+def absolute(link: str, base: str) -> str:
+    """Feeds may give relative or plain-http links: resolve them against the feed and use https."""
+    url = urllib.parse.urljoin(base, (link or '').strip())
+    return 'https://' + url[len('http://'):] if url.startswith('http://') else url
+
+
+def parse_feed(raw: bytes, base: str = '') -> list[dict]:
     """Items of an RSS 2.0 or Atom feed: title, url, published (aware datetime or None), summary."""
     root = ET.fromstring(raw)
     items = []
     for item in root.iter('item'):
-        items.append({'title': clean(item.findtext('title'), 300), 'url': (item.findtext('link') or '').strip(),
+        items.append({'title': clean(item.findtext('title'), 300), 'url': absolute(item.findtext('link') or item.findtext('guid'), base),
                       'published': when(item.findtext('pubDate') or item.findtext('{http://purl.org/dc/elements/1.1/}date')),
                       'summary': clean(item.findtext('description'))})
     for entry in root.iter(ATOM + 'entry'):
         link = next((l.get('href') for l in entry.findall(ATOM + 'link') if l.get('rel', 'alternate') == 'alternate'), None)
-        items.append({'title': clean(entry.findtext(ATOM + 'title'), 300), 'url': (link or '').strip(),
+        items.append({'title': clean(entry.findtext(ATOM + 'title'), 300), 'url': absolute(link or entry.findtext(ATOM + 'id'), base),
                       'published': when(entry.findtext(ATOM + 'published') or entry.findtext(ATOM + 'updated')),
                       'summary': clean(entry.findtext(ATOM + 'summary') or entry.findtext(ATOM + 'content'))})
     return items
@@ -113,10 +119,11 @@ def feed_documents(start: str, today: str, fetch=get) -> tuple[list[dict], list[
     blocks, log, published, seen = [], [], {}, set()
     for name, url, only, cap in FEEDS:
         try:
-            items = parse_feed(fetch(url))
+            items = parse_feed(fetch(url), url)
         except Exception as error:  # noqa: BLE001
             log.append(f'{name} failed ({str(error)[:80]})')
             continue
+        dated = [i['published'] for i in items if i['published']]
         kept = []
         for item in sorted((i for i in items if i['published']), key=lambda i: i['published'], reverse=True):
             day = item['published'].astimezone(LOCAL).date()
@@ -134,7 +141,8 @@ def feed_documents(start: str, today: str, fetch=get) -> tuple[list[dict], list[
             blocks.append({'type': 'search_result', 'source': item['url'], 'title': item['title'] or name,
                            'content': [{'type': 'text', 'text': f'{name}, {day:%A %B} {day.day}, {day.year}: {body}'}],
                            'citations': {'enabled': True}})
-        log.append(f'{name} {len(kept)}')
+        newest = f', newest {max(dated).astimezone(LOCAL):%Y-%m-%d}' if dated else ', no dates'
+        log.append(f'{name} {len(kept)} of {len(items)}{newest}')
     return blocks, log, published
 
 

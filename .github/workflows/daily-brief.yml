@@ -21,6 +21,10 @@ on:
         description: 'Test only: print the brief in the run log and leave the live page alone'
         type: boolean
         default: false
+      feeds_only:
+        description: 'Test only: print what the feeds return, with no Claude calls and no cost'
+        type: boolean
+        default: false
       extra_domains:
         description: 'Test only: extra sites to search, comma-separated (for example finance.yahoo.com)'
         type: string
@@ -49,9 +53,9 @@ jobs:
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           BRIEF_EXTRA_DOMAINS: ${{ inputs.extra_domains }}
-        run: python scripts/daily_brief.py ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python scripts/daily_brief.py ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.feeds_only && '--feeds-only' || '' }}
       - name: Publish the brief
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.feeds_only }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

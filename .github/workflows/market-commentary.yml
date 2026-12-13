@@ -1,10 +1,11 @@
 name: Write Markets AI note
 # After each daily data refresh, writes the short AI note on /markets
 # (scripts/market_commentary.py) from the readings the Markets card shows.
-# It calls the Claude API only when those readings changed, using the
-# ANTHROPIC_API_KEY repository secret (a key from the TickerLantern workspace
-# in the Claude Console, which has its own monthly spend limit). Without the
-# secret, or if the note fails its checks, the run warns and keeps the last note.
+# It calls the Claude API only when those readings changed, signing in with
+# workload identity (scripts/claude_auth.py): no API key is stored, and the use is
+# charged to the TickerLantern workspace in the Claude Console, which has its own
+# monthly spend limit. If sign-in or the note's checks fail, the run warns and keeps
+# the last note.
 # The commit it pushes is deployed by Cloudflare Workers Builds like any other.
 on:
   workflow_run:
@@ -18,6 +19,7 @@ on:
         default: false
 permissions:
   contents: write
+  id-token: write  # lets the run sign in to the Claude API (workload identity)
 concurrency:
   group: market-commentary
   cancel-in-progress: false
@@ -40,7 +42,10 @@ jobs:
         run: node scripts/build-facts.mjs
       - name: Write the note
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
         run: python scripts/market_commentary.py ${{ inputs.force && '--force' || '' }}
       - name: Publish the note
         run: |

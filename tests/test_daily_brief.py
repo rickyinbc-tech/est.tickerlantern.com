@@ -1,8 +1,15 @@
 """Checks for scripts/daily_brief.py that need no network or API key."""
 import copy
+import io
+import json
+import os
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 import daily_brief as wb  # noqa: E402
@@ -137,6 +144,34 @@ class Research(unittest.TestCase):
         self.assertTrue(wb.check(reply, SOURCES))
         broken = copy.deepcopy(good()); broken['en']['events'] = broken['en']['events'][:1]
         self.assertTrue(any('2 to 4 events' in p for p in wb.check(broken, SOURCES)))
+
+
+class StuckBrief(unittest.TestCase):
+    """A brief that cannot be renewed stays on the page, but after 2 days the run fails (red in Actions)."""
+
+    def test_exit_code_turns_red_after_two_days(self):
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(wb.kept({'asOf': '2026-12-11'}, '2026-12-12'), 0)
+            self.assertEqual(wb.kept({}, '2026-12-12'), 0)
+            self.assertEqual(wb.kept({'asOf': '2026-12-05'}, '2026-12-12'), 1)
+        self.assertIn('::error title=Daily brief::The brief on the site is from 2026-12-05, 7 days ago', out.getvalue())
+
+    def test_main_in_actions_without_sign_in_keeps_the_brief_and_ignores_a_personal_key(self):
+        today = datetime.now(timezone.utc).date()
+        env = {'GITHUB_ACTIONS': 'true', 'ANTHROPIC_API_KEY': 'sk-personal', 'ACTIONS_ID_TOKEN_REQUEST_URL': 'https://token.example/req',
+               'ACTIONS_ID_TOKEN_REQUEST_TOKEN': 't', 'ANTHROPIC_FEDERATION_RULE_ID': '', 'ANTHROPIC_ORGANIZATION_ID': '',
+               'ANTHROPIC_SERVICE_ACCOUNT_ID': '', 'ANTHROPIC_WORKSPACE_ID': ''}
+        with tempfile.TemporaryDirectory() as folder:
+            out_file = Path(folder) / 'daily-brief.json'
+            for age, code in ((0, 0), (3, 1)):
+                written = json.dumps({'asOf': (today - timedelta(days=age)).isoformat()})
+                out_file.write_text(written)
+                with mock.patch.object(wb, 'OUT', out_file), mock.patch.dict(os.environ, env), \
+                        mock.patch.object(sys, 'argv', ['daily_brief.py']), redirect_stdout(io.StringIO()) as log:
+                    self.assertEqual(wb.main(), code)
+                self.assertEqual(out_file.read_text(), written)
+                self.assertIn('repository variables', log.getvalue())
+                self.assertNotIn('sk-personal', log.getvalue())
 
 
 if __name__ == '__main__':

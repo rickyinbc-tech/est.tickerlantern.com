@@ -19,25 +19,28 @@ Checks before anything is written (otherwise the previous brief is kept):
 A reply that fails is retried once with the problems listed; otherwise the
 previous brief is kept.
 
-Needs ANTHROPIC_API_KEY. Standard library only. Run every morning by
-.github/workflows/daily-brief.yml.
+Signs in with scripts/claude_auth.py: workload identity in GitHub Actions (no stored
+key, charged to the TickerLantern workspace), ANTHROPIC_API_KEY only for a local run.
+If no new brief can be written, the previous one stays; once it is 2 days old the run
+fails, so a stuck brief shows up red in Actions instead of staying quiet.
+Standard library only. Run every morning by .github/workflows/daily-brief.yml.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 import urllib.error
 import urllib.request
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from market_commentary import NAMES, SIMPLIFIED  # noqa: E402  (same rules as the Markets note)
+from claude_auth import AuthError, credentials  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/daily-brief.json'
@@ -46,6 +49,7 @@ PRICE_PER_MTOK = {'input': 4.0, 'output': 20.0}  # USD, Claude API pricing page,
 PRICE_PER_SEARCH = 0.01                         # USD 10 per 1,000 searches
 API_URL = 'https://api.anthropic.com/v1/messages'
 MAX_SEARCHES = 5
+STALE_AFTER_DAYS = 2  # a brief this old with no new one fails the run
 
 ADVICE_EN = re.compile(r"\b(?:buy|sell(?!-off)|recommend\w*|you should|you must|guarantee\w*|overweight|underweight|undervalued|overvalued|bargain|outperform\w*|underperform\w*|top picks?|will (?:rise|fall|drop|climb|rebound|recover|surge|soar|plunge))\b", re.I)
 # Chinese names of the same banks and fund companies.
@@ -83,9 +87,9 @@ def numbers(text: str) -> list[str]:
 
 # ---- Claude API ------------------------------------------------------------------------
 
-def call(api_key: str, body: dict) -> dict:
+def call(auth, body: dict) -> dict:
     request = urllib.request.Request(API_URL, data=json.dumps(body).encode(), method='POST', headers={
-        'x-api-key': api_key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+        **auth.headers(), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
     try:
         with urllib.request.urlopen(request, timeout=300) as response:
             return json.load(response)
@@ -131,7 +135,7 @@ Reply with the JSON object the schema describes, with "en" and "zh" holding the 
 Sizes: headline one sentence (English up to 110 characters, Chinese up to 45); intro 1 to 2 sentences; 2 to 4 events, "happened", "outlook" and "meaning" 1 to 2 sentences each; tailwinds 1 to 4 and headwinds 1 to 4; watch 2 to 3; longTerm 2 to 3 points (what the news means for long-term investors overall); positives 3 to 4; risks 2 to 4; habits 2 to 3; each point one or two short sentences."""
 
 
-def research(api_key: str, today: str, meter: Meter, covered: list[str]) -> tuple[str, list[dict]]:
+def research(auth, today: str, meter: Meter, covered: list[str]) -> tuple[str, list[dict]]:
     start = (datetime.fromisoformat(today) - timedelta(days=2)).date().isoformat()
     previous = ('The previous brief already covered: ' + '; '.join(covered) + '. Repeat one of these only if there is a material new development, and say what is new.') if covered else ''
     messages = [{'role': 'user', 'content': RESEARCH.format(today=today, start=start, previous=previous)}]
@@ -139,7 +143,7 @@ def research(api_key: str, today: str, meter: Meter, covered: list[str]) -> tupl
               'user_location': {'type': 'approximate', 'city': 'Vancouver', 'region': 'British Columbia', 'country': 'CA', 'timezone': 'America/Vancouver'}}]
     content: list[dict] = []
     for _ in range(4):  # long searches may pause the turn; continue it
-        data = call(api_key, {'model': MODEL, 'max_tokens': 4000, 'messages': messages, 'tools': tools})
+        data = call(auth, {'model': MODEL, 'max_tokens': 4000, 'messages': messages, 'tools': tools})
         meter.add(data)
         content += data.get('content', [])
         if data.get('stop_reason') != 'pause_turn':
@@ -274,9 +278,9 @@ PART = {'type': 'object', 'additionalProperties': False, 'required': ['headline'
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['en', 'zh'], 'properties': {'en': PART, 'zh': PART}}
 
 
-def write(api_key: str, messages: list[dict], meter: Meter) -> tuple[str, dict]:
+def write(auth, messages: list[dict], meter: Meter) -> tuple[str, dict]:
     """One call with a JSON schema (structured outputs), so the reply always parses."""
-    data = call(api_key, {'model': MODEL, 'max_tokens': 8000, 'system': WRITE, 'messages': messages,
+    data = call(auth, {'model': MODEL, 'max_tokens': 8000, 'system': WRITE, 'messages': messages,
                           'output_config': {'format': {'type': 'json_schema', 'schema': SCHEMA}}})
     meter.add(data)
     text = ''.join(b.get('text', '') for b in data.get('content', []) if b.get('type') == 'text')
@@ -309,20 +313,33 @@ def warn(message: str) -> None:
     print(f'::warning title=Daily brief::{message}')
 
 
+def kept(previous: dict, today: str) -> int:
+    """Exit code when no new brief was written: 1 once the brief on the site is STALE_AFTER_DAYS old."""
+    try:
+        days = (date.fromisoformat(today) - date.fromisoformat(previous.get('asOf', ''))).days
+    except ValueError:
+        return 0
+    if days < STALE_AFTER_DAYS:
+        return 0
+    print(f"::error title=Daily brief::The brief on the site is from {previous['asOf']}, {days} days ago, and no new one could be written.")
+    return 1
+
+
 def main() -> int:
     argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
-    api_key = os.environ.get('ANTHROPIC_API_KEY', '').strip()
-    if not api_key:
-        warn('ANTHROPIC_API_KEY is not set (repository secret); the previous brief is kept.')
-        return 0
     meter, today = Meter(), datetime.now(timezone.utc).date().isoformat()
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
+    try:
+        auth = credentials()
+    except AuthError as error:
+        warn(f'{error} The previous brief is kept.')
+        return kept(previous, today)
     covered = [e['title'] for e in previous.get('en', {}).get('events', [])]
     try:
-        notes, sources = research(api_key, today, meter, covered)
+        notes, sources = research(auth, today, meter, covered)
         if not notes or not any(s['quotes'] for s in sources):
             warn('Research returned no cited passages; the previous brief is kept.')
-            return 0
+            return kept(previous, today)
         listing = [{'id': s['id'], 'title': s['title'], 'site': urlparse(s['url']).hostname, 'published': s.get('pageAge'), 'quoted_passages': s['quotes']} for s in sources if s['quotes']]
         cited = {s['id'] for s in sources if s['quotes']}
         usable = [s for s in sources if s['id'] in cited]
@@ -331,7 +348,7 @@ def main() -> int:
         for attempt in (1, 2):
             text = ''
             try:
-                text, reply = write(api_key, messages, meter)
+                text, reply = write(auth, messages, meter)
                 problems = check(reply, usable)
             except ValueError as error:
                 problems = [str(error)]
@@ -343,11 +360,11 @@ def main() -> int:
             if not text:  # nothing to correct: ask again from the same research
                 messages = messages[:1]
     except RuntimeError as error:
-        warn(f'{error}. The previous brief is kept.')
-        return 0
+        warn(f'{str(error).rstrip(".")}. The previous brief is kept.')
+        return kept(previous, today)
     if problems:
         warn('Brief failed its checks twice (' + '; '.join(problems)[:300] + f'). The previous brief is kept. Cost about US${meter.usd:.2f}.')
-        return 0
+        return kept(previous, today)
     used = sorted({i for e in reply['en']['events'] for i in e['sources']})
     keep = {s['id']: s for s in usable}
     doc = {

@@ -1,224 +1,236 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T02:47:51Z",
-  "asOf": "2026-12-13",
+  "generatedAt": "2026-12-13T03:28:35Z",
+  "asOf": "2026-12-12",
   "model": "claude-opus-5-5",
   "en": {
-    "headline": "Oil slides on peace hopes, the TSX loses 2.1% on the week, and Canada wraps up trade talks with India",
-    "intro": "Falling oil prices and worries about higher interest rates pulled Canadian stocks lower this week. Canada also concluded trade talks with India, while a deal with the U.S. still looks out of reach.",
+    "headline": "Canada and U.S. central banks raised rates again, and stocks had a rough week as borrowing costs rose",
+    "intro": "Both central banks raised rates on Wednesday to keep inflation in check. The Fed's hint of more hikes next year, plus worries about AI spending, led to a sharp selloff on Thursday, and markets steadied on Friday but still ended the week lower.",
     "events": [
       {
-        "title": "Oil drops sharply on hopes the Middle East conflict is ending",
-        "happened": "Brent crude closed Friday at US$84.77 per barrel, down 6.00% from Thursday, and North American crude fell $4.71 US to $77.20 US. Both benchmarks reached their lowest levels since August; some outlets linked the drop to peace hopes and rising Gulf exports.",
-        "outlook": "If peace hopes hold and supply keeps rising, lower energy costs could ease pressure on inflation. If the political news reverses, prices could swing back quickly, since some of the reported reasons come from less established outlets.",
-        "meaning": "Oil prices are often volatile, and energy is a large part of the TSX. A long-term investor might look at how much of their own portfolio depends on one sector rather than at any single week's move.",
+        "title": "Bank of Canada raises its rate again",
+        "happened": "On Wednesday the Bank of Canada raised its key rate to 2.75%, its second increase in a row. Inflation was 3.1 per cent in October, but 2.2 per cent excluding gasoline.",
+        "outlook": "The bank said its rate is now in the middle of its neutral zone, a level that neither speeds up nor slows the economy, and its tone was less hawkish (less inclined to raise rates). If price pressures from tariffs and import costs fade, more hikes may not be needed; if they spread to consumer prices, that pressure could return.",
+        "meaning": "For long-term investors and families, the main effect is on borrowing costs. Variable-rate mortgages and lines of credit tied to bank prime rates go up, and Governor Tiff Macklem said the hike is going to hurt for some people.",
         "sources": [
+          1,
+          2,
           5,
-          34,
-          35,
-          36
+          8
         ]
       },
       {
-        "title": "The TSX falls 2.1% for the week as rate worries add to the oil slide",
-        "happened": "The TSX plunged 834 points on Thursday and slipped another 133.68 points on Friday to 34,711.97, losing 2.1% for the week. Earlier, the Fed raised its rate by a quarter percentage point to a range of 4%-4.25%, and the Bank of Canada raised its policy rate by a quarter point to 2.75%.",
-        "outlook": "If central banks signal more increases, rate-sensitive areas could stay under pressure. If inflation cools, that worry could fade. On Friday, information technology rose 1.4% while energy fell 5.4%, so sectors may keep moving in different directions.",
-        "meaning": "A weekly drop can feel large, but on Friday afternoon the TSX was still up 9.71% since the start of the year. A diversified mix meant some sectors gained while others fell.",
+        "title": "U.S. Federal Reserve raises rates and signals more",
+        "happened": "The U.S. Federal Reserve voted unanimously on Wednesday to raise its rate by a quarter percentage point and signalled two more hikes next year, which surprised some investors. Chair Kevin Warsh said the Fed needs to be confident underlying inflation is moving to its goal.",
+        "outlook": "If U.S. inflation keeps easing, the Fed could have room to slow down; if it stays high, higher borrowing costs could keep weighing on the economy and on stock prices. Warsh also said housing is struggling more than other markets.",
+        "meaning": "Rate hikes aim to bring inflation under control, which helps protect the purchasing power of savings over time. The process can be bumpy for markets along the way.",
         "sources": [
-          3,
-          4,
-          8,
           11,
-          46
+          18,
+          19,
+          38
         ]
       },
       {
-        "title": "Canada concludes trade talks with India, while U.S. talks stall",
-        "happened": "Canada and India announced the conclusion of free trade negotiations and aim to more than double trade in goods and services. Separately, Canadian government sources told Global News that a Canada–U.S. deal is unlikely at the G20, with the U.S. still placing a 50 per cent tariff on Canadian steel.",
-        "outlook": "If the India deal moves ahead, some Canadian exporters could gain new markets over time. If U.S. tariffs on steel and autos stay in place, businesses tied to those industries could keep feeling pressure.",
-        "meaning": "Trade agreements play out over years, not weeks. Spreading trade across more partners can, over time, make an economy less dependent on any single one.",
+        "title": "Thursday's sharp selloff",
+        "happened": "Stocks in Canada and the U.S. plunged on Thursday, with the S&P 500 down 2.9% and the fewest stocks rising of any day this year. Investors reacted to signs U.S. inflation is still an issue, the Fed's signal of more hikes, and news that Nscale halted construction on a data centre campus connected to Anthropic.",
+        "outlook": "If AI data centre projects keep running into financing problems, technology stocks could stay volatile; if spending holds up, these worries may ease. Bank stocks closing at fresh lows is another thing market watchers are tracking.",
+        "meaning": "Sharp one-day drops are a normal part of investing. A diversified portfolio spreads the effect across many sectors and regions rather than relying on one theme such as AI.",
         "sources": [
-          21,
-          22
+          26,
+          27,
+          31
+        ]
+      },
+      {
+        "title": "Markets steady Friday but end the week lower",
+        "happened": "Markets steadied on Friday, with the Nasdaq up 1.09%, while the Toronto index edged lower as oil prices fell. For the week, the S&P 500 and the Dow dropped more than 3%, a second straight losing week.",
+        "outlook": "If inflation data and central bank signals settle down, markets may find steadier footing; if not, swings like this week's could continue into the new year.",
+        "meaning": "A losing week is a small window for someone investing for five years or more. What matters more is whether the plan's mix still fits the person's goals.",
+        "sources": [
+          22,
+          23
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "financials",
-        "why": "Higher interest rates can widen the gap between what banks earn on loans and what they pay on deposits."
-      },
-      {
         "sector": "consumer_staples",
-        "why": "Lower fuel prices can reduce transport and delivery costs for grocery and household-goods companies."
+        "why": "In uncertain markets, companies selling everyday necessities like food and household goods tend to see steadier demand, so they are often less sensitive to rate worries."
       },
       {
-        "sector": "industrials",
-        "why": "Airlines, railways and trucking firms tend to benefit when fuel, one of their largest costs, gets cheaper."
+        "sector": "health_care",
+        "why": "Demand for medicines and care does not depend much on interest rates, so health care companies are often less affected when rates rise."
       }
     ],
     "headwinds": [
       {
-        "sector": "energy",
-        "why": "Oil and gas producers earn less on each barrel when crude prices fall."
+        "sector": "real_estate",
+        "why": "Higher rates raise borrowing costs for property owners and home purchasers, and homebuilder stocks swung sharply this week."
+      },
+      {
+        "sector": "information_technology",
+        "why": "Worries about how AI data centres are financed, plus higher rates that reduce the value today of profits expected far in the future, tend to weigh on technology shares."
       },
       {
         "sector": "materials",
-        "why": "Falling metals prices and U.S. steel tariffs can squeeze revenue for miners and steelmakers."
-      },
-      {
-        "sector": "real_estate",
-        "why": "Property companies borrow heavily, so higher interest rates raise their financing costs."
+        "why": "Higher U.S. rate expectations weighed on gold and silver miners, because precious metals pay no interest and look less attractive when rates rise."
       }
     ],
     "longTerm": [
-      "Central banks in both Canada and the U.S. are raising rates again, which can bring bumpier markets for a while.",
-      "Oil and trade news can move Canadian stocks sharply in a week, but these forces tend to unfold over years.",
-      "A mix spread across sectors helped this week, as technology, consumer staples and health care rose while energy fell on Friday."
+      "Central banks in Canada and the U.S. are raising rates to keep inflation from settling in. That can make markets bumpy for a time, but stable prices support long-term growth and savings.",
+      "This week showed how one theme, such as AI, can move markets quickly. A plan spread across sectors, regions and asset types is designed so no single story decides the outcome.",
+      "Higher rates change the balance between debt and saving, so the cost of variable-rate debt and the income from cash and bonds both become a bigger part of the picture."
     ],
     "positives": [
-      "Even after this week's decline, the TSX was still up 9.71% since the start of the year as of Friday afternoon.",
-      "The Bank of Canada said lower energy prices have improved the near-term inflation outlook.",
-      "Canada's trade talks with India add another major partner, which can reduce reliance on the U.S. over time.",
-      "Over long periods, markets have historically recovered from short-term declines, rewarding investors who stayed with their plan."
+      "After revisions, Canada's economy grew at a pace of 2.4% in the first three quarters of the year, stronger than earlier estimates.",
+      "The Bank of Canada said its rate is now at a neutral level, and its statement dropped direct talk of needing higher rates soon.",
+      "Higher interest rates mean cash savings and newly issued bonds can pay more income than they did when rates were very low.",
+      "Over long periods, diversified portfolios have worked through many rate cycles and sell-offs, and staying invested keeps investors present for the recoveries that followed."
     ],
     "risks": [
-      "Fed officials now project their median benchmark rate to climb to 4.6%, which could keep pressure on borrowers and stock prices.",
-      "Inflation was 3.1% in October, and the Bank of Canada expects higher producer and import prices to push consumer prices up.",
-      "Canada and the U.S. remain far apart on steel and auto tariffs, including the 50 per cent U.S. tariff on Canadian steel.",
-      "Oil's drop rests partly on political news reported by less established outlets, so prices could reverse quickly if that news changes."
+      "The Bank of Canada warned that higher producer and import prices are expected to push consumer prices up in the months ahead, which could bring more rate pressure.",
+      "New U.S. tariffs are expected to drag on Canadian exports and slow growth in the fourth quarter.",
+      "Worries about an AI debt crisis could keep weighing on technology stocks, which make up a large share of major U.S. indices.",
+      "The Bank of Canada said important uncertainties remain about trade, the Middle East and how businesses respond to higher costs."
     ],
     "habits": [
-      "Many long-term investors rebalance back to their target mix when one sector, like energy, moves sharply away from it.",
-      "Many keep making regular contributions through weeks of falling prices rather than pausing on headlines.",
-      "Many review their plan with an advisor when their own life changes, not when the news changes."
+      "After a sharp move in one sector, such as technology this week, many long-term investors rebalance back to their target mix at set times rather than reacting day to day.",
+      "Many keep regular contributions going through volatile weeks, which means investing at a range of prices over time.",
+      "Many people with variable-rate mortgages or lines of credit review their budgets when rates rise, and keep emergency cash separate from their investments."
     ],
     "watch": [
-      "Monday: Statistics Canada releases November inflation, a key input for the Bank of Canada after its recent rate increase.",
-      "Monday: The prime minister meets the president at the G20 summit in Miami, where any progress on steel and auto tariffs would matter for Canadian industry.",
-      "Tuesday to Thursday: The Bank of Canada governor speaks Tuesday, and the European Central Bank and Bank of England announce rate decisions Thursday, offering clues on where global rates are heading."
+      "Canada's next monthly inflation report, expected in the coming weeks (the research did not give a weekday): it shows whether import and producer price pressures are reaching consumers.",
+      "Fuller details on the official U.S. inflation figures released Thursday, which the research could not confirm, since they shape expectations for more Fed hikes.",
+      "News on AI data centre construction and financing, after this week's halted project rattled investors."
     ]
   },
   "zh": {
-    "headline": "和平希望令油價急跌，多倫多股市全週跌2.1%，加拿大與印度完成貿易談判",
-    "intro": "油價下跌加上對利率上升的憂慮，令加拿大股市本週走低。加拿大亦與印度完成貿易談判，但與美國達成協議似乎仍未有眉目。",
+    "headline": "加拿大央行與聯儲局再度加息，借貸成本上升令股市經歷艱難一週",
+    "intro": "兩間央行周三均加息以控制通脹。聯儲局暗示明年再加息，加上對人工智能投資的憂慮，觸發周四急跌；周五市場回穩，但全週仍告下跌。",
     "events": [
       {
-        "title": "中東衝突可望結束，油價大幅下跌",
-        "happened": "布蘭特原油週五收報每桶US$84.77，較週四下跌6.00%，北美原油下跌$4.71 US至$77.20 US。兩項基準油價均跌至8月以來最低；有媒體指跌勢與和平希望及海灣出口增加有關。",
-        "outlook": "若和平希望持續而供應繼續增加，能源成本下降或有助紓緩通脹壓力。若政治消息逆轉，油價可能迅速反彈，而且部分報道的原因來自較不知名的媒體。",
-        "meaning": "油價一向波動較大，而能源佔多倫多股市相當比重。長線投資者可關注自己的投資組合有多依賴單一行業，而非某一週的升跌。",
+        "title": "加拿大央行再度加息",
+        "happened": "加拿大央行周三把主要利率上調至2.75%，是連續第二次加息。十月份通脹為3.1%，但撇除汽油後為2.2%。",
+        "outlook": "央行表示利率已處於中性區間的中間位置，即既不刺激亦不抑制經濟，語氣亦較前溫和。若關稅及進口成本帶來的價格壓力消退，或毋須再加息；若壓力蔓延至消費價格，加息壓力或會重現。",
+        "meaning": "對長線投資者及家庭而言，主要影響在借貸成本：浮息按揭及與銀行最優惠利率掛鈎的信貸額度利息上升。行長Tiff Macklem坦言，加息會令部分人受影響。",
         "sources": [
+          1,
+          2,
           5,
-          34,
-          35,
-          36
+          8
         ]
       },
       {
-        "title": "利率憂慮加上油價下滑，多倫多股市全週跌2.1%",
-        "happened": "多倫多綜合指數週四急跌834點，週五再跌133.68點至34,711.97，全週下跌2.1%。較早前，聯儲局加息四分之一個百分點至4%-4.25%的區間，加拿大央行亦加息四分之一厘至2.75%。",
-        "outlook": "若央行暗示會再加息，對利率敏感的板塊或會持續受壓；若通脹降溫，這種憂慮可能減退。週五資訊科技升1.4%，能源則跌5.4%，各板塊走勢或會繼續分歧。",
-        "meaning": "單週跌幅看似不小，但截至週五下午，多倫多股市年初至今仍上升9.71%。分散投資意味著部分板塊下跌時，其他板塊仍有升幅。",
+        "title": "聯儲局加息並暗示再加",
+        "happened": "聯儲局周三一致通過加息四分之一個百分點，並暗示明年再加息兩次，令部分投資者感到意外。主席Kevin Warsh表示，聯儲局須確信基本通脹正朝目標回落。",
+        "outlook": "若美國通脹持續放緩，聯儲局或有空間放慢步伐；若通脹居高不下，較高的借貸成本或會繼續拖累經濟及股價。Warsh亦指出，樓市比其他資產市場更為吃力。",
+        "meaning": "加息旨在控制通脹，長遠有助保障儲蓄的購買力，但過程中市場可能較為波動。",
         "sources": [
-          3,
-          4,
-          8,
           11,
-          46
+          18,
+          19,
+          38
         ]
       },
       {
-        "title": "加拿大與印度完成貿易談判，與美國談判則停滯不前",
-        "happened": "加拿大與印度宣布完成自由貿易談判，目標是令雙方貨品及服務貿易增加一倍以上。另外，加拿大政府消息人士向Global News表示，加美在G20達成協議的機會不大，美國對加拿大鋼鐵仍徵收50%關稅。",
-        "outlook": "若印度協議順利推進，部分加拿大出口商長遠或可開拓新市場。若美國對鋼鐵及汽車的關稅維持不變，相關行業的企業可能持續受壓。",
-        "meaning": "貿易協議的影響以年計，而非以週計。與更多夥伴貿易，長遠可減低一個經濟體對單一市場的依賴。",
+        "title": "周四股市急跌",
+        "happened": "加美股市周四急挫，標普500指數下跌2.9%，上升股份數目為今年最少的一日。投資者擔心美國通脹仍高、聯儲局暗示再加息，以及Nscale停建一個與Anthropic相關的數據中心園區。",
+        "outlook": "若人工智能數據中心項目持續遇到融資問題，科技股或會繼續波動；若相關投資保持穩定，憂慮或會緩和。銀行股收市創周期新低，亦是市場關注的焦點。",
+        "meaning": "單日急跌是投資的常見部分。分散投資的組合把影響分攤到多個行業及地區，而非依賴人工智能等單一主題。",
         "sources": [
-          21,
-          22
+          26,
+          27,
+          31
+        ]
+      },
+      {
+        "title": "周五回穩但全週下跌",
+        "happened": "周五市場回穩，納斯達克指數上升1.09%，多倫多綜合指數則因油價下跌而輕微回落。全週計，標普500指數及道瓊斯指數跌逾3%，連續第二週下跌。",
+        "outlook": "若通脹數據及央行訊號趨於穩定，市場或可站穩陣腳；若否，類似本週的波動可能延續至新一年。",
+        "meaning": "對投資五年或以上的人來說，一週的跌幅只是短暫片段；更重要的是組合配置是否仍切合個人目標。",
+        "sources": [
+          22,
+          23
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "financials",
-        "why": "利率上升可擴闊銀行貸款收入與存款支出之間的差距。"
-      },
-      {
         "sector": "consumer_staples",
-        "why": "燃料價格下降可減低超市及日用品公司的運輸和配送成本。"
+        "why": "市況不明朗時，售賣食品及家居用品等日常必需品的公司需求較穩定，因此通常較少受息口憂慮影響。"
       },
       {
-        "sector": "industrials",
-        "why": "燃料是航空、鐵路及貨運公司的主要成本之一，油價下跌往往對它們有利。"
+        "sector": "health_care",
+        "why": "藥物及醫療服務的需求與利率關係不大，故加息時醫療保健公司受影響通常較小。"
       }
     ],
     "headwinds": [
       {
-        "sector": "energy",
-        "why": "原油價格下跌時，油氣生產商每桶的收入隨之減少。"
+        "sector": "real_estate",
+        "why": "加息推高物業持有人及置業人士的借貸成本，本週建屋商股價亦大幅波動。"
+      },
+      {
+        "sector": "information_technology",
+        "why": "對人工智能數據中心融資的憂慮，加上加息會降低遠期盈利的現值，往往拖累科技股。"
       },
       {
         "sector": "materials",
-        "why": "金屬價格下跌加上美國鋼鐵關稅，可能壓縮礦業及鋼鐵公司的收入。"
-      },
-      {
-        "sector": "real_estate",
-        "why": "地產公司借貸較多，利率上升會增加其融資成本。"
+        "why": "美國加息預期升溫拖累金銀礦業股，因為貴金屬不派息，息口上升時吸引力下降。"
       }
     ],
     "longTerm": [
-      "加拿大和美國的央行再度加息，市場或會在一段時間內較為波動。",
-      "油價和貿易消息可在一週內令加拿大股市大幅波動，但這些因素往往需時數年才逐步展現。",
-      "本週分散投資發揮作用：週五科技、必需消費品及醫療保健上升，能源則下跌。"
+      "加美兩地央行加息，以防通脹根深蒂固。這可能令市場一時波動，但物價穩定有利長遠增長及儲蓄。",
+      "本週可見單一主題如人工智能能迅速左右市場。分散於不同行業、地區及資產類別的計劃，正是為了避免單一事件決定結果。",
+      "加息改變了負債與儲蓄之間的平衡，浮息債務的成本與現金及債券的收益，都成為更重要的考慮。"
     ],
     "positives": [
-      "即使本週下跌，截至週五下午，多倫多股市年初至今仍上升9.71%。",
-      "加拿大央行表示，能源價格下降已改善短期通脹前景。",
-      "加拿大與印度的貿易談判多了一個重要夥伴，長遠可減低對美國的依賴。",
-      "長期而言，市場過往都能從短期下跌中回復，堅守計劃的投資者往往因此受惠。"
+      "經修訂後，加拿大經濟在今年首三季以2.4%的步伐增長，較早前估計強勁。",
+      "加拿大央行表示利率已處於中性水平，聲明亦刪去了短期需要進一步加息的直接字眼。",
+      "較高的利率意味現金儲蓄及新發行債券可提供比低息時期更多的收入。",
+      "長遠而言，分散投資的組合曾經歷多次加息周期及市場拋售，繼續投資讓投資者能參與其後的回升。"
     ],
     "risks": [
-      "聯儲局官員現預計基準利率中位數將升至4.6%，可能令借貸者和股價持續受壓。",
-      "10月通脹為3.1%，加拿大央行預期生產者及進口價格上升將推高消費物價。",
-      "加美在鋼鐵及汽車關稅上仍有很大分歧，包括美國對加拿大鋼鐵徵收的50%關稅。",
-      "油價下跌部分基於較不知名媒體報道的政治消息，若消息有變，油價可能迅速逆轉。"
+      "加拿大央行警告，生產者及進口價格上升，預計未來數月會推高消費價格，或帶來更多加息壓力。",
+      "美國新關稅預計拖累加拿大出口，令第四季增長放緩。",
+      "對人工智能債務危機的憂慮，或會繼續拖累在美國主要指數中佔比甚重的科技股。",
+      "加拿大央行表示，貿易、中東局勢及企業如何應對成本上升，仍存在重大不確定性。"
     ],
     "habits": [
-      "不少長線投資者會在某個板塊（例如能源）大幅偏離目標比例時，把組合重新平衡至目標配置。",
-      "不少人在價格下跌期間仍繼續定期供款，而不會因新聞標題而暫停。",
-      "不少人在自己的生活出現變化時才與顧問檢討計劃，而非因新聞變化而行動。"
+      "在某一行業如本週的科技股大幅波動後，不少長線投資者會定期把組合重新平衡至目標比例，而非每日作出反應。",
+      "不少人在市況波動時仍維持定期供款，即在不同價位分段投入資金。",
+      "不少持有浮息按揭或信貸額度的人會在加息時檢視預算，並把應急現金與投資分開存放。"
     ],
     "watch": [
-      "星期一：加拿大統計局公布11月通脹數據，是加拿大央行近期加息後的重要參考。",
-      "星期一：總理在邁阿密G20峰會與總統會面，鋼鐵及汽車關稅若有進展，將影響加拿大工業。",
-      "星期二至星期四：加拿大央行行長於星期二發表講話，歐洲央行及英倫銀行於星期四公布議息結果，可反映全球利率走向。"
+      "加拿大下一份每月通脹報告預計於未來數週公布（研究資料未有提供具體星期）：可看出進口及生產者價格壓力是否正傳導至消費者。",
+      "周四公布的美國官方通脹數據詳情（研究資料未能確認），因其影響市場對聯儲局再加息的預期。",
+      "人工智能數據中心建設及融資的消息，因本週一個項目停工令投資者不安。"
     ]
   },
   "sources": [
     {
-      "id": 3,
-      "title": "TSX Today: What to Watch for in Stocks on Friday, December 11",
-      "url": "https://www.fool.ca/2026/12/11/tsx-today-what-to-watch-for-in-stocks-on-friday-december-11/",
-      "published": "1 days ago"
+      "id": 1,
+      "title": "Bank of Canada raises the policy rate by 25 basis points to 2¾% ...",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "published": "3 days ago"
     },
     {
-      "id": 4,
-      "title": "TSX Stumbles Home",
-      "url": "https://ca.finance.yahoo.com/news/tsx-stumbles-home-214100675.html",
-      "published": "1 days ago"
+      "id": 2,
+      "title": "Monetary Policy Decision Press Conference Opening Statement - Bank ...",
+      "url": "https://www.bankofcanada.ca/2026/12/opening-statement-2026-12-09/",
+      "published": "3 days ago"
     },
     {
       "id": 5,
-      "title": "Toronto Stock Exchange winners and losers on December 11, 2026 ...",
-      "url": "https://www.newsminimalist.com/articles/toronto-stock-exchange-winners-and-losers-on-december-11-2026-063474cb",
-      "published": "1 days ago"
+      "title": "Text of the Bank of Canada's latest policy interest rate decision",
+      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/09/text-of-the-bank-of-canadas-latest-policy-interest-rate-decision/",
+      "published": "3 days ago"
     },
     {
       "id": 8,
-      "title": "TSX opens lower as energy shares weigh",
-      "url": "https://www.marketscreener.com/news/tsx-opens-lower-as-energy-shares-weigh-ce7850d8d08af326",
-      "published": "1 days ago"
+      "title": "Bank of Canada raises key interest rate to 2.75% amid inflation ...",
+      "url": "https://www.cbc.ca/news/business/livestory/interest-rates-announcement-benchmark-bank-tiff-macklem-9.7453822",
+      "published": "3 days ago"
     },
     {
       "id": 11,
@@ -227,46 +239,62 @@
       "published": "2 days ago"
     },
     {
-      "id": 21,
-      "title": "Canada, U.S. unlikely to sign trade deal at G20: sources - National ...",
-      "url": "https://globalnews.ca/news/12190559/canada-us-unlikely-sign-trade-deal-g20/",
-      "published": "0 days ago"
+      "id": 18,
+      "title": "Here are the five key takeaways from the Fed rate decision and ...",
+      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html",
+      "published": "3 days ago"
+    },
+    {
+      "id": 19,
+      "title": "Fed Raises Interest Rates, Signals More Hikes on the Way - Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/fed-raises-rates-projects-two-additional-hikes-in-2027",
+      "published": "3 days ago"
     },
     {
       "id": 22,
-      "title": "Canada and India conclude trade talks to cut or eliminate tariffs ...",
-      "url": "https://www.washingtontimes.com/news/2026/dec/12/trade-talks-canada-india-conclude-cut-eliminate-tariffs-95-trade/",
-      "published": "0 days ago"
-    },
-    {
-      "id": 34,
-      "title": "Oil Slides 4%, Still Above Nigeria’s Budget",
-      "url": "https://www.riotimesonline.com/nigeria-oil-price-falls-brent-86-budget-december-2026/",
+      "title": "S&P/TSX composite edges lower on falling oil prices while markets ...",
+      "url": "https://www.ctvnews.ca/business/article/sptsx-composite-index-down-in-late-morning-trading-us-markets-rise/",
       "published": "1 days ago"
     },
     {
-      "id": 35,
-      "title": "Oil Prices Today: Crude Sinks 5% as Netanyahu Is Ousted",
-      "url": "https://financefeeds.com/oil-prices-today-netanyahu-ousted-iran-war-vote/",
+      "id": 23,
+      "title": "Stock market news for Dec. 11, 2026",
+      "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html",
       "published": "1 days ago"
     },
     {
-      "id": 36,
-      "title": "CLOSING THE WEEK: Oil Prices Plunge on Iran Peace Hopes — WTI ...",
-      "url": "https://energynow.com/2026/12/closing-the-week-oil-prices-plunge-on-iran-peace-hopes-wti-and-brent-lose-more-than-7-for-the-week/",
+      "id": 26,
+      "title": "Markets - BNN Bloomberg",
+      "url": "https://www.bnnbloomberg.ca/markets/",
+      "published": "5 days ago"
+    },
+    {
+      "id": 27,
+      "title": "The S&P 500 just had its worst day of 2026 by one measure. What ...",
+      "url": "https://www.cnbc.com/2026/12/11/sp-500-market-breadth-selloff.html",
       "published": "1 days ago"
     },
     {
-      "id": 46,
-      "title": "Statistics Canada CPI release (November 2026), Dec 14",
-      "url": "https://opendatacanada.ca/articles/canada-cpi-november-2026-release",
+      "id": 31,
+      "title": "Canadian, U.S. stock markets sink on higher U.S. rate expectations ...",
+      "url": "https://www.bnnbloomberg.ca/markets/2026/12/10/sptsx-composite-down-nearly-600-points-us-stock-markets-also-sink/",
+      "published": "2 days ago"
+    },
+    {
+      "id": 38,
+      "title": "Wall Street swings sharply on worries about interest rates but ends nearly exactly where it began",
+      "url": "https://www.bnnbloomberg.ca/markets/2026/12/09/stocks-dip-modestly-after-the-us-federal-reserve-hikes-interest-rates-and-indicates-more-to-come/",
       "published": "3 days ago"
     }
   ],
   "usage": {
-    "inputTokens": 105588,
-    "outputTokens": 10372,
+    "inputTokens": 108674,
+    "outputTokens": 20730,
     "searches": 5,
-    "estimatedUsd": 0.68
+    "estimatedUsd": 0.899
+  },
+  "research": {
+    "from": "2026-12-05",
+    "covered": []
   }
 }

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T03:28:35Z",
+  "generatedAt": "2026-12-13T03:34:56Z",
   "asOf": "2026-12-12",
   "model": "claude-opus-5-5",
   "en": {
-    "headline": "Canada and U.S. central banks raised rates again, and stocks had a rough week as borrowing costs rose",
-    "intro": "Both central banks raised rates on Wednesday to keep inflation in check. The Fed's hint of more hikes next year, plus worries about AI spending, led to a sharp selloff on Thursday, and markets steadied on Friday but still ended the week lower.",
+    "headline": "Canada and the U.S. raised rates and stocks slid, a reminder that long-term plans are built for bumpy weeks",
+    "intro": "The Bank of Canada and the U.S. Federal Reserve both raised interest rates on Wednesday to fight inflation. The Fed's hint of more increases helped trigger Thursday's sharp sell-off.",
     "events": [
       {
         "title": "Bank of Canada raises its rate again",
-        "happened": "On Wednesday the Bank of Canada raised its key rate to 2.75%, its second increase in a row. Inflation was 3.1 per cent in October, but 2.2 per cent excluding gasoline.",
-        "outlook": "The bank said its rate is now in the middle of its neutral zone, a level that neither speeds up nor slows the economy, and its tone was less hawkish (less inclined to raise rates). If price pressures from tariffs and import costs fade, more hikes may not be needed; if they spread to consumer prices, that pressure could return.",
-        "meaning": "For long-term investors and families, the main effect is on borrowing costs. Variable-rate mortgages and lines of credit tied to bank prime rates go up, and Governor Tiff Macklem said the hike is going to hurt for some people.",
+        "happened": "On Wednesday the Bank of Canada raised its key overnight rate to 2.75%, its second increase in a row. Governor Macklem said this brings the rate to the middle of its neutral zone, a level that neither speeds up nor slows the economy.",
+        "outlook": "Consumer inflation was 3.1 per cent in the latest reading, or 2.2 per cent excluding gasoline, and the Bank expects rising producer and import costs to push prices up. If that pressure fades, some economists see a pause in the first quarter; if it does not, others expect further increases next year.",
+        "meaning": "Macklem said the move will hurt some people, such as variable-rate mortgage holders, but that letting inflation run high would hurt all Canadians. Keeping inflation in check helps protect the purchasing power of long-term savings.",
         "sources": [
           1,
           2,
@@ -20,100 +20,92 @@
         ]
       },
       {
-        "title": "U.S. Federal Reserve raises rates and signals more",
-        "happened": "The U.S. Federal Reserve voted unanimously on Wednesday to raise its rate by a quarter percentage point and signalled two more hikes next year, which surprised some investors. Chair Kevin Warsh said the Fed needs to be confident underlying inflation is moving to its goal.",
-        "outlook": "If U.S. inflation keeps easing, the Fed could have room to slow down; if it stays high, higher borrowing costs could keep weighing on the economy and on stock prices. Warsh also said housing is struggling more than other markets.",
-        "meaning": "Rate hikes aim to bring inflation under control, which helps protect the purchasing power of savings over time. The process can be bumpy for markets along the way.",
+        "title": "The Fed raises rates and signals more",
+        "happened": "The U.S. Federal Reserve raised its key rate by a quarter point to a range of 4% to 4.25%. It said the economy is expanding at a strong pace and inflation remains elevated.",
+        "outlook": "Chair Kevin Warsh said one key inflation measure runs at 3.7 percent this year, and the Fed signalled more increases next year. If inflation cools, that path could soften; if not, higher borrowing costs tend to slow the economy and weigh on stock prices.",
+        "meaning": "The Fed acted despite pressure from President Donald Trump for lower rates, a sign it is focused on inflation. U.S. rates matter to Canadians because many portfolios hold U.S. stocks and bonds.",
         "sources": [
-          11,
-          18,
-          19,
+          13,
+          14,
+          15,
+          16,
+          31,
           38
         ]
       },
       {
-        "title": "Thursday's sharp selloff",
-        "happened": "Stocks in Canada and the U.S. plunged on Thursday, with the S&P 500 down 2.9% and the fewest stocks rising of any day this year. Investors reacted to signs U.S. inflation is still an issue, the Fed's signal of more hikes, and news that Nscale halted construction on a data centre campus connected to Anthropic.",
-        "outlook": "If AI data centre projects keep running into financing problems, technology stocks could stay volatile; if spending holds up, these worries may ease. Bank stocks closing at fresh lows is another thing market watchers are tracking.",
-        "meaning": "Sharp one-day drops are a normal part of investing. A diversified portfolio spreads the effect across many sectors and regions rather than relying on one theme such as AI.",
+        "title": "Thursday's sell-off and a losing week",
+        "happened": "Stocks in Canada and the U.S. plunged on Thursday on higher U.S. rate expectations and worries about AI stocks, and the S&P 500 fell nearly 3%. By one measure it was the weakest day of the year for market breadth, meaning an unusually large share of stocks fell together.",
+        "outlook": "Despite a Friday rebound in which the Nasdaq gained 1.09%, the S&P 500 and the Dow fell more than 3% for the week, their second straight losing week. If rate worries ease, markets could steady; if they persist, swings may continue.",
+        "meaning": "Sharp one-day drops are a normal part of investing, and Friday's partial rebound showed how quickly mood can shift. Reacting to a single day can lock in losses that a long-term plan is designed to ride through.",
         "sources": [
-          26,
-          27,
+          21,
+          23,
+          28,
           31
-        ]
-      },
-      {
-        "title": "Markets steady Friday but end the week lower",
-        "happened": "Markets steadied on Friday, with the Nasdaq up 1.09%, while the Toronto index edged lower as oil prices fell. For the week, the S&P 500 and the Dow dropped more than 3%, a second straight losing week.",
-        "outlook": "If inflation data and central bank signals settle down, markets may find steadier footing; if not, swings like this week's could continue into the new year.",
-        "meaning": "A losing week is a small window for someone investing for five years or more. What matters more is whether the plan's mix still fits the person's goals.",
-        "sources": [
-          22,
-          23
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "consumer_staples",
-        "why": "In uncertain markets, companies selling everyday necessities like food and household goods tend to see steadier demand, so they are often less sensitive to rate worries."
+        "sector": "financials",
+        "why": "Higher rates tend to let lenders charge more on loans, which can support earnings, though strained borrowers are a partial offset."
       },
       {
-        "sector": "health_care",
-        "why": "Demand for medicines and care does not depend much on interest rates, so health care companies are often less affected when rates rise."
+        "sector": "consumer_staples",
+        "why": "Makers of everyday necessities such as food and household goods tend to hold up better when higher borrowing costs squeeze household budgets."
       }
     ],
     "headwinds": [
       {
         "sector": "real_estate",
-        "why": "Higher rates raise borrowing costs for property owners and home purchasers, and homebuilder stocks swung sharply this week."
+        "why": "Real estate companies borrow heavily, and homebuilders were among the stocks that swung most as rate worries grew."
+      },
+      {
+        "sector": "consumer_discretionary",
+        "why": "Lines of credit and variable-rate loans often follow banks' prime rates, so higher rates leave households less to spend on non-essentials."
       },
       {
         "sector": "information_technology",
-        "why": "Worries about how AI data centres are financed, plus higher rates that reduce the value today of profits expected far in the future, tend to weigh on technology shares."
-      },
-      {
-        "sector": "materials",
-        "why": "Higher U.S. rate expectations weighed on gold and silver miners, because precious metals pay no interest and look less attractive when rates rise."
+        "why": "Higher rates reduce the value today of profits expected far in the future, and worries about AI stocks added pressure on tech this week."
       }
     ],
     "longTerm": [
-      "Central banks in Canada and the U.S. are raising rates to keep inflation from settling in. That can make markets bumpy for a time, but stable prices support long-term growth and savings.",
-      "This week showed how one theme, such as AI, can move markets quickly. A plan spread across sectors, regions and asset types is designed so no single story decides the outcome.",
-      "Higher rates change the balance between debt and saving, so the cost of variable-rate debt and the income from cash and bonds both become a bigger part of the picture."
+      "Both central banks are raising rates to keep inflation in check, which aims to support steadier prices over the long run even if growth slows for a while.",
+      "Higher rates also mean new money in bonds and savings products can earn more than in recent years, one reason a mix of stocks and bonds helps balance a portfolio.",
+      "Rate cycles come and go; a plan built for five years or more is designed to carry on through both hiking and cutting phases."
     ],
     "positives": [
-      "After revisions, Canada's economy grew at a pace of 2.4% in the first three quarters of the year, stronger than earlier estimates.",
-      "The Bank of Canada said its rate is now at a neutral level, and its statement dropped direct talk of needing higher rates soon.",
-      "Higher interest rates mean cash savings and newly issued bonds can pay more income than they did when rates were very low.",
-      "Over long periods, diversified portfolios have worked through many rate cycles and sell-offs, and staying invested keeps investors present for the recoveries that followed."
+      "Canada's economy grew faster than earlier estimated in the first three quarters of the year, and the Fed described U.S. activity as strong.",
+      "Central banks acting firmly on inflation helps protect the long-term value of savings.",
+      "Stocks recovered part of Thursday's drop on Friday; over long periods, markets have historically recovered from sharp declines, though not always quickly.",
+      "Diversification across regions, sectors and asset types means a fall in one area, such as tech, can be cushioned by others."
     ],
     "risks": [
-      "The Bank of Canada warned that higher producer and import prices are expected to push consumer prices up in the months ahead, which could bring more rate pressure.",
-      "New U.S. tariffs are expected to drag on Canadian exports and slow growth in the fourth quarter.",
-      "Worries about an AI debt crisis could keep weighing on technology stocks, which make up a large share of major U.S. indices.",
-      "The Bank of Canada said important uncertainties remain about trade, the Middle East and how businesses respond to higher costs."
+      "New US tariffs are expected to drag down Canadian exports and slow growth in the fourth quarter.",
+      "Rising producer and import costs could keep inflation high, leading to more rate increases than markets expect.",
+      "Higher borrowing costs hurt households with variable-rate mortgages and lines of credit, which could weigh on spending.",
+      "Worries about AI stocks could keep large technology companies volatile, and they make up a big share of U.S. indices."
     ],
     "habits": [
-      "After a sharp move in one sector, such as technology this week, many long-term investors rebalance back to their target mix at set times rather than reacting day to day.",
-      "Many keep regular contributions going through volatile weeks, which means investing at a range of prices over time.",
-      "Many people with variable-rate mortgages or lines of credit review their budgets when rates rise, and keep emergency cash separate from their investments."
+      "After a sharp move in one sector such as tech, many long-term investors check whether their mix has drifted from its target and rebalance back to it.",
+      "Many keep up regular contributions through ups and downs, so they add money at lower prices as well as higher ones.",
+      "Many with variable-rate debt keep emergency cash separate from investments, so higher payments do not force them to cash out in a down market."
     ],
     "watch": [
-      "Canada's next monthly inflation report, expected in the coming weeks (the research did not give a weekday): it shows whether import and producer price pressures are reaching consumers.",
-      "Fuller details on the official U.S. inflation figures released Thursday, which the research could not confirm, since they shape expectations for more Fed hikes.",
-      "News on AI data centre construction and financing, after this week's halted project rattled investors."
+      "Coming weeks: Canadian and U.S. inflation reports, which show whether producer and import costs are pushing consumer prices up as the Bank of Canada expects.",
+      "Early next year: the Bank of Canada's next decision, where economists are split between a pause and further increases."
     ]
   },
   "zh": {
-    "headline": "加拿大央行與聯儲局再度加息，借貸成本上升令股市經歷艱難一週",
-    "intro": "兩間央行周三均加息以控制通脹。聯儲局暗示明年再加息，加上對人工智能投資的憂慮，觸發周四急跌；周五市場回穩，但全週仍告下跌。",
+    "headline": "加美同步加息令股市下挫，提醒我們長線計劃正是為波動而設",
+    "intro": "加拿大央行與聯儲局週三同步加息以壓抑通脹。聯儲局暗示會再加息，成為週四股市急跌的導火線之一。",
     "events": [
       {
         "title": "加拿大央行再度加息",
-        "happened": "加拿大央行周三把主要利率上調至2.75%，是連續第二次加息。十月份通脹為3.1%，但撇除汽油後為2.2%。",
-        "outlook": "央行表示利率已處於中性區間的中間位置，即既不刺激亦不抑制經濟，語氣亦較前溫和。若關稅及進口成本帶來的價格壓力消退，或毋須再加息；若壓力蔓延至消費價格，加息壓力或會重現。",
-        "meaning": "對長線投資者及家庭而言，主要影響在借貸成本：浮息按揭及與銀行最優惠利率掛鈎的信貸額度利息上升。行長Tiff Macklem坦言，加息會令部分人受影響。",
+        "happened": "加拿大央行週三把隔夜利率目標上調至2.75%，是連續第二次加息。行長麥克勒姆表示，利率已升至「中性區間」的中間，即既不刺激亦不抑制經濟的水平。",
+        "outlook": "最新通脹為3.1%，撇除汽油則為2.2%，央行預期生產及進口成本上升會推高物價。若壓力減退，有經濟師認為第一季可暫停加息；若不然，另有經濟師預期明年會再加息。",
+        "meaning": "麥克勒姆承認加息會令浮息按揭業主等部分人受影響，但讓通脹持續高企會傷害所有加拿大人。控制通脹有助保障長期儲蓄的購買力。",
         "sources": [
           1,
           2,
@@ -123,88 +115,80 @@
       },
       {
         "title": "聯儲局加息並暗示再加",
-        "happened": "聯儲局周三一致通過加息四分之一個百分點，並暗示明年再加息兩次，令部分投資者感到意外。主席Kevin Warsh表示，聯儲局須確信基本通脹正朝目標回落。",
-        "outlook": "若美國通脹持續放緩，聯儲局或有空間放慢步伐；若通脹居高不下，較高的借貸成本或會繼續拖累經濟及股價。Warsh亦指出，樓市比其他資產市場更為吃力。",
-        "meaning": "加息旨在控制通脹，長遠有助保障儲蓄的購買力，但過程中市場可能較為波動。",
+        "happened": "聯儲局把聯邦基金利率上調四分之一個百分點至4%至4.25%的區間。聲明指經濟正強勁擴張，通脹仍然偏高。",
+        "outlook": "主席沃什表示，一項主要通脹指標今年為3.7%，聯儲局並暗示明年會再加息。若通脹降溫，加息步伐或會放緩；若不然，借貸成本上升往往會拖慢經濟並拖累股價。",
+        "meaning": "聯儲局在特朗普總統施壓要求減息下仍然加息，顯示其重點在於通脹。不少加拿大投資組合持有美國股票及債券，因此美國息口同樣重要。",
         "sources": [
-          11,
-          18,
-          19,
+          13,
+          14,
+          15,
+          16,
+          31,
           38
         ]
       },
       {
-        "title": "周四股市急跌",
-        "happened": "加美股市周四急挫，標普500指數下跌2.9%，上升股份數目為今年最少的一日。投資者擔心美國通脹仍高、聯儲局暗示再加息，以及Nscale停建一個與Anthropic相關的數據中心園區。",
-        "outlook": "若人工智能數據中心項目持續遇到融資問題，科技股或會繼續波動；若相關投資保持穩定，憂慮或會緩和。銀行股收市創周期新低，亦是市場關注的焦點。",
-        "meaning": "單日急跌是投資的常見部分。分散投資的組合把影響分攤到多個行業及地區，而非依賴人工智能等單一主題。",
+        "title": "週四急跌，全週下跌",
+        "happened": "受美國息口預期上升及對人工智能股的憂慮影響，加美股市週四急跌，標普500指數下跌近3%。以市場廣度計（即同時下跌的股票比例），這是今年表現最差的一個交易日。",
+        "outlook": "雖然週五反彈，納斯達克指數上升1.09%，但標普500指數及道指全週仍下跌超過3%，連續第二週下跌。若息口憂慮緩和，市場或會回穩；若憂慮持續，波動可能延續。",
+        "meaning": "單日急跌是投資的正常一部分，週五的部分反彈亦顯示市場情緒可以很快轉變。因一日走勢而作出反應，可能令長線計劃本可度過的損失變成實際虧損。",
         "sources": [
-          26,
-          27,
+          21,
+          23,
+          28,
           31
-        ]
-      },
-      {
-        "title": "周五回穩但全週下跌",
-        "happened": "周五市場回穩，納斯達克指數上升1.09%，多倫多綜合指數則因油價下跌而輕微回落。全週計，標普500指數及道瓊斯指數跌逾3%，連續第二週下跌。",
-        "outlook": "若通脹數據及央行訊號趨於穩定，市場或可站穩陣腳；若否，類似本週的波動可能延續至新一年。",
-        "meaning": "對投資五年或以上的人來說，一週的跌幅只是短暫片段；更重要的是組合配置是否仍切合個人目標。",
-        "sources": [
-          22,
-          23
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "consumer_staples",
-        "why": "市況不明朗時，售賣食品及家居用品等日常必需品的公司需求較穩定，因此通常較少受息口憂慮影響。"
+        "sector": "financials",
+        "why": "息口上升通常令貸款機構可收取較高利息，有助支持盈利，但借款人壓力加大會抵銷部分好處。"
       },
       {
-        "sector": "health_care",
-        "why": "藥物及醫療服務的需求與利率關係不大，故加息時醫療保健公司受影響通常較小。"
+        "sector": "consumer_staples",
+        "why": "食品及家居用品等日常必需品生產商，在借貸成本上升令家庭預算收緊時，表現往往較為穩定。"
       }
     ],
     "headwinds": [
       {
         "sector": "real_estate",
-        "why": "加息推高物業持有人及置業人士的借貸成本，本週建屋商股價亦大幅波動。"
+        "why": "地產公司借貸較多，本週息口憂慮升溫時，住宅建築商屬波動最大的股份之一。"
+      },
+      {
+        "sector": "consumer_discretionary",
+        "why": "信貸額度及浮息貸款通常跟隨銀行最優惠利率，加息令家庭可用於非必需品的開支減少。"
       },
       {
         "sector": "information_technology",
-        "why": "對人工智能數據中心融資的憂慮，加上加息會降低遠期盈利的現值，往往拖累科技股。"
-      },
-      {
-        "sector": "materials",
-        "why": "美國加息預期升溫拖累金銀礦業股，因為貴金屬不派息，息口上升時吸引力下降。"
+        "why": "息口上升會降低遠期預期盈利的現值，本週對人工智能股的憂慮亦令科技股受壓。"
       }
     ],
     "longTerm": [
-      "加美兩地央行加息，以防通脹根深蒂固。這可能令市場一時波動，但物價穩定有利長遠增長及儲蓄。",
-      "本週可見單一主題如人工智能能迅速左右市場。分散於不同行業、地區及資產類別的計劃，正是為了避免單一事件決定結果。",
-      "加息改變了負債與儲蓄之間的平衡，浮息債務的成本與現金及債券的收益，都成為更重要的考慮。"
+      "兩家央行加息旨在控制通脹，長遠有助物價穩定，即使經濟增長會暫時放緩。",
+      "息口較高亦代表債券及儲蓄產品的新資金回報可較近年為高，這正是股債組合有助平衡投資的原因之一。",
+      "息口周期有升有跌；為五年或以上而設的計劃，本就是要跨越加息及減息階段。"
     ],
     "positives": [
-      "經修訂後，加拿大經濟在今年首三季以2.4%的步伐增長，較早前估計強勁。",
-      "加拿大央行表示利率已處於中性水平，聲明亦刪去了短期需要進一步加息的直接字眼。",
-      "較高的利率意味現金儲蓄及新發行債券可提供比低息時期更多的收入。",
-      "長遠而言，分散投資的組合曾經歷多次加息周期及市場拋售，繼續投資讓投資者能參與其後的回升。"
+      "加拿大經濟今年首三季的增長快於早前估計，聯儲局亦形容美國經濟活動強勁。",
+      "央行果斷應對通脹，有助保障儲蓄的長遠價值。",
+      "股市週五收復週四部分跌幅；長遠而言，市場歷來都能從急跌中復元，只是未必很快。",
+      "分散投資於不同地區、行業及資產類別，可在科技股等某一範疇下跌時起緩衝作用。"
     ],
     "risks": [
-      "加拿大央行警告，生產者及進口價格上升，預計未來數月會推高消費價格，或帶來更多加息壓力。",
-      "美國新關稅預計拖累加拿大出口，令第四季增長放緩。",
-      "對人工智能債務危機的憂慮，或會繼續拖累在美國主要指數中佔比甚重的科技股。",
-      "加拿大央行表示，貿易、中東局勢及企業如何應對成本上升，仍存在重大不確定性。"
+      "美國新關稅預料會拖累加拿大出口，令第四季增長放緩。",
+      "生產及進口成本上升可能令通脹持續偏高，導致加息次數多於市場預期。",
+      "借貸成本上升打擊有浮息按揭及信貸額度的家庭，可能拖累消費。",
+      "對人工智能股的憂慮可能令大型科技公司持續波動，而它們在美國指數中佔比甚高。"
     ],
     "habits": [
-      "在某一行業如本週的科技股大幅波動後，不少長線投資者會定期把組合重新平衡至目標比例，而非每日作出反應。",
-      "不少人在市況波動時仍維持定期供款，即在不同價位分段投入資金。",
-      "不少持有浮息按揭或信貸額度的人會在加息時檢視預算，並把應急現金與投資分開存放。"
+      "科技股等某一行業大幅波動後，不少長線投資者會檢查組合是否偏離目標比例，並重新調整回目標。",
+      "不少投資者無論市況好壞都維持定期供款，因此在價格較低及較高時都會投入資金。",
+      "不少有浮息債務的人會把應急現金與投資分開存放，以免供款增加時被迫在跌市中套現。"
     ],
     "watch": [
-      "加拿大下一份每月通脹報告預計於未來數週公布（研究資料未有提供具體星期）：可看出進口及生產者價格壓力是否正傳導至消費者。",
-      "周四公布的美國官方通脹數據詳情（研究資料未能確認），因其影響市場對聯儲局再加息的預期。",
-      "人工智能數據中心建設及融資的消息，因本週一個項目停工令投資者不安。"
+      "未來數週：加拿大及美國的通脹數據，可反映生產及進口成本是否如加拿大央行預期般推高消費物價。",
+      "明年初：加拿大央行下一次議息，經濟師對暫停加息抑或繼續加息意見分歧。"
     ]
   },
   "sources": [
@@ -233,43 +217,43 @@
       "published": "3 days ago"
     },
     {
-      "id": 11,
+      "id": 13,
       "title": "Fed interest rate decision December 2026: Live updates",
       "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
       "published": "2 days ago"
     },
     {
-      "id": 18,
-      "title": "Here are the five key takeaways from the Fed rate decision and ...",
-      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html",
+      "id": 14,
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
       "published": "3 days ago"
     },
     {
-      "id": 19,
-      "title": "Fed Raises Interest Rates, Signals More Hikes on the Way - Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-09/fed-raises-rates-projects-two-additional-hikes-in-2027",
+      "id": 15,
+      "title": "Transcript of Chairman Warsh’s Press Conference -- December 9, 2026",
+      "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
       "published": "3 days ago"
     },
     {
-      "id": 22,
+      "id": 16,
+      "title": "Federal Reserve raises interest rates by a quarter point despite ...",
+      "url": "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/",
+      "published": "3 days ago"
+    },
+    {
+      "id": 21,
       "title": "S&P/TSX composite edges lower on falling oil prices while markets ...",
       "url": "https://www.ctvnews.ca/business/article/sptsx-composite-index-down-in-late-morning-trading-us-markets-rise/",
       "published": "1 days ago"
     },
     {
       "id": 23,
-      "title": "Stock market news for Dec. 11, 2026",
+      "title": "Nasdaq jumps 1% Friday as tech stocks rally, but index notches ...",
       "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html",
       "published": "1 days ago"
     },
     {
-      "id": 26,
-      "title": "Markets - BNN Bloomberg",
-      "url": "https://www.bnnbloomberg.ca/markets/",
-      "published": "5 days ago"
-    },
-    {
-      "id": 27,
+      "id": 28,
       "title": "The S&P 500 just had its worst day of 2026 by one measure. What ...",
       "url": "https://www.cnbc.com/2026/12/11/sp-500-market-breadth-selloff.html",
       "published": "1 days ago"
@@ -288,10 +272,10 @@
     }
   ],
   "usage": {
-    "inputTokens": 108674,
-    "outputTokens": 20730,
+    "inputTokens": 174130,
+    "outputTokens": 18596,
     "searches": 5,
-    "estimatedUsd": 0.899
+    "estimatedUsd": 1.118
   },
   "research": {
     "from": "2026-12-05",

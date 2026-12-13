@@ -47,6 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/daily-brief.json'
 MODEL = 'claude-opus-5-5'           # writes the brief
 RESEARCH_MODEL = 'claude-sonnet-5-5'  # searches and takes notes: about half the cost on 100,000+ tokens of search results
+RESEARCH_MODELS = (RESEARCH_MODEL, MODEL)  # if the cheaper model returns nothing citable, research again with Opus
 PRICES = {'claude-opus-5-5': {'input': 4.0, 'output': 20.0},     # USD per million tokens, Claude API pricing page, read 5 Dec 2026
           'claude-sonnet-5-5': {'input': 2.0, 'output': 10.0}}
 PRICE_PER_MTOK = PRICES[MODEL]
@@ -276,7 +277,8 @@ def searching(auth, body: dict) -> dict:
         return call(auth, body)
 
 
-def research(auth, today: str, meter: Meter, covered: list[str], start: str | None = None) -> tuple[str, list[dict]]:
+def research(auth, today: str, meter: Meter, covered: list[str], start: str | None = None,
+             model: str = RESEARCH_MODEL) -> tuple[str, list[dict]]:
     day = date.fromisoformat(today)
     start = start or (day - timedelta(days=2)).isoformat()
     previous = ('The previous brief already covered: ' + '; '.join(covered) + '. Repeat one of these only if there is a material new development, and say what is new.') if covered else ''
@@ -286,9 +288,11 @@ def research(auth, today: str, meter: Meter, covered: list[str], start: str | No
     tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': MAX_SEARCHES, 'allowed_domains': list(ALLOWED_DOMAINS),
               'user_location': {'type': 'approximate', 'city': 'Vancouver', 'region': 'British Columbia', 'country': 'CA', 'timezone': 'America/Vancouver'}}]
     content: list[dict] = []
+    stops: list[str] = []
     for _ in range(4):  # long searches may pause the turn; continue it
-        data = searching(auth, {'model': RESEARCH_MODEL, 'max_tokens': 4000, 'messages': messages, 'tools': tools})
-        meter.add(data, RESEARCH_MODEL)
+        data = searching(auth, {'model': model, 'max_tokens': 4000, 'messages': messages, 'tools': tools})
+        meter.add(data, model)
+        stops.append(str(data.get('stop_reason')))
         content += data.get('content', [])
         if data.get('stop_reason') != 'pause_turn':
             break
@@ -319,6 +323,13 @@ def research(auth, today: str, meter: Meter, covered: list[str], start: str | No
                         s['quotes'].append(c['cited_text'])
                     marks.append(str(s['id']))
             notes.append(block.get('text', '') + (f" [sources {', '.join(sorted(set(marks), key=int))}]" if marks else ''))
+    if not any(s['quotes'] for s in sources):
+        kinds = Counter(b.get('type') for b in content)
+        errors = sorted({str(b['content'].get('error_code')) for b in content
+                         if b.get('type') == 'web_search_tool_result' and isinstance(b.get('content'), dict)})
+        cites = sum(len(b.get('citations') or []) for b in content if b.get('type') == 'text')
+        print(f'Research with {model}: stop {"/".join(stops)}; blocks {dict(kinds)}; citations {cites}; search errors {errors or "none"}; '
+              f'text starts: {"".join(notes)[:160]!r}')
     return ''.join(notes).strip(), sources
 
 
@@ -488,7 +499,12 @@ def main() -> int:
         return kept(previous, today)
     start, covered = plan(previous, today)
     try:
-        notes, sources = research(auth, today, meter, covered, start)
+        for model in RESEARCH_MODELS:
+            notes, sources = research(auth, today, meter, covered, start, model)
+            if notes and any(s['quotes'] for s in sources):
+                break
+            if model != RESEARCH_MODELS[-1]:
+                warn(f'Research with {model} returned no cited passages; trying {RESEARCH_MODELS[-1]}.')
         if not notes or not any(s['quotes'] for s in sources):
             warn('Research returned no cited passages; the previous brief is kept.')
             return kept(previous, today)
@@ -524,7 +540,7 @@ def main() -> int:
         'generatedAt': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'asOf': today,
         'model': MODEL,
-        'researchModel': RESEARCH_MODEL,
+        'researchModel': model,
         'en': clean(reply['en']), 'zh': clean(reply['zh']),
         'sources': [{'id': i, 'title': keep[i]['title'], 'url': keep[i]['url'], 'published': keep[i].get('pageAge')} for i in used],
         'usage': {'inputTokens': meter.input, 'outputTokens': meter.output, 'searches': meter.searches, 'estimatedUsd': round(meter.usd, 3)},

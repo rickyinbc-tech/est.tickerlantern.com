@@ -321,5 +321,41 @@ class Cost(unittest.TestCase):
         self.assertIn('25個基點', wb.WRITE)
 
 
+class ResearchFallback(unittest.TestCase):
+    def test_opus_researches_again_when_the_cheaper_model_finds_nothing_citable(self):
+        used = []
+
+        def fake_research(auth, today, meter, covered, start, model):
+            used.append(model)
+            return ('', []) if model == wb.RESEARCH_MODEL else ('Notes. [sources 1, 2, 3]', copy.deepcopy(SOURCES))
+
+        with tempfile.TemporaryDirectory() as folder:
+            out_file = Path(folder) / 'daily-brief.json'
+            out_file.write_text(json.dumps({'asOf': '2000-01-01'}))
+            with mock.patch.object(wb, 'OUT', out_file), mock.patch.object(wb, 'ROOT', Path(folder)), \
+                    mock.patch.object(wb, 'credentials', lambda: 'auth'), mock.patch.object(wb, 'research', fake_research), \
+                    mock.patch.object(wb, 'write', lambda auth, messages, meter: (json.dumps(good()), good())), \
+                    mock.patch.object(sys, 'argv', ['daily_brief.py']), redirect_stdout(io.StringIO()) as log:
+                self.assertEqual(wb.main(), 0)
+            written = json.loads(out_file.read_text())
+        self.assertEqual(used, [wb.RESEARCH_MODEL, wb.MODEL])
+        self.assertEqual(written['researchModel'], wb.MODEL)
+        self.assertIn('trying claude-opus-5-5', log.getvalue())
+
+    def test_an_empty_research_reply_is_described_in_the_log(self):
+        original = wb.call
+        wb.call = lambda auth, body: {'stop_reason': 'end_turn', 'usage': {}, 'content': [
+            {'type': 'web_search_tool_result', 'content': {'type': 'web_search_tool_result_error', 'error_code': 'too_many_requests'}},
+            {'type': 'text', 'text': 'I could not find anything.'}]}
+        try:
+            with redirect_stdout(io.StringIO()) as log:
+                notes, sources = wb.research('k', '2026-12-14', wb.Meter(), [], None, wb.RESEARCH_MODEL)
+        finally:
+            wb.call = original
+        self.assertEqual(sources, [])
+        self.assertIn('search errors [\'too_many_requests\']', log.getvalue())
+        self.assertIn('citations 0', log.getvalue())
+
+
 if __name__ == '__main__':
     unittest.main()

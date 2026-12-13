@@ -43,6 +43,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from market_commentary import NAMES, SIMPLIFIED  # noqa: E402  (same rules as the Markets note)
 from claude_auth import AuthError, credentials  # noqa: E402
+import brief_feeds as feeds  # noqa: E402  (official release feeds, headlines, market data)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/daily-brief.json'
@@ -178,11 +179,16 @@ What matters, roughly in this order:
 5. Other global events that moved markets.
 Leave out single-company news unless it moved a whole market, and leave out forecasts, opinion pieces and stock tips.
 
-Search results are limited to established news outlets, official sites and finance portals. On a portal such as Yahoo Finance, use only wire-service articles (The Canadian Press, Reuters, AP, Bloomberg) and market data, never opinion, stock tips or promotional articles. For every figure prefer the official source (the central bank or statistics agency itself), then The Canadian Press and the other established newsrooms. If sources disagree on a figure, report the official one.
+{feeds_note}Search results are limited to established news outlets, official sites and finance portals. On a portal such as Yahoo Finance, use only wire-service articles (The Canadian Press, Reuters, AP, Bloomberg) and market data, never opinion, stock tips or promotional articles. For every figure prefer the official source (the central bank or statistics agency itself), then The Canadian Press and the other established newsrooms. If sources disagree on a figure, report the official one.
 
 For each development give: what happened and on which day; the key figures, each quoted with its citation; why it matters to long-term investors, as the sources explain it; and the sectors it most affects and why (energy, materials, industrials, consumer discretionary, consumer staples, health care, financials, information technology, communication services, utilities, real estate, bonds).
 Finally, use one search for the calendar of the next two weeks (Statistics Canada and major U.S. data releases, central bank decisions) and list the scheduled events with the day of each, citing where you found them.
 {previous}"""
+
+FEEDS_NOTE = ("This message also carries items published in the window by the Bank of Canada, the Federal Reserve, "
+              "Statistics Canada and the European Central Bank (from their own feeds), CBC Business headlines, and closing "
+              "market data. Start from them: they are the official word on decisions and data. Cite them like search results, "
+              "and use web search for the reasons and reactions they leave out, for anything they miss, and for the calendar.\n\n")
 
 DAY_NOTES = {
     0: 'It is Monday: include how markets closed on Friday and anything that happened over the weekend.',
@@ -215,6 +221,8 @@ WRITE = (
     "- Prefer percentage changes to index points, give an index level at most once, and leave out large money amounts (millions, "
     "billions). Use two figures or fewer in a sentence.\n"
     "- Write money as US$77.20 in English and 77.20美元 in Chinese (C$ and 加元 for Canadian dollars).\n"
+    "- For market moves use the market data sources (closing levels and changes computed from exchange and central bank "
+    "data), and for long-term readers prefer the change over the week or the year to the daily move.\n"
     "- Do not write calendar dates (the page shows the date); weekday names are fine. Write small counts in words (three events, 三件大事).\n"
     "</figures>\n\n"
     "<rules>\n"
@@ -236,7 +244,9 @@ WRITE = (
     "- events: 2 to 4, most important first, one development each; a central bank decision is its own event, not a clause in a "
     "market story. \"title\": a short title. \"happened\": what happened, 1 to 2 sentences. \"outlook\": what it could mean for "
     "markets in the weeks and months ahead, 1 to 2 sentences. \"meaning\": how a long-term investor might look at this particular "
-    "event, 1 to 2 sentences. \"sources\": the ids of the sources it relies on (at least one).\n"
+    "event, 1 to 2 sentences; when it helps, say how the news touches common situations, such as people saving "
+    "regularly, retirees drawing income from their investments, or households with a variable-rate mortgage, without "
+    "telling anyone what to do. \"sources\": the ids of the sources it relies on (at least one).\n"
     "- tailwinds and headwinds: the sectors this news tends to help or pressure, each with the mechanism in one sentence (for "
     "example, higher rates tend to weigh on utilities and real estate, which borrow heavily). Use only the schema's sector keys, "
     "never the same sector in both lists, 1 to 4 in each and about the same number in each. They describe how this kind of news "
@@ -305,13 +315,15 @@ def searching(auth, body: dict) -> dict:
 
 
 def research(auth, today: str, meter: Meter, covered: list[str], start: str | None = None,
-             model: str = RESEARCH_MODEL) -> tuple[str, list[dict]]:
+             model: str = RESEARCH_MODEL, documents: list[dict] | None = None,
+             published: dict | None = None) -> tuple[str, list[dict]]:
     day = date.fromisoformat(today)
     start = start or (day - timedelta(days=2)).isoformat()
     previous = ('The previous brief already covered: ' + '; '.join(covered) + '. Repeat one of these only if there is a material new development, and say what is new.') if covered else ''
     prompt = RESEARCH.format(weekday=day.strftime('%A'), today=today, start=start, previous=previous,
-                             day_note=DAY_NOTES.get(day.weekday(), WEEKDAY_NOTE))
-    messages = [{'role': 'user', 'content': prompt}]
+                             day_note=DAY_NOTES.get(day.weekday(), WEEKDAY_NOTE), feeds_note=FEEDS_NOTE if documents else '')
+    messages = [{'role': 'user', 'content': list(documents) + [{'type': 'text', 'text': prompt}] if documents else prompt}]
+    published = published or {}
     tools = [{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': MAX_SEARCHES, 'allowed_domains': search_domains(),
               'user_location': {'type': 'approximate', 'city': 'Vancouver', 'region': 'British Columbia', 'country': 'CA', 'timezone': 'America/Vancouver'}}]
     content: list[dict] = []
@@ -344,8 +356,9 @@ def research(auth, today: str, meter: Meter, covered: list[str], start: str | No
         elif block.get('type') == 'text':
             marks = []
             for c in block.get('citations') or []:
-                if c.get('url', '').startswith('https://') and not TIPS.search(c.get('title') or ''):
-                    s = source(c['url'], c.get('title', ''))
+                url = c.get('url') or c.get('source') or ''  # web results carry "url", supplied feed items "source"
+                if url.startswith('https://') and not TIPS.search(c.get('title') or ''):
+                    s = source(url, c.get('title', ''), published.get(url))
                     if c.get('cited_text') and c['cited_text'] not in s['quotes']:
                         s['quotes'].append(c['cited_text'])
                     marks.append(str(s['id']))
@@ -515,6 +528,26 @@ def kept(previous: dict, today: str) -> int:
     return 1
 
 
+def gather(start: str, today: str) -> tuple[list[dict], dict, list[dict]]:
+    """Feed items and market data for this run (each feed fails on its own), with a log line."""
+    documents, log, published = feeds.feed_documents(start, today)
+    market, market_log = feeds.market_sources(today)
+    print('Feeds: ' + '; '.join(log + market_log))
+    return feeds.market_documents(market) + documents, published, market
+
+
+def add_market(sources: list[dict], market: list[dict]) -> None:
+    """Every market line becomes a quote the writer can use, whether or not research cited it."""
+    for m in market:
+        found = next((s for s in sources if s['url'] == m['url']), None)
+        if found:
+            found['quotes'] += [q for q in m['quotes'] if q not in found['quotes']]
+            found['title'] = m['title']
+        else:
+            sources.append({'id': max((s['id'] for s in sources), default=0) + 1, 'url': m['url'], 'title': m['title'],
+                            'pageAge': m.get('pageAge'), 'quotes': list(m['quotes'])})
+
+
 def show(doc: dict) -> None:
     """A test brief, readable in the Actions log."""
     for lang in ('en', 'zh'):
@@ -542,8 +575,9 @@ def main() -> int:
         return kept(previous, today)
     start, covered = plan(previous, today)
     try:
+        documents, published, market = gather(start, today)
         for model in RESEARCH_MODELS:
-            notes, sources = research(auth, today, meter, covered, start, model)
+            notes, sources = research(auth, today, meter, covered, start, model, documents=documents, published=published)
             if notes and any(s['quotes'] for s in sources):
                 break
             if model != RESEARCH_MODELS[-1]:
@@ -551,6 +585,7 @@ def main() -> int:
         if not notes or not any(s['quotes'] for s in sources):
             warn('Research returned no cited passages; the previous brief is kept.')
             return kept(previous, today)
+        add_market(sources, market)
         listing = [{'id': s['id'], 'title': s['title'], 'site': urlparse(s['url']).hostname, 'published': s.get('pageAge'), 'quoted_passages': s['quotes']} for s in sources if s['quotes']]
         cited = {s['id'] for s in sources if s['quotes']}
         usable = [s for s in sources if s['id'] in cited]

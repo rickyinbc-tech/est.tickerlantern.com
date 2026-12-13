@@ -1,274 +1,272 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T15:49:08Z",
-  "asOf": "2026-12-05",
+  "generatedAt": "2026-12-13T02:47:51Z",
+  "asOf": "2026-12-13",
   "model": "claude-opus-5-5",
   "en": {
-    "headline": "Mixed jobs news, an AI-led stock slide and cheaper oil: three days that tested patience",
-    "intro": "Four developments from Thursday and Friday matter most to long-term investors: jobs reports in Canada and the U.S., a sharp drop in AI-related stocks, and falling oil prices. The Bank of Canada makes its final rate decision of the year on Wednesday, and the U.S. Federal Reserve also meets next week.",
+    "headline": "Oil slides on peace hopes, the TSX loses 2.1% on the week, and Canada wraps up trade talks with India",
+    "intro": "Falling oil prices and worries about higher interest rates pulled Canadian stocks lower this week. Canada also concluded trade talks with India, while a deal with the U.S. still looks out of reach.",
     "events": [
       {
-        "title": "Canada's unemployment rate fell to 6.4%",
-        "happened": "Statistics Canada said the unemployment rate fell 0.3 percentage points to 6.4% in November, down from 6.7 per cent in October, as employment edged up (+24,000; +0.1%). Job gains were mostly in line with a Reuters poll that expected 20,000 positions.",
-        "meaning": "The drop came mostly from fewer people searching for work rather than a surge in hiring, so it looks better than it is. It was the last major data before the Bank of Canada's Wednesday decision, which matters for anyone with a mortgage, a line of credit or bonds.",
+        "title": "Oil drops sharply on hopes the Middle East conflict is ending",
+        "happened": "Brent crude closed Friday at US$84.77 per barrel, down 6.00% from Thursday, and North American crude fell $4.71 US to $77.20 US. Both benchmarks reached their lowest levels since August; some outlets linked the drop to peace hopes and rising Gulf exports.",
+        "outlook": "If peace hopes hold and supply keeps rising, lower energy costs could ease pressure on inflation. If the political news reverses, prices could swing back quickly, since some of the reported reasons come from less established outlets.",
+        "meaning": "Oil prices are often volatile, and energy is a large part of the TSX. A long-term investor might look at how much of their own portfolio depends on one sector rather than at any single week's move.",
         "sources": [
-          1,
+          5,
+          34,
+          35,
+          36
+        ]
+      },
+      {
+        "title": "The TSX falls 2.1% for the week as rate worries add to the oil slide",
+        "happened": "The TSX plunged 834 points on Thursday and slipped another 133.68 points on Friday to 34,711.97, losing 2.1% for the week. Earlier, the Fed raised its rate by a quarter percentage point to a range of 4%-4.25%, and the Bank of Canada raised its policy rate by a quarter point to 2.75%.",
+        "outlook": "If central banks signal more increases, rate-sensitive areas could stay under pressure. If inflation cools, that worry could fade. On Friday, information technology rose 1.4% while energy fell 5.4%, so sectors may keep moving in different directions.",
+        "meaning": "A weekly drop can feel large, but on Friday afternoon the TSX was still up 9.71% since the start of the year. A diversified mix meant some sectors gained while others fell.",
+        "sources": [
           3,
           4,
-          6,
           8,
-          34
-        ]
-      },
-      {
-        "title": "U.S. employers cut jobs in November",
-        "happened": "U.S. payroll employment was essentially unchanged in November (-6,000), when economists had expected a gain of 86,000 jobs. The unemployment rate moved down to 4% because the labour force contracted, and September's gain was revised down from 60,000 to just 3,000.",
-        "meaning": "The U.S. is Canada's biggest trading partner, so a cooling U.S. job market can reach Canadian businesses. After the report, the 10-year Treasury yield fell to around 5% as traders pared bets on additional rate increases.",
-        "sources": [
-          14,
-          19,
-          20,
-          25
-        ]
-      },
-      {
-        "title": "AI stocks slid on Wall Street while the TSX ended the week higher",
-        "happened": "On Friday the S&P 500 fell 1.47% and chipmakers Nvidia and AMD fell over 7% after a report raised doubts about revenue growth at OpenAI. The S&P/TSX composite index was down 12.80 points on Friday, but on the week it gained 619 points, or 1.8%.",
-        "meaning": "The week showed how much a narrow group of AI stocks can move U.S. indexes, even though the major U.S. averages were close to flat on the week. The more diversified Canadian index still ended the week up, though Canadian tech names such as Celestica, which declined 11.15%, were not spared.",
-        "sources": [
-          10,
           11,
-          12,
-          16,
-          17,
-          18
+          46
         ]
       },
       {
-        "title": "Oil prices kept falling on supply worries",
-        "happened": "Brent crude fell 1.61% on Friday as signs of ample global supplies outweighed concerns about U.S.-Iran clashes over the Strait of Hormuz. Over the past month Brent has fallen 6.97%, but it is still 43.44% higher than a year ago.",
-        "meaning": "Oil affects both Canadian energy stocks and the cost of living. One Canadian economist said that after sharp declines in pump prices over November, headline inflation is \"about to take a tumble.\"",
+        "title": "Canada concludes trade talks with India, while U.S. talks stall",
+        "happened": "Canada and India announced the conclusion of free trade negotiations and aim to more than double trade in goods and services. Separately, Canadian government sources told Global News that a Canada–U.S. deal is unlikely at the G20, with the U.S. still placing a 50 per cent tariff on Canadian steel.",
+        "outlook": "If the India deal moves ahead, some Canadian exporters could gain new markets over time. If U.S. tariffs on steel and autos stay in place, businesses tied to those industries could keep feeling pressure.",
+        "meaning": "Trade agreements play out over years, not weeks. Spreading trade across more partners can, over time, make an economy less dependent on any single one.",
         "sources": [
-          34,
-          42,
-          45
+          21,
+          22
         ]
       }
     ],
+    "tailwinds": [
+      {
+        "sector": "financials",
+        "why": "Higher interest rates can widen the gap between what banks earn on loans and what they pay on deposits."
+      },
+      {
+        "sector": "consumer_staples",
+        "why": "Lower fuel prices can reduce transport and delivery costs for grocery and household-goods companies."
+      },
+      {
+        "sector": "industrials",
+        "why": "Airlines, railways and trucking firms tend to benefit when fuel, one of their largest costs, gets cheaper."
+      }
+    ],
+    "headwinds": [
+      {
+        "sector": "energy",
+        "why": "Oil and gas producers earn less on each barrel when crude prices fall."
+      },
+      {
+        "sector": "materials",
+        "why": "Falling metals prices and U.S. steel tariffs can squeeze revenue for miners and steelmakers."
+      },
+      {
+        "sector": "real_estate",
+        "why": "Property companies borrow heavily, so higher interest rates raise their financing costs."
+      }
+    ],
     "longTerm": [
-      "Markets reacted quickly to single reports this week, but most of the moves were small over the full week. Short-term swings are a normal part of investing over many years.",
-      "Interest rates are now a central story in both Canada and the U.S. Rate decisions affect mortgages, lines of credit and bond values, which is why many investors look at their whole financial picture, not just their stocks.",
-      "The AI stock slide is a reminder that when a few large companies make up a big part of an index, their news can move the whole index."
+      "Central banks in both Canada and the U.S. are raising rates again, which can bring bumpier markets for a while.",
+      "Oil and trade news can move Canadian stocks sharply in a week, but these forces tend to unfold over years.",
+      "A mix spread across sectors helped this week, as technology, consumer staples and health care rose while energy fell on Friday."
     ],
     "positives": [
-      "The Canadian unemployment rate was down 0.2 percentage points from a year earlier, a sign the job market has not weakened over the past year.",
-      "The S&P/TSX composite index gained 1.8% on the week despite Friday's drop in tech stocks, showing how spreading money across different industries can soften a hit to one sector.",
-      "U.S. average hourly earnings rose 3% from a year ago, so workers' pay is still growing.",
-      "Over long periods, steady saving, diversification and time in the market have historically mattered more than any single week's news."
+      "Even after this week's decline, the TSX was still up 9.71% since the start of the year as of Friday afternoon.",
+      "The Bank of Canada said lower energy prices have improved the near-term inflation outlook.",
+      "Canada's trade talks with India add another major partner, which can reduce reliance on the U.S. over time.",
+      "Over long periods, markets have historically recovered from short-term declines, rewarding investors who stayed with their plan."
     ],
     "risks": [
-      "Inflation sat at 3.1 per cent in October, just above the Bank of Canada's target range, and the Bank already raised its policy rate to 2.5 per cent in October. Higher rates can raise borrowing costs and weigh on bond prices.",
-      "The U.S. job market is weakening: payrolls fell in November and September's job gain was revised down to just 3,000. A slowing U.S. economy can affect Canadian exports and earnings.",
-      "Concentration risk is real: Nvidia and AMD fell over 7% in one day and the S&P 500 fell 1.47%, showing how a few AI stocks can drag down broad U.S. indexes.",
-      "Oil remains volatile, with Middle East tensions on one side and oversupply worries on the other. That can swing Canadian energy stocks and inflation in either direction."
+      "Fed officials now project their median benchmark rate to climb to 4.6%, which could keep pressure on borrowers and stock prices.",
+      "Inflation was 3.1% in October, and the Bank of Canada expects higher producer and import prices to push consumer prices up.",
+      "Canada and the U.S. remain far apart on steel and auto tariffs, including the 50 per cent U.S. tariff on Canadian steel.",
+      "Oil's drop rests partly on political news reported by less established outlets, so prices could reverse quickly if that news changes."
     ],
     "habits": [
-      "Many long-term investors rebalance back to their target mix of stocks, bonds and cash on a regular schedule rather than in response to one week's headlines.",
-      "Many keep making regular contributions through ups and downs, so their money goes in at a range of prices over time.",
-      "Many keep an emergency fund in cash, separate from their investments, so surprise costs do not force them to dip into investments during a market drop.",
-      "Many review their plan with an advisor when their life changes, such as a mortgage renewal, a new job or retirement, rather than when the news changes."
+      "Many long-term investors rebalance back to their target mix when one sector, like energy, moves sharply away from it.",
+      "Many keep making regular contributions through weeks of falling prices rather than pausing on headlines.",
+      "Many review their plan with an advisor when their own life changes, not when the news changes."
+    ],
+    "watch": [
+      "Monday: Statistics Canada releases November inflation, a key input for the Bank of Canada after its recent rate increase.",
+      "Monday: The prime minister meets the president at the G20 summit in Miami, where any progress on steel and auto tariffs would matter for Canadian industry.",
+      "Tuesday to Thursday: The Bank of Canada governor speaks Tuesday, and the European Central Bank and Bank of England announce rate decisions Thursday, offering clues on where global rates are heading."
     ]
   },
   "zh": {
-    "headline": "就業數據好壞參半、AI股急跌、油價回落：考驗耐性的幾天",
-    "intro": "週四及週五有四項發展對長線投資者最重要：加拿大及美國的就業報告、AI相關股份急跌，以及油價下滑。加拿大央行將於週三公布年內最後一次利率決定，美國聯儲局亦會於下週開會。",
+    "headline": "和平希望令油價急跌，多倫多股市全週跌2.1%，加拿大與印度完成貿易談判",
+    "intro": "油價下跌加上對利率上升的憂慮，令加拿大股市本週走低。加拿大亦與印度完成貿易談判，但與美國達成協議似乎仍未有眉目。",
     "events": [
       {
-        "title": "加拿大失業率跌至6.4%",
-        "happened": "加拿大統計局表示，11月失業率下跌0.3個百分點至6.4%，低於10月的6.7%，就業人數輕微增加（+24,000；+0.1%）。職位增幅大致符合路透調查預期的20,000個。",
-        "meaning": "失業率下跌主要是因為求職人數減少，而非招聘大增，所以實際情況未如數字般理想。這是加拿大央行週三議息前最後一份主要經濟數據，對有按揭、信貸額或債券的人都有影響。",
+        "title": "中東衝突可望結束，油價大幅下跌",
+        "happened": "布蘭特原油週五收報每桶US$84.77，較週四下跌6.00%，北美原油下跌$4.71 US至$77.20 US。兩項基準油價均跌至8月以來最低；有媒體指跌勢與和平希望及海灣出口增加有關。",
+        "outlook": "若和平希望持續而供應繼續增加，能源成本下降或有助紓緩通脹壓力。若政治消息逆轉，油價可能迅速反彈，而且部分報道的原因來自較不知名的媒體。",
+        "meaning": "油價一向波動較大，而能源佔多倫多股市相當比重。長線投資者可關注自己的投資組合有多依賴單一行業，而非某一週的升跌。",
         "sources": [
-          1,
+          5,
+          34,
+          35,
+          36
+        ]
+      },
+      {
+        "title": "利率憂慮加上油價下滑，多倫多股市全週跌2.1%",
+        "happened": "多倫多綜合指數週四急跌834點，週五再跌133.68點至34,711.97，全週下跌2.1%。較早前，聯儲局加息四分之一個百分點至4%-4.25%的區間，加拿大央行亦加息四分之一厘至2.75%。",
+        "outlook": "若央行暗示會再加息，對利率敏感的板塊或會持續受壓；若通脹降溫，這種憂慮可能減退。週五資訊科技升1.4%，能源則跌5.4%，各板塊走勢或會繼續分歧。",
+        "meaning": "單週跌幅看似不小，但截至週五下午，多倫多股市年初至今仍上升9.71%。分散投資意味著部分板塊下跌時，其他板塊仍有升幅。",
+        "sources": [
           3,
           4,
-          6,
           8,
-          34
-        ]
-      },
-      {
-        "title": "美國11月職位減少",
-        "happened": "美國11月非農業職位基本上沒有變動（-6,000），而經濟學家原本預期增加86,000個。失業率降至4%，原因是勞動人口收縮；9月的職位增幅亦由60,000個大幅下修至只有3,000個。",
-        "meaning": "美國是加拿大最大的貿易夥伴，美國就業市場轉弱可能影響加拿大企業。報告公布後，交易員減少押注進一步加息，10年期美國國債孳息率回落至約5%。",
-        "sources": [
-          14,
-          19,
-          20,
-          25
-        ]
-      },
-      {
-        "title": "華爾街AI股下滑，多倫多股市全週仍上升",
-        "happened": "週五有報道令人質疑OpenAI的收入增長，標普500指數下跌1.47%，晶片商Nvidia及AMD跌逾7%。多倫多S&P/TSX綜合指數週五下跌12.80點，但全週上升619點，即1.8%。",
-        "meaning": "本週顯示少數AI股份足以左右美國指數，不過美國主要指數全週大致持平。較分散的加拿大指數全週仍錄得升幅，但加拿大科技股亦未能倖免，例如Celestica下跌11.15%。",
-        "sources": [
-          10,
           11,
-          12,
-          16,
-          17,
-          18
+          46
         ]
       },
       {
-        "title": "供應憂慮下油價持續回落",
-        "happened": "由於全球供應充裕的跡象蓋過美國與伊朗在荷姆茲海峽衝突的憂慮，布蘭特期油週五下跌1.61%。布蘭特期油過去一個月下跌6.97%，但仍比一年前高43.44%。",
-        "meaning": "油價同時影響加拿大能源股及生活成本。一位加拿大經濟師指出，11月油站價格大幅下跌後，整體通脹「即將大幅回落」。",
+        "title": "加拿大與印度完成貿易談判，與美國談判則停滯不前",
+        "happened": "加拿大與印度宣布完成自由貿易談判，目標是令雙方貨品及服務貿易增加一倍以上。另外，加拿大政府消息人士向Global News表示，加美在G20達成協議的機會不大，美國對加拿大鋼鐵仍徵收50%關稅。",
+        "outlook": "若印度協議順利推進，部分加拿大出口商長遠或可開拓新市場。若美國對鋼鐵及汽車的關稅維持不變，相關行業的企業可能持續受壓。",
+        "meaning": "貿易協議的影響以年計，而非以週計。與更多夥伴貿易，長遠可減低一個經濟體對單一市場的依賴。",
         "sources": [
-          34,
-          42,
-          45
+          21,
+          22
         ]
       }
     ],
+    "tailwinds": [
+      {
+        "sector": "financials",
+        "why": "利率上升可擴闊銀行貸款收入與存款支出之間的差距。"
+      },
+      {
+        "sector": "consumer_staples",
+        "why": "燃料價格下降可減低超市及日用品公司的運輸和配送成本。"
+      },
+      {
+        "sector": "industrials",
+        "why": "燃料是航空、鐵路及貨運公司的主要成本之一，油價下跌往往對它們有利。"
+      }
+    ],
+    "headwinds": [
+      {
+        "sector": "energy",
+        "why": "原油價格下跌時，油氣生產商每桶的收入隨之減少。"
+      },
+      {
+        "sector": "materials",
+        "why": "金屬價格下跌加上美國鋼鐵關稅，可能壓縮礦業及鋼鐵公司的收入。"
+      },
+      {
+        "sector": "real_estate",
+        "why": "地產公司借貸較多，利率上升會增加其融資成本。"
+      }
+    ],
     "longTerm": [
-      "本週市場對個別報告反應迅速，但以全週計大部分變動都不大。短期波動是長年投資的正常部分。",
-      "利率已成為加拿大及美國的焦點。利率決定會影響按揭、信貸額及債券價值，因此不少投資者會檢視整體財務狀況，而不只是股票。",
-      "AI股下滑提醒我們，當少數大型公司佔指數很大比重時，它們的消息足以牽動整個指數。"
+      "加拿大和美國的央行再度加息，市場或會在一段時間內較為波動。",
+      "油價和貿易消息可在一週內令加拿大股市大幅波動，但這些因素往往需時數年才逐步展現。",
+      "本週分散投資發揮作用：週五科技、必需消費品及醫療保健上升，能源則下跌。"
     ],
     "positives": [
-      "加拿大失業率按年下跌0.2個百分點，顯示就業市場在過去一年並未轉弱。",
-      "儘管週五科技股下跌，S&P/TSX綜合指數全週仍上升1.8%，說明分散投資於不同行業有助緩和單一行業的衝擊。",
-      "美國平均時薪按年上升3%，工人薪酬仍在增長。",
-      "長遠而言，持續儲蓄、分散投資及長期留在市場，歷來比任何一週的消息更重要。"
+      "即使本週下跌，截至週五下午，多倫多股市年初至今仍上升9.71%。",
+      "加拿大央行表示，能源價格下降已改善短期通脹前景。",
+      "加拿大與印度的貿易談判多了一個重要夥伴，長遠可減低對美國的依賴。",
+      "長期而言，市場過往都能從短期下跌中回復，堅守計劃的投資者往往因此受惠。"
     ],
     "risks": [
-      "加拿大10月通脹為3.1%，略高於加拿大央行的目標範圍，而央行已於10月將政策利率上調至2.5%。利率上升會增加借貸成本，並可能拖累債券價格。",
-      "美國就業市場正在轉弱：11月職位減少，9月職位增幅更下修至只有3,000個。美國經濟放緩可能影響加拿大出口及企業盈利。",
-      "集中風險確實存在：Nvidia及AMD單日跌逾7%，標普500指數下跌1.47%，可見少數AI股足以拖低美國大市。",
-      "油價仍然波動，一方面有中東緊張局勢，另一方面有供應過剩憂慮，可令加拿大能源股及通脹大幅上落。"
+      "聯儲局官員現預計基準利率中位數將升至4.6%，可能令借貸者和股價持續受壓。",
+      "10月通脹為3.1%，加拿大央行預期生產者及進口價格上升將推高消費物價。",
+      "加美在鋼鐵及汽車關稅上仍有很大分歧，包括美國對加拿大鋼鐵徵收的50%關稅。",
+      "油價下跌部分基於較不知名媒體報道的政治消息，若消息有變，油價可能迅速逆轉。"
     ],
     "habits": [
-      "不少長線投資者會定期把股票、債券及現金重新平衡至目標比例，而不是因應一週的新聞而行動。",
-      "不少人無論市況好壞都持續定期供款，讓資金在不同價位逐步投入。",
-      "不少人把緊急備用現金與投資分開存放，以免在市場下跌時因突發開支而要動用投資。",
-      "不少人會在人生出現變化時，例如按揭續期、轉工或退休，與顧問檢視計劃，而不是在新聞變化時才這樣做。"
+      "不少長線投資者會在某個板塊（例如能源）大幅偏離目標比例時，把組合重新平衡至目標配置。",
+      "不少人在價格下跌期間仍繼續定期供款，而不會因新聞標題而暫停。",
+      "不少人在自己的生活出現變化時才與顧問檢討計劃，而非因新聞變化而行動。"
+    ],
+    "watch": [
+      "星期一：加拿大統計局公布11月通脹數據，是加拿大央行近期加息後的重要參考。",
+      "星期一：總理在邁阿密G20峰會與總統會面，鋼鐵及汽車關稅若有進展，將影響加拿大工業。",
+      "星期二至星期四：加拿大央行行長於星期二發表講話，歐洲央行及英倫銀行於星期四公布議息結果，可反映全球利率走向。"
     ]
   },
   "sources": [
     {
-      "id": 1,
-      "title": "The Daily — Labour Force Survey, November 2026",
-      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm",
+      "id": 3,
+      "title": "TSX Today: What to Watch for in Stocks on Friday, December 11",
+      "url": "https://www.fool.ca/2026/12/11/tsx-today-what-to-watch-for-in-stocks-on-friday-december-11/",
       "published": "1 days ago"
     },
     {
-      "id": 3,
-      "title": "Labour Statistics",
-      "url": "https://www.statcan.gc.ca/en/subjects-start/labour_",
-      "published": "7 days ago"
-    },
-    {
       "id": 4,
-      "title": "Canada's unemployment rate falls to 6.4% in November",
-      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/04/bank-of-canada-set-for-rate-hike-after-november-broke-ugly-streak-for-jobs-bmo/",
-      "published": "0 days ago"
+      "title": "TSX Stumbles Home",
+      "url": "https://ca.finance.yahoo.com/news/tsx-stumbles-home-214100675.html",
+      "published": "1 days ago"
     },
     {
-      "id": 6,
-      "title": "Canada's unemployment rate falls to 6.4 per cent",
-      "url": "https://www.hrreporter.com/focus-areas/recruitment-and-staffing/canadas-unemployment-rate-falls-to-64-per-cent/395249",
-      "published": "0 days ago"
+      "id": 5,
+      "title": "Toronto Stock Exchange winners and losers on December 11, 2026 ...",
+      "url": "https://www.newsminimalist.com/articles/toronto-stock-exchange-winners-and-losers-on-december-11-2026-063474cb",
+      "published": "1 days ago"
     },
     {
       "id": 8,
-      "title": "Canada Labour Force Survey, November 2026",
-      "url": "https://www.forexfactory.com/news/1440346-canada-labour-force-survey-november-2026",
-      "published": null
-    },
-    {
-      "id": 10,
-      "title": "Stock Market News for Dec 4, 2026",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-4-132300717.html",
+      "title": "TSX opens lower as energy shares weigh",
+      "url": "https://www.marketscreener.com/news/tsx-opens-lower-as-energy-shares-weigh-ce7850d8d08af326",
       "published": "1 days ago"
     },
     {
       "id": 11,
-      "title": "TSX edges lower in Friday trading, U.S. stocks also down as AI ...",
-      "url": "https://ca.finance.yahoo.com/news/p-tsx-composite-edges-higher-163413177.html",
-      "published": "0 days ago"
-    },
-    {
-      "id": 12,
-      "title": "Stock market news for Dec. 4, 2026",
-      "url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
-      "published": "0 days ago"
-    },
-    {
-      "id": 14,
-      "title": "Stock Market Today: Dow, S&P Live Updates for December 4, 2026 ...",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/stock-market-today-dow-s-p-live-updates",
-      "published": "0 days ago"
-    },
-    {
-      "id": 16,
-      "title": "Stock market today: Dow, S&P 500, Nasdaq sink as AI sell-off deepens, ...",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
-      "published": "0 days ago"
-    },
-    {
-      "id": 17,
-      "title": "TSX Flat by Close",
-      "url": "https://ca.finance.yahoo.com/news/tsx-flat-close-214400324.html",
-      "published": "0 days ago"
-    },
-    {
-      "id": 18,
-      "title": "Canada stocks lower at close of trade; S&P/TSX Composite down 0.04% ...",
-      "url": "https://www.investing.com/news/stock-market-news/canada-stocks-lower-at-close-of-trade-sptsx-composite-down-004-5068062",
-      "published": "0 days ago"
-    },
-    {
-      "id": 19,
-      "title": "Jobs report November 2026: Payrolls drop 6,000, unemployment 4%",
-      "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
-      "published": "0 days ago"
-    },
-    {
-      "id": 20,
-      "title": "Employment Situation Summary - 2026 M11 Results",
-      "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
-      "published": "1 days ago"
-    },
-    {
-      "id": 25,
-      "title": "U.S. lost 6,000 jobs in November even as unemployment rate dropped ...",
-      "url": "https://www.coindesk.com/markets/2026/12/04/u-s-lost-6-000-jobs-in-november-even-as-unemployment-rate-dropped-to-4",
-      "published": "1 days ago"
-    },
-    {
-      "id": 34,
-      "title": "Bank of Canada set for rate hike after November broke 'ugly streak' ...",
-      "url": "https://www.nationalobserver.com/2026/12/04/news/bank-canada-set-rate-hike-after-november-broke-ugly-streak-jobs-bmo",
-      "published": "0 days ago"
-    },
-    {
-      "id": 42,
-      "title": "Latest Oil Market News and Analysis for Dec. 3 - Bloomberg",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/latest-oil-market-news-and-analysis-for-dec-3",
+      "title": "Fed interest rate decision December 2026: Live updates",
+      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
       "published": "2 days ago"
     },
     {
-      "id": 45,
-      "title": "Brent oil - Price - Chart - Historical Data - News",
-      "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
-      "published": "823 days ago"
+      "id": 21,
+      "title": "Canada, U.S. unlikely to sign trade deal at G20: sources - National ...",
+      "url": "https://globalnews.ca/news/12190559/canada-us-unlikely-sign-trade-deal-g20/",
+      "published": "0 days ago"
+    },
+    {
+      "id": 22,
+      "title": "Canada and India conclude trade talks to cut or eliminate tariffs ...",
+      "url": "https://www.washingtontimes.com/news/2026/dec/12/trade-talks-canada-india-conclude-cut-eliminate-tariffs-95-trade/",
+      "published": "0 days ago"
+    },
+    {
+      "id": 34,
+      "title": "Oil Slides 4%, Still Above Nigeria’s Budget",
+      "url": "https://www.riotimesonline.com/nigeria-oil-price-falls-brent-86-budget-december-2026/",
+      "published": "1 days ago"
+    },
+    {
+      "id": 35,
+      "title": "Oil Prices Today: Crude Sinks 5% as Netanyahu Is Ousted",
+      "url": "https://financefeeds.com/oil-prices-today-netanyahu-ousted-iran-war-vote/",
+      "published": "1 days ago"
+    },
+    {
+      "id": 36,
+      "title": "CLOSING THE WEEK: Oil Prices Plunge on Iran Peace Hopes — WTI ...",
+      "url": "https://energynow.com/2026/12/closing-the-week-oil-prices-plunge-on-iran-peace-hopes-wti-and-brent-lose-more-than-7-for-the-week/",
+      "published": "1 days ago"
+    },
+    {
+      "id": 46,
+      "title": "Statistics Canada CPI release (November 2026), Dec 14",
+      "url": "https://opendatacanada.ca/articles/canada-cpi-november-2026-release",
+      "published": "3 days ago"
     }
   ],
   "usage": {
-    "inputTokens": 108062,
-    "outputTokens": 13871,
+    "inputTokens": 105588,
+    "outputTokens": 10372,
     "searches": 5,
-    "estimatedUsd": 0.76
+    "estimatedUsd": 0.68
   }
 }

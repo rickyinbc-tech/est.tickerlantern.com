@@ -1,294 +1,276 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T03:56:31Z",
-  "asOf": "2026-12-13",
+  "generatedAt": "2026-12-15T10:14:38Z",
+  "asOf": "2026-12-15",
   "model": "claude-opus-5-5",
   "researchModel": "claude-sonnet-5-5",
   "en": {
-    "headline": "Inflation and rate hikes pulled stocks lower this week, testing patience more than long-term plans",
-    "intro": "Stubborn inflation pushed the U.S. Federal Reserve to raise rates, and stocks in Canada and the U.S. ended the week lower. At home, a new trade deal with India and rising building permits pointed to some longer-term strengths.",
+    "headline": "Canadian inflation cooled more than expected, easing rate pressure even as stocks had a rough week",
+    "intro": "Softer Canadian inflation raised the odds that the Bank of Canada pauses in January. Meanwhile, worries about rate hikes and AI spending pulled stocks lower, and higher borrowing costs weighed on home sales.",
     "events": [
       {
-        "title": "The Fed raises rates under political pressure",
-        "happened": "Stubbornly high inflation led the U.S. Federal Reserve to raise its benchmark rate this month and signal that more hikes could come. President Trump has called the Fed's rate policy \"insane\" and blamed it for the stock sell-off.",
-        "outlook": "If inflation stays high, more hikes could keep pressure on stocks and borrowers; if it eases, that pressure could fade.",
-        "meaning": "Central banks that act on inflation rather than politics have historically helped protect the value of savings. Households with variable-rate debt feel hikes quickly, while savers may see better rates on cash and new bonds.",
+        "title": "Canadian inflation cools to 2.4%",
+        "happened": "Consumer prices rose 2.4% from a year earlier in November, down from 3.1% in October, mainly because gasoline prices fell. Both of the Bank of Canada's preferred core measures, which strip out volatile prices, stayed at or below its target.",
+        "outlook": "With the policy rate at 2.75%, markets see strong odds of a pause at the January meeting. If business costs keep pushing prices up, further hikes could stay in the conversation.",
+        "meaning": "Households with variable-rate mortgages or lines of credit felt the recent hikes directly, so a pause would ease that pressure. For savers and retirees, slower inflation means cash and income keep their purchasing power longer.",
         "sources": [
-          10,
+          41,
+          42,
+          44,
+          51
+        ]
+      },
+      {
+        "title": "Stocks slip on rate and AI worries",
+        "happened": "The S&P/TSX Composite fell 2.6% over five trading days and the S&P 500 fell 3.3%, with banks and AI-linked shares among the biggest drags. Worries included Fed officials projecting more hikes and the cost of financing the AI build-out.",
+        "outlook": "If inflation data keeps cooling, rate worries could ease; if not, choppy trading could continue. Thin holiday trading can also make it harder for markets to find direction.",
+        "meaning": "Even after the drop, the TSX is still up 8.5% this year and the S&P 500 is up 2.0%. Week-to-week swings like this are a normal part of owning stocks.",
+        "sources": [
+          1,
+          4,
+          5,
+          8,
           52
         ]
       },
       {
-        "title": "Stocks end the week lower",
-        "happened": "The S&P/TSX Composite fell 2.1% over the week but is still up 9.5% this year. The S&P 500 fell 3.2% over the same five trading days.",
-        "outlook": "Canada's 10-year bond yield fell 25 basis points over the week, so bonds held up better than stocks. If inflation data keep disappointing, swings could continue; milder readings could calm them.",
-        "meaning": "Weekly drops like this are common even in years that end higher. For people contributing regularly, lower prices mean each contribution adds more units.",
+        "title": "Home sales slow after rate hikes",
+        "happened": "National home sales in November fell to their lowest monthly level in three years after the Bank of Canada's first rate hike, with Toronto sales dropping 9%.",
+        "outlook": "Higher costs on variable-rate mortgages are the main channel weighing on housing. If the Bank pauses in January, that pressure could ease; if more hikes come, activity could stay soft.",
+        "meaning": "For many families, a home is a large share of their wealth, which is one reason a diversified investment portfolio can help balance that housing exposure.",
         "sources": [
-          1,
-          49,
-          50
-        ]
-      },
-      {
-        "title": "Canada and India conclude free trade talks",
-        "happened": "Canada and India concluded talks on a free trade deal that would reduce or eliminate tariffs on most trade between them. Tariffs on potash would go from over eight per cent to zero, and aerospace and several farm exports would face zero tariffs.",
-        "outlook": "The deal still needs ratification, including Parliament's approval, so any effect could take years rather than weeks to show. If it takes effect, fertilizer, farm and aerospace exporters could reach a large new market.",
-        "meaning": "The deal is part of Canada's push to rely less on the U.S., after no U.S. trade deal was reached this year. More trading partners can make the Canadian economy, which many portfolios lean on, more resilient.",
-        "sources": [
-          21,
-          25,
-          27
-        ]
-      },
-      {
-        "title": "Building permits rise while housing stays uneven",
-        "happened": "Statistics Canada said the value of building permits rose 9.0% in October. Separately, household net worth edged down in the third quarter as real estate values softened.",
-        "outlook": "Rising permits can point to more construction ahead, but higher borrowing costs and cancelled condo projects around Toronto and Vancouver show housing remains uneven.",
-        "meaning": "Many Canadian households hold much of their wealth in their home. A portfolio spread across other assets can help balance that concentration.",
-        "sources": [
-          53,
-          54,
-          55
+          41,
+          54
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "materials",
-        "why": "Lower Indian tariffs on potash could widen export markets for Canadian fertilizer producers."
+        "sector": "bonds",
+        "why": "Cooler inflation and a possible rate pause tend to support bond prices; the benchmark Government of Canada yield fell 18 basis points over the week to 3.59%."
       },
       {
-        "sector": "industrials",
-        "why": "Tariff-free access for aerospace exports and farm equipment makers tends to support Canadian manufacturers that export abroad."
+        "sector": "real_estate",
+        "why": "Real estate companies borrow heavily, so falling bond yields tend to ease their financing costs."
       },
       {
         "sector": "consumer_staples",
-        "why": "Lower Indian tariffs on pulses, blueberries and seafood can help Canadian food producers reach more customers."
+        "why": "Easing grocery inflation tends to steady demand and costs for food retailers and producers."
       }
     ],
     "headwinds": [
       {
-        "sector": "real_estate",
-        "why": "Higher rates push up mortgage and other borrowing costs, which tends to weigh on property values and heavily indebted property owners."
+        "sector": "financials",
+        "why": "Banks tend to come under pressure when higher rates raise worries about loan defaults and weaker borrowing demand."
       },
       {
         "sector": "information_technology",
-        "why": "The Nasdaq's correction has been tied to AI-related stocks, where swings in sentiment have overshadowed strong earnings."
+        "why": "Concerns about financing large AI spending tend to weigh on technology companies tied to that build-out."
       },
       {
-        "sector": "consumer_discretionary",
-        "why": "Rising prices, especially for gasoline, have shifted household spending away from non-essential purchases."
+        "sector": "industrials",
+        "why": "Airlines still face high jet fuel costs, which tend to squeeze their margins."
       }
     ],
     "longTerm": [
-      "Rate hikes aimed at stubborn inflation can be painful for a while, but bringing inflation down protects the purchasing power of long-term savings.",
-      "Higher rates mean new bonds and savings accounts can pay more income, which matters to retirees drawing income over many years.",
-      "When markets and policy both feel uncertain, a mix of stocks, bonds and cash spread across regions helps keep one bad week from derailing a plan."
+      "If inflation keeps settling near the Bank of Canada's target, it could ease pressure on borrowers and support the case for a balanced mix of stocks and bonds.",
+      "This week showed stocks and bonds often move differently: as stocks fell and investors sought safety, the U.S. 10-year Treasury yield fell 13 basis points.",
+      "The Canadian dollar fell 1.3% against the U.S. dollar over the week, raising the Canadian-dollar value of U.S. holdings, one reason spreading investments across countries can smooth results."
     ],
     "positives": [
-      "Central banks across major economies are acting firmly against inflation, which over time helps protect the value of savings and income.",
-      "Canada is building trade ties beyond the U.S., which can spread the economy's risks across more partners.",
-      "Markets have historically recovered from many corrections, and people who stayed invested through them have usually been rewarded over long periods."
+      "Canada's inflation has fallen sharply and core gauges are at or below target, suggesting fuel costs have not spread through the wider economy so far.",
+      "Over long periods, company earnings growth, not weekly headlines, has been the main driver of stock returns.",
+      "Diversifying across regions and asset types means a slump in one area, such as AI-linked shares, does not decide a whole portfolio's result.",
+      "Regular contributions made during market dips acquire more units for the same amount of money."
     ],
     "risks": [
-      "Energy costs driven by the U.S.-Israeli war on Iran keep inflation high globally, and oil is up 35.6% this year.",
-      "Political pressure on the Fed, including Monday's White House inquiry into a Fed governor, could unsettle confidence in how rates are set.",
-      "The Canadian dollar fell 1.1% against the U.S. dollar this week, raising the cost of imported goods for Canadian households."
+      "Businesses still face high input costs, which economists say could eventually pass through to consumer prices and revive talk of rate hikes.",
+      "Worries about financing the AI build-out could weigh further on technology shares, which make up a large part of U.S. indices.",
+      "Oil is still up 34.2% this year at US$77.07, and a renewed jump in fuel prices could reverse the drop in inflation.",
+      "The Hang Seng is down 13.7% this year, a reminder that a single region's market can lag for a long time."
     ],
     "habits": [
-      "Many long-term investors keep making regular contributions through down weeks, which spreads their purchases across high and low prices.",
-      "Many households with a variable-rate mortgage or other debt keep emergency cash separate from investments, so a rate hike or market drop does not force them to cash out at a bad time.",
-      "Many review their target mix of stocks and bonds after large moves, and talk with an advisor when their life changes rather than when headlines change."
+      "Many long-term investors keep regular contributions going through volatile weeks rather than pausing them.",
+      "Many review their target mix of stocks and bonds after big market moves and rebalance when it drifts.",
+      "Households with variable-rate debt often keep emergency cash separate so rate changes do not force them to dip into investments."
     ],
     "watch": [
-      "Monday: Statistics Canada releases November consumer prices, a key input for the Bank of Canada's rate decisions.",
-      "Tuesday: U.S. producer prices for November, which track costs for businesses and can hint at where consumer inflation is heading.",
-      "Thursday: The European Central Bank and Bank of England decide on rates; both are expected to hike, and the ECB's move would lift its rate to 2.75%."
+      "Thursday: the European Central Bank and Bank of England announce decisions; both are expected to raise rates, though the Bank of England is seen as a closer call.",
+      "Friday: the Bank of Japan decides, with a hike expected, which could affect global bond yields and currencies.",
+      "Next Wednesday: Canada's GDP by industry for October and U.S. third-quarter GDP show how economies are coping with higher rates."
     ]
   },
   "zh": {
-    "headline": "通脹與加息拖低本週股市，考驗的是耐性而非長線計劃",
-    "intro": "通脹頑固，促使美國聯儲局加息，加美股市本週均告下跌。國內方面，加拿大與印度的新貿易協議及建築許可上升，顯示出一些較長遠的優勢。",
+    "headline": "加拿大通脹降溫多於預期，加息壓力稍減，但股市一週表現疲弱",
+    "intro": "加拿大通脹放緩，令加拿大央行一月暫停加息的機會上升。與此同時，加息及人工智能開支憂慮拖累股市，借貸成本上升亦壓抑樓市成交。",
     "events": [
       {
-        "title": "聯儲局在政治壓力下加息",
-        "happened": "通脹居高不下，促使聯儲局本月上調基準利率，並暗示可能再加息。特朗普總統批評聯儲局的息口政策「瘋狂」，並把股市拋售歸咎於央行。",
-        "outlook": "若通脹持續偏高，進一步加息或令股市及借款人繼續受壓；若通脹回落，壓力可能減輕。",
-        "meaning": "過往經驗顯示，央行以通脹而非政治為依歸，有助保障儲蓄的價值。浮息借貸家庭會較快感受到加息影響，而儲蓄者則可能在現金及新發債券上獲得較高利率。",
+        "title": "加拿大通脹降至2.4%",
+        "happened": "十一月消費物價按年上升2.4%，低於十月的3.1%，主要因汽油價格下跌。加拿大央行最重視的兩項核心通脹指標（剔除波動較大的價格）均處於或低於目標。",
+        "outlook": "政策利率現為2.75%，市場認為央行一月會議暫停加息的機會甚高。若企業成本持續推高物價，進一步加息仍可能被討論。",
+        "meaning": "持有浮息按揭或信貸額度的家庭直接感受到近期加息，暫停加息可減輕壓力。對儲蓄者及退休人士而言，通脹放緩意味現金及收入的購買力維持較久。",
         "sources": [
-          10,
+          41,
+          42,
+          44,
+          51
+        ]
+      },
+      {
+        "title": "股市受息口及人工智能憂慮拖累",
+        "happened": "多倫多綜合指數五個交易日下跌2.6%，標普500指數下跌3.3%，銀行股及人工智能相關股份拖累最大。市場憂慮聯儲局官員預計再加息，以及人工智能建設的融資成本。",
+        "outlook": "若通脹數據持續降溫，息口憂慮或會緩和；若否，市況可能繼續反覆。假期前交投淡靜，亦令市場較難找到方向。",
+        "meaning": "即使近期回落，多倫多綜合指數今年仍上升8.5%，標普500指數則上升2.0%。這類按週波動是持有股票的正常部分。",
+        "sources": [
+          1,
+          4,
+          5,
+          8,
           52
         ]
       },
       {
-        "title": "股市本週收跌",
-        "happened": "多倫多綜合指數本週下跌2.1%，但今年仍上升9.5%。標普500指數在同樣五個交易日下跌3.2%。",
-        "outlook": "加拿大10年期債息本週下跌25個基點，債券表現較股票穩定。若通脹數據繼續令市場失望，波動或會持續；若數據較溫和，波動可能緩和。",
-        "meaning": "即使在全年最終上升的年份，單週這樣的跌幅亦屬常見。對定期供款的人來說，價格較低代表每筆供款可換取更多單位。",
+        "title": "加息後樓市成交放緩",
+        "happened": "加拿大央行首次加息後，十一月全國房屋銷售跌至三年來最低的單月水平，多倫多銷售下跌9%。",
+        "outlook": "浮息按揭成本上升是壓抑樓市的主要渠道。若央行一月暫停加息，壓力或會緩和；若繼續加息，成交可能持續疲弱。",
+        "meaning": "對不少家庭而言，自住物業佔財富一大部分，這也是分散投資組合有助平衡房地產風險的原因之一。",
         "sources": [
-          1,
-          49,
-          50
-        ]
-      },
-      {
-        "title": "加拿大與印度完成自貿談判",
-        "happened": "加拿大與印度完成自由貿易協定談判，將削減或取消雙方大部分貿易的關稅。鉀肥關稅將由超過百分之八降至零，航空出口及多種農產品關稅亦降至零。",
-        "outlook": "協議仍須經國會批准等確認程序，影響或需數年而非數週才會浮現。若協議生效，化肥、農業及航空出口商可打入一個龐大的新市場。",
-        "meaning": "協議是加拿大減少依賴美國的部分策略，今年加美未能達成貿易協議。貿易夥伴更多元，有助加強不少投資組合所倚重的加拿大經濟的韌性。",
-        "sources": [
-          21,
-          25,
-          27
-        ]
-      },
-      {
-        "title": "建築許可上升，樓市仍參差",
-        "happened": "加拿大統計局公佈，十月建築許可總值上升9.0%。另外，由於樓價轉弱，家庭淨資產在第三季輕微下跌。",
-        "outlook": "建築許可上升或預示未來建築活動增加，但借貸成本上升，加上多倫多及溫哥華一帶有共管住宅項目取消，顯示樓市仍然參差。",
-        "meaning": "不少加拿大家庭的財富大部分集中在自住物業。分散投資於其他資產，有助平衡這種集中情況。",
-        "sources": [
-          53,
-          54,
-          55
+          41,
+          54
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "materials",
-        "why": "印度下調鉀肥關稅，可為加拿大化肥生產商擴闊出口市場。"
+        "sector": "bonds",
+        "why": "通脹降溫及可能暫停加息通常有利債券價格；加拿大基準政府債息一週下跌18個基點至3.59%。"
       },
       {
-        "sector": "industrials",
-        "why": "航空出口及農業機械製造商獲免關稅進入印度，通常有利以出口為主的加拿大製造商。"
+        "sector": "real_estate",
+        "why": "房地產公司借貸較多，債息回落通常可減輕其融資成本。"
       },
       {
         "sector": "consumer_staples",
-        "why": "印度下調豆類、藍莓及海產關稅，有助加拿大食品生產商接觸更多顧客。"
+        "why": "食品通脹放緩，通常有助穩定食品零售商及生產商的需求與成本。"
       }
     ],
     "headwinds": [
       {
-        "sector": "real_estate",
-        "why": "加息推高按揭及其他借貸成本，往往拖累物業價值及負債較重的業主。"
+        "sector": "financials",
+        "why": "當加息引發對貸款違約及借貸需求轉弱的憂慮時，銀行股通常受壓。"
       },
       {
         "sector": "information_technology",
-        "why": "納斯達克指數的調整與人工智能相關股份有關，市場情緒波動蓋過了強勁的盈利。"
+        "why": "對大型人工智能投資融資的憂慮，通常會拖累與該建設相關的科技公司。"
       },
       {
-        "sector": "consumer_discretionary",
-        "why": "物價上升，尤其是汽油價格，令家庭開支從非必需消費轉移。"
+        "sector": "industrials",
+        "why": "航空公司仍面對高昂的航空燃油成本，通常會壓縮其利潤。"
       }
     ],
     "longTerm": [
-      "針對頑固通脹的加息或會帶來一段時間的陣痛，但壓低通脹有助保障長線儲蓄的購買力。",
-      "利率上升代表新發債券及儲蓄戶口可提供較多收入，這對多年來依靠投資收入生活的退休人士尤其重要。",
-      "當市場及政策同時充滿不確定性時，分散於不同地區的股票、債券及現金組合，有助避免單週跌市打亂整個計劃。"
+      "若通脹持續回落至加拿大央行目標附近，可減輕借款人壓力，並支持股債平衡配置的理據。",
+      "本週顯示股債走勢常有分別：股市下跌、投資者尋求避險之際，美國10年期國債債息下跌13個基點。",
+      "加元兌美元一週下跌1.3%，令美國資產以加元計的價值上升，這是跨國分散投資有助平穩回報的原因之一。"
     ],
     "positives": [
-      "主要經濟體的央行正積極對抗通脹，長遠有助保障儲蓄及收入的價值。",
-      "加拿大正與美國以外的國家建立貿易關係，有助把經濟風險分散至更多夥伴。",
-      "過往市場曾多次從調整中回復，在期間繼續投資的人，長期而言通常獲得回報。"
+      "加拿大通脹大幅回落，核心指標處於或低於目標，顯示燃料成本至今未有擴散至整體經濟。",
+      "長遠而言，推動股票回報的主要是企業盈利增長，而非每週新聞。",
+      "分散投資於不同地區及資產，意味人工智能相關股份等單一領域的下跌，不會決定整個組合的表現。",
+      "在市場下跌時持續定期供款，同一金額可取得更多單位。"
     ],
     "risks": [
-      "美以與伊朗戰爭推高能源成本，令全球通脹高企，油價今年已上升35.6%。",
-      "對聯儲局的政治壓力，包括星期一白宮針對一名聯儲局理事的調查，可能動搖市場對息口決策的信心。",
-      "加元本週兌美元下跌1.1%，令加拿大家庭購買進口貨品的成本上升。"
+      "企業仍面對高昂投入成本，經濟學家指最終可能轉嫁至消費物價，令加息討論再起。",
+      "對人工智能建設融資的憂慮可能進一步拖累科技股，而科技股佔美國指數比重甚大。",
+      "油價今年仍上升34.2%，報77.07美元，若燃料價格再度急升，通脹回落可能逆轉。",
+      "恒生指數今年下跌13.7%，反映單一地區市場可以長時間落後。"
     ],
     "habits": [
-      "不少長線投資者在跌市週份仍會繼續定期供款，令投資成本分散於高低不同的價位。",
-      "不少有浮息按揭或其他債務的家庭，會把應急現金與投資分開存放，以免加息或跌市時被迫在不利時機套現。",
-      "不少人會在市場大幅波動後檢視股債目標比例，並在人生出現變化時，而非因新聞標題，與顧問檢討計劃。"
+      "不少長線投資者在市況波動的星期仍維持定期供款，而非暫停。",
+      "許多投資者在市場大幅波動後檢視股債目標比例，偏離時重新平衡。",
+      "持有浮息債務的家庭往往把應急現金分開存放，以免息口變動迫使他們動用投資。"
     ],
     "watch": [
-      "星期一：加拿大統計局公佈十一月消費物價指數，是加拿大央行釐定息口的重要參考。",
-      "星期二：美國公佈十一月生產物價指數，反映企業成本，或可預示消費通脹的走向。",
-      "星期四：歐洲央行及英倫銀行公佈議息結果，兩者均預料加息，歐洲央行加息後利率將升至2.75%。"
+      "星期四：歐洲央行及英倫銀行公佈議息結果，預料兩者均會加息，但英倫銀行的決定被視為較難預測。",
+      "星期五：日本央行議息，市場預期加息，可能影響全球債息及匯率。",
+      "下星期三：加拿大十月分行業本地生產總值及美國第三季本地生產總值公佈，反映經濟如何應對較高息口。"
     ]
   },
   "sources": [
     {
       "id": 1,
-      "title": "Stock market next week: Outlook for Dec. 14-18, 2026",
-      "url": "https://www.cnbc.com/2026/12/11/stock-market-next-week-outlook-for-dec-14-18-2026-.html",
-      "published": "2 days ago"
-    },
-    {
-      "id": 10,
-      "title": "Inflation and retail sales in focus this week as the holiday shopping ...",
-      "url": "https://ca.finance.yahoo.com/news/inflation-retail-sales-focus-week-090159041.html",
-      "published": "1 days ago"
-    },
-    {
-      "id": 21,
-      "title": "Carney says Canada has concluded free trade negotiations with India ...",
-      "url": "https://www.cbc.ca/news/politics/carney-canada-india-modi-bilateral-meeting-diplomatic-ties-9.7459282",
+      "title": "Stock market news for Dec. 14, 2026",
+      "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html",
       "published": "0 days ago"
     },
     {
-      "id": 25,
-      "title": "PM Carney announces conclusion of Canada-India trade negotiations",
-      "url": "https://www.ctvnews.ca/politics/article/pm-carney-announces-conclusion-of-canada-india-trade-negotiations/",
+      "id": 4,
+      "title": "S&P 500 drops 1.2% after an early gain for U.S. stocks quickly ...",
+      "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/",
       "published": "0 days ago"
     },
     {
-      "id": 27,
-      "title": "Canada clinches India trade deal with farm tariff concessions, ...",
-      "url": "https://finance.yahoo.com/news/canada-concludes-trade-deal-talks-221202860.html",
-      "published": "1 days ago"
+      "id": 5,
+      "title": "Markets today: U.S. stocks sink after early gains evaporate",
+      "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/",
+      "published": "0 days ago"
     },
     {
-      "id": 49,
-      "title": "Market data: closing levels and changes (Yahoo Finance)",
-      "url": "https://finance.yahoo.com/markets/world-indices/",
-      "published": null
+      "id": 8,
+      "title": "Stock market today: Live updates",
+      "url": "https://www.cnbc.com/2026/12/14/stock-market-today-live-updates.html",
+      "published": "0 days ago"
     },
     {
-      "id": 50,
+      "id": 41,
+      "title": "Bank of Canada has clear signal to pause rate hikes as inflation ...",
+      "url": "https://www.cbc.ca/news/business/cpi-inflation-november-9.7460429",
+      "published": "0 days ago"
+    },
+    {
+      "id": 42,
+      "title": "Canada CPI: Bank of Canada may hold key rate after inflation report",
+      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/14/inflation-falls-sharply-to-24-in-november-thanks-to-lower-gas-prices/",
+      "published": "0 days ago"
+    },
+    {
+      "id": 44,
+      "title": "The Daily — Consumer Price Index, November 2026",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm",
+      "published": "0 days ago"
+    },
+    {
+      "id": 51,
       "title": "Bank of Canada: exchange rate, bond yield and policy rate",
       "url": "https://www.bankofcanada.ca/rates/",
       "published": null
     },
     {
       "id": 52,
-      "title": "U.S. Fed Governor read and ‘deleted’ e-mail on rate demands from Trump",
-      "url": "https://www.theglobeandmail.com/business/article-us-fed-waller-trump-interest-rate-email/",
-      "published": "2026-12-11"
-    },
-    {
-      "id": 53,
-      "title": "Building permits, October 2026",
-      "url": "https://www.statcan.gc.ca/daily-quotidien/261211/dq261211b-eng.htm",
-      "published": "2026-12-11"
+      "title": "Market data: closing levels and changes (Yahoo Finance)",
+      "url": "https://finance.yahoo.com/markets/world-indices/",
+      "published": null
     },
     {
       "id": 54,
-      "title": "National balance sheet and financial flow accounts, third quarter 2026",
-      "url": "https://www.statcan.gc.ca/daily-quotidien/261211/dq261211a-eng.htm",
-      "published": "2026-12-11"
-    },
-    {
-      "id": 55,
-      "title": "Stellantis reverses sale of Brampton plant, Bank of Canada hikes rates, Canada and India to finalize trade deal: Must-read business and investing stories",
-      "url": "https://www.theglobeandmail.com/business/article-stellantis-bank-of-canada-modi-carney-december-12/",
-      "published": "2026-12-12"
+      "title": "National home sales fell 4.4 per cent in November after first Bank of Canada rate hike",
+      "url": "https://www.theglobeandmail.com/business/article-national-home-sales-fall-november-bank-of-canada-rate-hike/",
+      "published": "2026-12-15"
     }
   ],
   "usage": {
-    "inputTokens": 110153,
-    "outputTokens": 25263,
+    "inputTokens": 121680,
+    "outputTokens": 26044,
     "searches": 5,
-    "estimatedUsd": 0.665
+    "estimatedUsd": 0.76
   },
   "research": {
-    "from": "2026-12-11",
+    "from": "2026-12-13",
     "covered": [
-      "Bank of Canada raises rates for a second time in a row",
-      "U.S. Federal Reserve hikes and signals more",
-      "Global stocks slide, then partly recover",
-      "Canadian household net worth edges down"
+      "The Fed raises rates under political pressure",
+      "Stocks end the week lower",
+      "Canada and India conclude free trade talks",
+      "Building permits rise while housing stays uneven"
     ]
   }
 }

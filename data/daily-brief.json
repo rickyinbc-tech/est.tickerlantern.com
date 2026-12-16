@@ -1,268 +1,286 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T10:14:38Z",
+  "generatedAt": "2026-12-16T06:03:47Z",
   "asOf": "2026-12-15",
   "model": "claude-opus-5-5",
   "researchModel": "claude-sonnet-5-5",
   "en": {
-    "headline": "Canadian inflation cooled more than expected, easing rate pressure even as stocks had a rough week",
-    "intro": "Softer Canadian inflation raised the odds that the Bank of Canada pauses in January. Meanwhile, worries about rate hikes and AI spending pulled stocks lower, and higher borrowing costs weighed on home sales.",
+    "headline": "Canadian inflation cooled sharply, easing rate pressure, even as stocks slid on rate and AI worries",
+    "intro": "Canada's inflation cooled more than expected, making a pause in Bank of Canada rate hikes more likely. Meanwhile, stock markets in the U.S. and Canada fell on worries about higher rates and the cost of the AI boom.",
     "events": [
       {
-        "title": "Canadian inflation cools to 2.4%",
-        "happened": "Consumer prices rose 2.4% from a year earlier in November, down from 3.1% in October, mainly because gasoline prices fell. Both of the Bank of Canada's preferred core measures, which strip out volatile prices, stayed at or below its target.",
-        "outlook": "With the policy rate at 2.75%, markets see strong odds of a pause at the January meeting. If business costs keep pushing prices up, further hikes could stay in the conversation.",
-        "meaning": "Households with variable-rate mortgages or lines of credit felt the recent hikes directly, so a pause would ease that pressure. For savers and retirees, slower inflation means cash and income keep their purchasing power longer.",
+        "title": "Canadian inflation falls to 2.4%",
+        "happened": "Statistics Canada said prices rose 2.4% over the year to November, down from 3.1% in October, mainly because gasoline prices fell. Excluding gasoline, prices rose 2.0%.",
+        "outlook": "The Bank of Canada has raised its policy rate to 2.75%, and markets now see a hold at its January meeting as very likely. If energy prices stay calm, the case for a pause grows; if the Middle East war pushes oil back up, more hikes could return to the conversation.",
+        "meaning": "For households with a variable-rate mortgage, this lowers the near-term risk of another increase, though it does not mean cuts are coming. For savers, slower price growth helps protect the real value of money.",
         "sources": [
-          41,
-          42,
-          44,
-          51
+          30,
+          33,
+          39,
+          49
         ]
       },
       {
-        "title": "Stocks slip on rate and AI worries",
-        "happened": "The S&P/TSX Composite fell 2.6% over five trading days and the S&P 500 fell 3.3%, with banks and AI-linked shares among the biggest drags. Worries included Fed officials projecting more hikes and the cost of financing the AI build-out.",
-        "outlook": "If inflation data keeps cooling, rate worries could ease; if not, choppy trading could continue. Thin holiday trading can also make it harder for markets to find direction.",
-        "meaning": "Even after the drop, the TSX is still up 8.5% this year and the S&P 500 is up 2.0%. Week-to-week swings like this are a normal part of owning stocks.",
+        "title": "Wall Street extends its slide",
+        "happened": "The S&P 500 fell 3.3% over the five trading days to Monday and shed another 1.3% on Tuesday. Worries about higher rates, stubborn U.S. inflation and how the AI build-out will be financed weighed on stocks.",
+        "outlook": "The index has lost nearly 10% since its record close in October. If inflation and rate worries ease, the pressure could lift; if Fed officials follow through on two more hikes next year, the swings may continue.",
+        "meaning": "Even after this drop, the S&P 500 is still up 0.7% for the year, a reminder that a few rough weeks can look different over a longer stretch. People contributing regularly put money in at lower prices during declines like this.",
         "sources": [
-          1,
-          4,
-          5,
-          8,
-          52
+          11,
+          12,
+          15,
+          20,
+          50
         ]
       },
       {
-        "title": "Home sales slow after rate hikes",
-        "happened": "National home sales in November fell to their lowest monthly level in three years after the Bank of Canada's first rate hike, with Toronto sales dropping 9%.",
-        "outlook": "Higher costs on variable-rate mortgages are the main channel weighing on housing. If the Bank pauses in January, that pressure could ease; if more hikes come, activity could stay soft.",
-        "meaning": "For many families, a home is a large share of their wealth, which is one reason a diversified investment portfolio can help balance that housing exposure.",
+        "title": "TSX dips, loonie hits 21-month low",
+        "happened": "The S&P/TSX Composite fell 2.6% over the five trading days to Monday, dragged first by materials and then by energy as oil eased. The Canadian dollar fell 1.1% against the U.S. dollar over the past week, to its lowest level in 21 months.",
+        "outlook": "Lower oil eases inflation pressure but weighs on Canada's energy-heavy index. A weaker loonie also makes imports more expensive, which could keep some prices higher even as gasoline cools.",
+        "meaning": "A weaker Canadian dollar raises the value of unhedged U.S. holdings (those not protected against currency moves) in Canadian-dollar terms, softening part of the stock decline. Retirees drawing income may notice their portfolio's mix shifting as currencies move.",
         "sources": [
-          41,
-          54
+          14,
+          34,
+          47,
+          49,
+          50
         ]
       }
     ],
     "tailwinds": [
       {
         "sector": "bonds",
-        "why": "Cooler inflation and a possible rate pause tend to support bond prices; the benchmark Government of Canada yield fell 18 basis points over the week to 3.59%."
+        "why": "Cooler inflation and nervous investors moving to safety tend to support bond prices; the Government of Canada 10-year yield fell 20 basis points over the past week to 3.55%."
       },
       {
         "sector": "real_estate",
-        "why": "Real estate companies borrow heavily, so falling bond yields tend to ease their financing costs."
+        "why": "Real estate borrows heavily, so falling yields and a likely rate pause tend to ease its costs; U.S. real estate trusts held up better than the broad market on Monday."
       },
       {
         "sector": "consumer_staples",
-        "why": "Easing grocery inflation tends to steady demand and costs for food retailers and producers."
+        "why": "Companies selling everyday goods tend to hold up in slowdowns, and grocery inflation cooled in November."
       }
     ],
     "headwinds": [
       {
-        "sector": "financials",
-        "why": "Banks tend to come under pressure when higher rates raise worries about loan defaults and weaker borrowing demand."
-      },
-      {
         "sector": "information_technology",
-        "why": "Concerns about financing large AI spending tend to weigh on technology companies tied to that build-out."
+        "why": "Worries about AI spending and financing have hit technology hardest, because share prices built on high growth hopes are sensitive to doubts."
       },
       {
-        "sector": "industrials",
-        "why": "Airlines still face high jet fuel costs, which tend to squeeze their margins."
+        "sector": "energy",
+        "why": "Lower oil prices tend to cut energy producers' revenue, and energy is a large part of Canada's index."
+      },
+      {
+        "sector": "materials",
+        "why": "Mining and materials companies tend to come under pressure when investors worry about slower growth; they were the main drag on Canada's market on Monday."
       }
     ],
     "longTerm": [
-      "If inflation keeps settling near the Bank of Canada's target, it could ease pressure on borrowers and support the case for a balanced mix of stocks and bonds.",
-      "This week showed stocks and bonds often move differently: as stocks fell and investors sought safety, the U.S. 10-year Treasury yield fell 13 basis points.",
-      "The Canadian dollar fell 1.3% against the U.S. dollar over the week, raising the Canadian-dollar value of U.S. holdings, one reason spreading investments across countries can smooth results."
+      "Stocks fell while bond prices rose this week, showing why many long-term plans mix asset types that often move differently.",
+      "Inflation and rate news can swing sharply from month to month; a plan built for five years or more is designed to ride through those turns.",
+      "When one theme like AI drives much of the market, a broad mix across sectors and countries can limit the damage if that theme stumbles."
     ],
     "positives": [
-      "Canada's inflation has fallen sharply and core gauges are at or below target, suggesting fuel costs have not spread through the wider economy so far.",
-      "Over long periods, company earnings growth, not weekly headlines, has been the main driver of stock returns.",
-      "Diversifying across regions and asset types means a slump in one area, such as AI-linked shares, does not decide a whole portfolio's result.",
-      "Regular contributions made during market dips acquire more units for the same amount of money."
+      "Canadian inflation cooled more than economists expected, easing pressure on household budgets and borrowing costs.",
+      "Economists see no evidence so far that the earlier jump in energy prices is spreading to other costs.",
+      "Despite recent declines, the S&P/TSX Composite is still up 8.5% so far this year.",
+      "Over long periods, markets have come back from many pullbacks, and staying invested has let long-term investors share in that growth."
     ],
     "risks": [
-      "Businesses still face high input costs, which economists say could eventually pass through to consumer prices and revive talk of rate hikes.",
-      "Worries about financing the AI build-out could weigh further on technology shares, which make up a large part of U.S. indices.",
-      "Oil is still up 34.2% this year at US$77.07, and a renewed jump in fuel prices could reverse the drop in inflation.",
-      "The Hang Seng is down 13.7% this year, a reminder that a single region's market can lag for a long time."
+      "The Middle East war keeps oil prices uncertain; a new jump in energy costs could undo November's inflation relief.",
+      "U.S. inflation was 3.7% in November and Fed officials project two more rate increases next year, which could keep pressure on stocks and the loonie.",
+      "Worries about financing the AI build-out are growing, and Bank of Canada Governor Tiff Macklem warned that the investment bonanza creates pockets of financial risk.",
+      "Cost pressures remain, such as airfares still far above last year, so economists say further Bank of Canada hikes will stay in the conversation in the new year."
     ],
     "habits": [
-      "Many long-term investors keep regular contributions going through volatile weeks rather than pausing them.",
-      "Many review their target mix of stocks and bonds after big market moves and rebalance when it drifts.",
-      "Households with variable-rate debt often keep emergency cash separate so rate changes do not force them to dip into investments."
+      "After a big move in one sector, such as this year's swings in technology, many investors rebalance back to their target mix.",
+      "Many keep up regular contributions through declines rather than trying to time the market.",
+      "Many keep emergency cash separate from investments and review their plan with an advisor when their life changes, not when headlines change."
     ],
     "watch": [
-      "Thursday: the European Central Bank and Bank of England announce decisions; both are expected to raise rates, though the Bank of England is seen as a closer call.",
-      "Friday: the Bank of Japan decides, with a hike expected, which could affect global bond yields and currencies.",
-      "Next Wednesday: Canada's GDP by industry for October and U.S. third-quarter GDP show how economies are coping with higher rates."
+      "Thursday: the European Central Bank is widely expected to raise its deposit rate by 25 basis points to 2.75%, and the Bank of England also decides, showing how far rate hikes are spreading abroad.",
+      "Friday: Statistics Canada's October retail trade shows how much Canadian households are spending as rates have risen.",
+      "Wednesday of next week: October gross domestic product by industry gives a fresh read on Canada's economic growth."
     ]
   },
   "zh": {
-    "headline": "加拿大通脹降溫多於預期，加息壓力稍減，但股市一週表現疲弱",
-    "intro": "加拿大通脹放緩，令加拿大央行一月暫停加息的機會上升。與此同時，加息及人工智能開支憂慮拖累股市，借貸成本上升亦壓抑樓市成交。",
+    "headline": "加國通脹大幅回落，減輕加息壓力，但股市受息口及人工智能憂慮拖累",
+    "intro": "加拿大通脹降幅超出預期，令加拿大央行暫停加息的機會增加。與此同時，美加股市因憂慮息口上升及人工智能熱潮的成本而下跌。",
     "events": [
       {
-        "title": "加拿大通脹降至2.4%",
-        "happened": "十一月消費物價按年上升2.4%，低於十月的3.1%，主要因汽油價格下跌。加拿大央行最重視的兩項核心通脹指標（剔除波動較大的價格）均處於或低於目標。",
-        "outlook": "政策利率現為2.75%，市場認為央行一月會議暫停加息的機會甚高。若企業成本持續推高物價，進一步加息仍可能被討論。",
-        "meaning": "持有浮息按揭或信貸額度的家庭直接感受到近期加息，暫停加息可減輕壓力。對儲蓄者及退休人士而言，通脹放緩意味現金及收入的購買力維持較久。",
+        "title": "加拿大通脹回落至2.4%",
+        "happened": "加拿大統計局公布，十一月消費物價按年上升2.4%，低於十月的3.1%，主要因汽油價格下跌。剔除汽油後，物價上升2.0%。",
+        "outlook": "加拿大央行已把政策利率上調至2.75%，市場現時認為央行一月會議維持利率不變的機會很大。若能源價格保持平穩，暫停加息的理據會更充分；若中東戰事令油價回升，進一步加息可能再受討論。",
+        "meaning": "對於持有浮息按揭的家庭，這降低了短期內再加息的風險，但不代表即將減息。對儲蓄者而言，物價升幅放緩有助保持金錢的實際購買力。",
         "sources": [
-          41,
-          42,
-          44,
-          51
+          30,
+          33,
+          39,
+          49
         ]
       },
       {
-        "title": "股市受息口及人工智能憂慮拖累",
-        "happened": "多倫多綜合指數五個交易日下跌2.6%，標普500指數下跌3.3%，銀行股及人工智能相關股份拖累最大。市場憂慮聯儲局官員預計再加息，以及人工智能建設的融資成本。",
-        "outlook": "若通脹數據持續降溫，息口憂慮或會緩和；若否，市況可能繼續反覆。假期前交投淡靜，亦令市場較難找到方向。",
-        "meaning": "即使近期回落，多倫多綜合指數今年仍上升8.5%，標普500指數則上升2.0%。這類按週波動是持有股票的正常部分。",
+        "title": "華爾街股市連日下跌",
+        "happened": "標普500指數截至周一的五個交易日下跌3.3%，周二再跌1.3%。市場憂慮息口上升、美國通脹頑固，以及人工智能建設的融資問題。",
+        "outlook": "該指數自十月創下收市紀錄以來已下跌近10%。若通脹及息口憂慮緩和，壓力或會減輕；若聯儲局官員明年真的再加息兩次，波動或會持續。",
+        "meaning": "即使經歷這輪下跌，標普500指數今年仍上升0.7%，提醒投資者數星期的波動放在較長時間來看可能很不一樣。定期供款的人在這類跌市中會以較低價格投入資金。",
         "sources": [
-          1,
-          4,
-          5,
-          8,
-          52
+          11,
+          12,
+          15,
+          20,
+          50
         ]
       },
       {
-        "title": "加息後樓市成交放緩",
-        "happened": "加拿大央行首次加息後，十一月全國房屋銷售跌至三年來最低的單月水平，多倫多銷售下跌9%。",
-        "outlook": "浮息按揭成本上升是壓抑樓市的主要渠道。若央行一月暫停加息，壓力或會緩和；若繼續加息，成交可能持續疲弱。",
-        "meaning": "對不少家庭而言，自住物業佔財富一大部分，這也是分散投資組合有助平衡房地產風險的原因之一。",
+        "title": "多倫多股市下滑，加元跌至21個月低位",
+        "happened": "多倫多綜合指數截至周一的五個交易日下跌2.6%，先受原材料股拖累，其後油價回軟令能源股受壓。加元過去一周兌美元下跌1.1%，跌至21個月以來最低。",
+        "outlook": "油價回落有助紓緩通脹壓力，但會拖累以能源股為主的加拿大股市。加元偏弱亦令進口貨品更貴，即使汽油價格回落，部分物價仍可能偏高。",
+        "meaning": "加元轉弱會提高未對沖（即沒有防範匯率變動）美國資產以加元計的價值，可抵銷部分股市跌幅。從投資提取收入的退休人士，或會發覺組合比例隨匯率變動而改變。",
         "sources": [
-          41,
-          54
+          14,
+          34,
+          47,
+          49,
+          50
         ]
       }
     ],
     "tailwinds": [
       {
         "sector": "bonds",
-        "why": "通脹降溫及可能暫停加息通常有利債券價格；加拿大基準政府債息一週下跌18個基點至3.59%。"
+        "why": "通脹降溫加上投資者避險，往往支持債券價格；加拿大政府10年期債息過去一周下跌20個基點至3.55%。"
       },
       {
         "sector": "real_estate",
-        "why": "房地產公司借貸較多，債息回落通常可減輕其融資成本。"
+        "why": "房地產業借貸較多，債息回落及加息可能暫停，往往減輕其融資成本；周一美國房地產投資信託的表現較大市穩健。"
       },
       {
         "sector": "consumer_staples",
-        "why": "食品通脹放緩，通常有助穩定食品零售商及生產商的需求與成本。"
+        "why": "日用品公司在經濟放緩時往往較能抵禦，而十一月食品雜貨通脹亦見降溫。"
       }
     ],
     "headwinds": [
       {
-        "sector": "financials",
-        "why": "當加息引發對貸款違約及借貸需求轉弱的憂慮時，銀行股通常受壓。"
-      },
-      {
         "sector": "information_technology",
-        "why": "對大型人工智能投資融資的憂慮，通常會拖累與該建設相關的科技公司。"
+        "why": "市場憂慮人工智能的開支及融資，科技股首當其衝，因為股價建基於高增長期望，對疑慮特別敏感。"
       },
       {
-        "sector": "industrials",
-        "why": "航空公司仍面對高昂的航空燃油成本，通常會壓縮其利潤。"
+        "sector": "energy",
+        "why": "油價下跌往往削弱能源生產商的收入，而能源股在加拿大股市佔比甚重。"
+      },
+      {
+        "sector": "materials",
+        "why": "投資者憂慮經濟放緩時，礦業及原材料公司往往受壓；周一這類股份是加拿大股市的主要拖累。"
       }
     ],
     "longTerm": [
-      "若通脹持續回落至加拿大央行目標附近，可減輕借款人壓力，並支持股債平衡配置的理據。",
-      "本週顯示股債走勢常有分別：股市下跌、投資者尋求避險之際，美國10年期國債債息下跌13個基點。",
-      "加元兌美元一週下跌1.3%，令美國資產以加元計的價值上升，這是跨國分散投資有助平穩回報的原因之一。"
+      "本周股市下跌而債券價格上升，說明為何不少長線計劃會配置走勢往往不同的資產。",
+      "通脹及息口消息每月可大幅變化；為期五年或以上的計劃，本身就是為應付這些轉折而設。",
+      "當人工智能這類單一主題主導大市，分散於不同行業及地區的組合，可在該主題受挫時減低損失。"
     ],
     "positives": [
-      "加拿大通脹大幅回落，核心指標處於或低於目標，顯示燃料成本至今未有擴散至整體經濟。",
-      "長遠而言，推動股票回報的主要是企業盈利增長，而非每週新聞。",
-      "分散投資於不同地區及資產，意味人工智能相關股份等單一領域的下跌，不會決定整個組合的表現。",
-      "在市場下跌時持續定期供款，同一金額可取得更多單位。"
+      "加拿大通脹降溫幅度超出經濟師預期，紓緩家庭開支及借貸成本的壓力。",
+      "經濟師認為，暫時未見早前能源價格急升蔓延至其他成本的跡象。",
+      "儘管近期下跌，多倫多綜合指數今年至今仍上升8.5%。",
+      "長遠而言，市場曾多次從調整中回升，繼續投資讓長線投資者得以分享增長。"
     ],
     "risks": [
-      "企業仍面對高昂投入成本，經濟學家指最終可能轉嫁至消費物價，令加息討論再起。",
-      "對人工智能建設融資的憂慮可能進一步拖累科技股，而科技股佔美國指數比重甚大。",
-      "油價今年仍上升34.2%，報77.07美元，若燃料價格再度急升，通脹回落可能逆轉。",
-      "恒生指數今年下跌13.7%，反映單一地區市場可以長時間落後。"
+      "中東戰事令油價充滿不確定性；能源成本若再急升，可能抵銷十一月通脹回落的效果。",
+      "美國十一月通脹為3.7%，聯儲局官員預計明年再加息兩次，或令股市及加元繼續受壓。",
+      "市場對人工智能建設融資的憂慮升溫，加拿大央行行長麥克勒姆亦警告，投資熱潮製造了局部金融風險。",
+      "成本壓力仍在，例如機票價格仍遠高於去年，經濟師表示明年加拿大央行會否再加息仍會受討論。"
     ],
     "habits": [
-      "不少長線投資者在市況波動的星期仍維持定期供款，而非暫停。",
-      "許多投資者在市場大幅波動後檢視股債目標比例，偏離時重新平衡。",
-      "持有浮息債務的家庭往往把應急現金分開存放，以免息口變動迫使他們動用投資。"
+      "某一行業大幅波動後，例如今年科技股的起落，不少投資者會把組合重新平衡至目標比例。",
+      "不少人在跌市中繼續定期供款，而非嘗試捕捉市場時機。",
+      "不少人把應急現金與投資分開，並在人生出現變化時，而非因新聞頭條，與理財顧問檢討計劃。"
     ],
     "watch": [
-      "星期四：歐洲央行及英倫銀行公佈議息結果，預料兩者均會加息，但英倫銀行的決定被視為較難預測。",
-      "星期五：日本央行議息，市場預期加息，可能影響全球債息及匯率。",
-      "下星期三：加拿大十月分行業本地生產總值及美國第三季本地生產總值公佈，反映經濟如何應對較高息口。"
+      "周四：市場普遍預期歐洲央行把存款利率上調25個基點至2.75%，英倫銀行亦會公布議息結果，反映海外加息潮的廣度。",
+      "周五：加拿大統計局公布十月零售數據，顯示在息口上升下加拿大家庭的消費情況。",
+      "下周三：十月按行業劃分的本地生產總值，提供加拿大經濟增長的最新情況。"
     ]
   },
   "sources": [
     {
-      "id": 1,
+      "id": 11,
       "title": "Stock market news for Dec. 14, 2026",
       "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html",
-      "published": "0 days ago"
+      "published": "1 days ago"
     },
     {
-      "id": 4,
+      "id": 12,
       "title": "S&P 500 drops 1.2% after an early gain for U.S. stocks quickly ...",
       "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/",
-      "published": "0 days ago"
+      "published": "1 days ago"
     },
     {
-      "id": 5,
-      "title": "Markets today: U.S. stocks sink after early gains evaporate",
-      "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/",
-      "published": "0 days ago"
+      "id": 14,
+      "title": "S&P/TSX composite down more than 300 points, U.S. markets also ...",
+      "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/sptsx-composite-down-nearly-100-points-us-stock-markets-trade-higher/",
+      "published": "1 days ago"
     },
     {
-      "id": 8,
-      "title": "Stock market today: Live updates",
+      "id": 15,
+      "title": "Markets News, Dec. 14, 2026: Major Indexes Tumble to Start Week ...",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dow-p-133813134.html",
+      "published": "1 days ago"
+    },
+    {
+      "id": 20,
+      "title": "Dow tumbles nearly 800 points and wipes out 2026 gains as Nvidia ...",
       "url": "https://www.cnbc.com/2026/12/14/stock-market-today-live-updates.html",
       "published": "0 days ago"
     },
     {
-      "id": 41,
-      "title": "Bank of Canada has clear signal to pause rate hikes as inflation ...",
-      "url": "https://www.cbc.ca/news/business/cpi-inflation-november-9.7460429",
-      "published": "0 days ago"
-    },
-    {
-      "id": 42,
-      "title": "Canada CPI: Bank of Canada may hold key rate after inflation report",
-      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/14/inflation-falls-sharply-to-24-in-november-thanks-to-lower-gas-prices/",
-      "published": "0 days ago"
-    },
-    {
-      "id": 44,
+      "id": 30,
       "title": "The Daily — Consumer Price Index, November 2026",
       "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm",
+      "published": "1 days ago"
+    },
+    {
+      "id": 33,
+      "title": "Canada CPI: Bank of Canada may hold key rate after inflation report",
+      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/14/inflation-falls-sharply-to-24-in-november-thanks-to-lower-gas-prices/",
+      "published": "1 days ago"
+    },
+    {
+      "id": 34,
+      "title": "Canada Inflation Slows to 2.4% in November as Gasoline Prices Drop ...",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-14/canada-inflation-decelerates-to-2-4-as-gasoline-prices-fall",
+      "published": "1 days ago"
+    },
+    {
+      "id": 39,
+      "title": "Consumer Price Index, November 2026",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.pdf",
+      "published": null
+    },
+    {
+      "id": 47,
+      "title": "S&P/TSX composite down nearly 100 points as oil moves lower, U.S. ...",
+      "url": "https://www.ctvnews.ca/business/article/sptsx-composite-down-nearly-100-points-as-oil-moves-lower-us-stocks-mixed/",
       "published": "0 days ago"
     },
     {
-      "id": 51,
+      "id": 49,
       "title": "Bank of Canada: exchange rate, bond yield and policy rate",
       "url": "https://www.bankofcanada.ca/rates/",
       "published": null
     },
     {
-      "id": 52,
+      "id": 50,
       "title": "Market data: closing levels and changes (Yahoo Finance)",
       "url": "https://finance.yahoo.com/markets/world-indices/",
       "published": null
-    },
-    {
-      "id": 54,
-      "title": "National home sales fell 4.4 per cent in November after first Bank of Canada rate hike",
-      "url": "https://www.theglobeandmail.com/business/article-national-home-sales-fall-november-bank-of-canada-rate-hike/",
-      "published": "2026-12-15"
     }
   ],
   "usage": {
-    "inputTokens": 121680,
-    "outputTokens": 26044,
+    "inputTokens": 114818,
+    "outputTokens": 23794,
     "searches": 5,
-    "estimatedUsd": 0.76
+    "estimatedUsd": 0.677
   },
   "research": {
     "from": "2026-12-13",

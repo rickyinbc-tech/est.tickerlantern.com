@@ -1,295 +1,301 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T21:19:00Z",
-  "asOf": "2026-12-16",
+  "generatedAt": "2026-12-17T18:00:34Z",
+  "asOf": "2026-12-17",
   "model": "claude-opus-5-5",
   "researchModel": "claude-sonnet-5-5",
   "en": {
-    "headline": "Canadian inflation cools, easing rate pressure even as markets stay choppy",
-    "intro": "Cooler Canadian inflation has eased pressure on the Bank of Canada, while falling oil prices and worries about US interest rates kept stock markets swinging. Here is how the pieces fit together for long-term investors.",
+    "headline": "Central banks are still fighting energy-driven inflation, so rate relief looks distant even as oil cools",
+    "intro": "The ECB raised rates and the Bank of England held, while easing oil and Canadian producer prices offered some relief. Stocks rebounded, but the worries behind the recent selloff have not gone away.",
     "events": [
       {
-        "title": "Inflation cools and the Bank of Canada signals patience",
-        "happened": "Statistics Canada said consumer prices rose 2.4% from a year earlier in November, down from 3.1% in October. On Tuesday in Vancouver, Governor Macklem said falling gas prices remove some inflation risk, but he is still watching a build-up of business costs.",
-        "outlook": "The policy rate is 2.75%, and markets see a pause as likely. Government of Canada 10-year bond yields fell 15 basis points over the week, and if business costs pass through to shoppers, later hikes remain possible.",
-        "meaning": "For households with a variable-rate mortgage or line of credit, a pause would keep payments steady after two back-to-back hikes. For long-term investors, one cooler month matters less than whether the trend holds.",
+        "title": "ECB raises rates again",
+        "happened": "The European Central Bank raised its key rate to 2.75% from 2.5%, its third hike this year, saying the energy shock has proved more persistent than expected. It also raised its inflation forecast for next year to 3.1%.",
+        "outlook": "If energy prices keep easing, this could be the last hike of the cycle, as one economist at a large European bank expects. If eurozone inflation stays near November's 3.7%, further hikes remain possible.",
+        "meaning": "The ECB's rate flows through to deposits, loans, mortgages and government bonds. Savers can earn more on deposits and bonds, while borrowers keep facing higher costs.",
         "sources": [
-          21,
-          23,
-          29,
-          51,
-          52
+          1,
+          3,
+          5,
+          6
         ]
       },
       {
-        "title": "Wall Street bounces after a rough week",
-        "happened": "US stocks rose on Wednesday, led by chip makers, after a steep oil-driven drop on Tuesday. The S&P 500 gained 1.17% on the day but is still down 3.9% over five trading days.",
-        "outlook": "Reports that the US may export more chips to China and a large Micron deal with Apple helped, but higher borrowing costs and a stronger US dollar still weigh on AI-related stocks. If US rates keep climbing, rallies may stay choppy; if conditions ease, sentiment could steady.",
-        "meaning": "One strong day after a slide is not a trend, and this week has already seen rallies fade. People contributing regularly add money at a range of prices, which smooths out swings like these.",
+        "title": "Bank of England surprises with a hold",
+        "happened": "The Bank of England kept its rate at 4% in a close vote, surprising investors who had put roughly an 80% chance on a hike. UK inflation was 3.6% in November, unchanged from October.",
+        "outlook": "The Bank said another increase as soon as February is possible. If inflation stays stuck, a hike could return; if lower fuel costs keep feeding through, rates may stay on hold longer.",
+        "meaning": "The split vote shows central banks weighing falling energy prices against sticky inflation. Surprises like this can jolt bond and currency markets briefly, but a long-term plan does not hinge on one meeting.",
         "sources": [
-          11,
+          12,
           13,
-          15,
-          16,
-          53
+          14
         ]
       },
       {
-        "title": "Oil slides, pulling the TSX and the loonie lower",
-        "happened": "Lower oil prices on hopes of de-escalation in the Iran conflict pulled energy stocks down, and the S&P/TSX Composite fell 4.0% over five trading days. The Canadian dollar slipped 1.1% against the US dollar over the week.",
-        "outlook": "Oil is down 3.9% over five days but still up 37.3% this year, so recent declines follow a large rise. If oil keeps sliding, energy-heavy Canadian stocks may stay under pressure, while a weaker loonie raises import costs.",
-        "meaning": "The TSX is still up 8.0% for the year, so a weekly drop sits inside a longer picture. Investors who hold both Canadian and global assets have seen oil and currency moves partly offset each other.",
+        "title": "Chip stocks lead a Wall Street rebound",
+        "happened": "Chip stocks led a second day of gains, leaving the S&P 500 up 1.8% over five trading days and up 4.8% so far this year. One strategist called the bounce more technical than news-driven.",
+        "outlook": "The index is still 8% below its record close, with worries about higher rates, the AI setback, chip exports to China and cyberattacks unresolved. Large swings either way could continue while those questions stay open.",
+        "meaning": "Fast drops and rebounds show how much recent returns depend on a few AI and chip stocks. People contributing regularly add money at many different prices, which softens the effect of swings like these.",
         "sources": [
-          29,
-          47,
-          49,
-          52,
+          20,
+          21,
+          51
+        ]
+      },
+      {
+        "title": "Canadian producer prices ease as oil cools",
+        "happened": "Statistics Canada said its Industrial Product Price Index, which tracks prices factories receive, fell 2.9% in November from October but was 8.6% higher than a year earlier. Oil has eased as Persian Gulf shipments resumed.",
+        "outlook": "If cost pressures keep easing, inflation could cool in the months ahead, though prices well above a year ago may keep central banks cautious. Oil is down 1.6% over five trading days but up 40.3% so far this year.",
+        "meaning": "Cheaper oil helps households and fuel-heavy businesses but weighs on Canada's energy-heavy market and the loonie. Retirees drawing income may see energy-linked holdings swing with oil prices.",
+        "sources": [
+          1,
+          51,
           53
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "bonds",
-        "why": "When inflation cools and yields fall, the prices of existing bonds tend to rise."
+        "sector": "industrials",
+        "why": "Lower fuel costs tend to ease pressure on airlines and transport companies, for which fuel is a major expense."
       },
       {
-        "sector": "real_estate",
-        "why": "A pause in rate hikes tends to ease pressure on property owners, who rely heavily on borrowing."
+        "sector": "consumer_staples",
+        "why": "Falling input and raw material prices can help food and household-goods makers protect their margins."
       },
       {
-        "sector": "utilities",
-        "why": "Utilities borrow heavily and pay steady dividends, so lower bond yields tend to make them relatively more appealing."
+        "sector": "information_technology",
+        "why": "A rebound in chip stocks tends to lift technology, which makes up a large share of U.S. indices."
       }
     ],
     "headwinds": [
       {
         "sector": "energy",
-        "why": "Energy producers' revenue moves with oil prices, so falling crude tends to weigh on their earnings."
+        "why": "Lower oil prices reduce the revenue oil and gas producers earn on each barrel."
       },
       {
-        "sector": "materials",
-        "why": "Gold and metals producers tend to feel a drop in gold prices directly in their earnings."
+        "sector": "real_estate",
+        "why": "Higher rates raise financing costs for property owners, who borrow heavily."
       },
       {
-        "sector": "information_technology",
-        "why": "Higher US borrowing costs make it harder to fund AI data centres, which tends to pressure chip and tech companies."
+        "sector": "utilities",
+        "why": "Utilities borrow heavily, and their steady dividends face more competition when bond yields rise."
       }
     ],
     "longTerm": [
-      "Central banks in Canada and the US are moving in different directions: Canada may pause while Fed officials expect more hikes, a gap that can shape currencies and bond yields over years, not weeks.",
-      "Canada's stock market leans heavily on energy and materials, so a mix spread across regions and asset types can reduce dependence on oil and gold prices.",
-      "Slowing population growth in Canada could gradually affect housing and consumer demand, a slow-moving trend that matters more to a long-term plan than daily moves."
+      "Major central banks are still raising rates or leaning that way, so a plan built to cope with a range of rate paths is sturdier than one counting on quick cuts.",
+      "Canada's TSX is up 9.0% this year while the Hang Seng is down 14.3%, a reminder that regions take turns leading and why diversification matters.",
+      "Moves of several percent in a few days are common and tend to matter little over a horizon of five years or more."
     ],
     "positives": [
-      "Inflation in Canada is moving closer to the central bank's target, which reduces pressure for further rate increases.",
-      "This week, falling yields lifted bond prices while stocks fell, showing how holding different assets can cushion a portfolio.",
-      "Canadian manufacturing sales rose 2.0% in October, a sign that parts of the economy kept growing.",
-      "Over long periods, markets have recovered from many sharp pullbacks, and staying invested has let investors share in that growth."
+      "Oil prices have retreated as Persian Gulf shipments resumed, which improves the inflation outlook.",
+      "Canadian producer prices fell over the month, an early sign that cost pressures are easing.",
+      "Higher interest rates mean savers and bond holders earn more income than in the low-rate years.",
+      "Spreading money across regions, sectors and asset types has long helped investors ride out setbacks in any single theme."
     ],
     "risks": [
-      "Fed officials expect more rate increases next year, and higher US borrowing costs could keep pressure on stocks and the Canadian dollar.",
-      "Business costs showing up in producer and import prices could still reach shoppers, which could push the Bank of Canada to raise rates again.",
-      "Worries are high that the AI boom could slow because of high interest rates and more government regulation, hitting the tech stocks that lead US indices.",
-      "Wholesale sales fell 0.8% in October, and with population growth slowing, the Canadian economy is sending mixed signals."
+      "The energy shock has lasted longer than expected, and the Federal Reserve has signalled the potential for two more increases next year.",
+      "Shares of the biggest U.S. banks have fallen sharply from recent highs amid AI and cybersecurity concerns.",
+      "The stock rebound may be technical, while uncertainty over U.S. chip exports to China remains.",
+      "The loonie fell 1.3% against the U.S. dollar over the past week, and high fuel costs are straining companies such as Air Transat."
     ],
     "habits": [
-      "After a sharp week for energy and tech shares, many investors check whether their mix has drifted from its target and rebalance on a set schedule.",
-      "Many people keep regular contributions going through volatile periods rather than trying to time the market.",
-      "Many households with variable-rate debt keep emergency cash separate from investments, so they are not forced to draw on investments at a bad time."
+      "After a big move in one sector, many investors rebalance back to their target mix rather than letting one theme grow too large.",
+      "Many long-term investors keep up regular contributions through ups and downs instead of trying to time rebounds.",
+      "Households with a variable-rate mortgage often keep emergency cash separate and review their plan with an advisor when their life changes, not when headlines do."
     ],
     "watch": [
-      "Thursday: Micron reports earnings after the US market close, seen as the next big test for AI-related stocks.",
-      "Friday: the Bank of Japan's rate decision; a hike could shift global bond yields and currencies.",
-      "Next Wednesday: Statistics Canada's October GDP and the US third-quarter GDP estimate, showing how both economies held up as rates rose."
+      "Friday: the Bank of Japan is expected to raise its target rate by 25 basis points to 1.50%, with Japanese consumer price data due hours earlier.",
+      "Wednesday next week: Statistics Canada releases GDP by industry and payroll employment for October, a read on how Canada's economy is holding up.",
+      "Wednesday next week: U.S. PCE inflation data for November and the third estimate of third-quarter GDP, which shape the Federal Reserve's next steps."
     ]
   },
   "zh": {
-    "headline": "加拿大通脹降溫紓緩加息壓力，但市場仍然波動",
-    "intro": "加拿大通脹降溫，減輕加拿大央行的壓力；同時油價下跌及對美國息口的憂慮，令股市持續反覆。以下為長線投資者整理各項消息之間的關係。",
+    "headline": "能源推高通脹，各大央行仍未放鬆，即使油價回落，減息看來尚遠",
+    "intro": "歐洲央行加息，英倫銀行則按兵不動，而油價及加拿大生產者價格回落帶來一些紓緩。股市反彈，但早前拋售背後的憂慮仍未消除。",
     "events": [
       {
-        "title": "通脹降溫，加拿大央行表明耐心觀望",
-        "happened": "加拿大統計局表示，十一月消費物價按年上升2.4%，低於十月的3.1%。央行行長麥克勒姆周二在溫哥華表示，汽油價格回落消除部分通脹風險，但他仍留意企業成本的累積。",
-        "outlook": "加拿大央行政策利率為2.75%，市場認為暫停加息的機會較大。加拿大政府10年期債息一周下跌15個基點；若企業成本轉嫁給消費者，日後再加息仍有可能。",
-        "meaning": "對於有浮息按揭或信貸額的家庭，暫停加息可令還款在連續兩次加息後維持穩定。長線投資者較關注通脹是否持續回落，而非單一個月的數據。",
+        "title": "歐洲央行再加息",
+        "happened": "歐洲央行將主要利率由2.5%上調至2.75%，為今年第三次加息，並指能源衝擊比預期更持久。該行亦將明年通脹預測上調至3.1%。",
+        "outlook": "若能源價格繼續回落，這次或是今輪最後一次加息，正如一家歐洲大型銀行的經濟師所預期。若歐元區通脹維持在11月的3.7%左右，仍有可能再加息。",
+        "meaning": "歐洲央行利率會影響存款、貸款、按揭及政府債券。儲蓄者可從存款及債券賺取較多收益，借款人則繼續面對較高成本。",
         "sources": [
-          21,
-          23,
-          29,
-          51,
-          52
+          1,
+          3,
+          5,
+          6
         ]
       },
       {
-        "title": "美股經歷艱難一周後反彈",
-        "happened": "美股周三在晶片股帶動下上升，此前周二因油價下跌而急挫。標普500指數當日上升1.17%，但五個交易日計仍下跌3.9%。",
-        "outlook": "有報道指美國願意向中國出口更多晶片，加上美光與蘋果簽訂大額合約，帶動股市；但借貸成本上升及美元走強仍壓制人工智能相關股份。若美國息口繼續上升，反彈或持續反覆；若金融環境放鬆，市場情緒或會回穩。",
-        "meaning": "一日急升不等於趨勢，本周已有反彈未能持續。定期供款的人會在不同價位投入資金，有助平滑這類波動。",
+        "title": "英倫銀行意外維持利率不變",
+        "happened": "英倫銀行以接近的票數維持利率於4%，令原本估計加息機會約80%的投資者感到意外。英國11月通脹為3.6%，與10月持平。",
+        "outlook": "該行表示最快2月或再加息。若通脹居高不下，加息可能重臨；若燃料成本下降持續反映，利率或維持不變更久。",
+        "meaning": "票數分歧顯示央行正在權衡能源價格下跌與頑固通脹。這類意外或會短暫衝擊債市及匯市，但長線計劃不取決於單次議息。",
         "sources": [
-          11,
+          12,
           13,
-          15,
-          16,
-          53
+          14
         ]
       },
       {
-        "title": "油價下滑，拖累加股及加元",
-        "happened": "市場憧憬伊朗衝突降溫，油價下跌拖累能源股，多倫多綜合指數五個交易日下跌4.0%。加元兌美元一周下跌1.1%。",
-        "outlook": "油價五日計下跌3.9%，但年初至今仍上升37.3%，近期回落是在大幅上升之後出現。若油價繼續下滑，以能源為主的加拿大股市或持續受壓，而加元疲弱亦會推高進口成本。",
-        "meaning": "多倫多綜合指數年初至今仍上升8.0%，一周的跌幅只是較長走勢中的一段。同時持有加拿大及環球資產的投資者，會見到油價與匯率的變動部分互相抵銷。",
+        "title": "晶片股帶動華爾街反彈",
+        "happened": "晶片股帶動美股連續第二日上升，標普500指數五個交易日累升1.8%，年初至今升4.8%。有策略師認為反彈主要源於技術因素，而非實質消息。",
+        "outlook": "指數仍較紀錄收市位低8%，加息、人工智能受挫、對華晶片出口及網絡攻擊等憂慮仍未解決。在這些問題明朗前，市場或繼續大幅上落。",
+        "meaning": "急跌急升顯示近期回報相當依賴少數人工智能及晶片股。定期供款的人在不同價位投入資金，有助減輕這類波動的影響。",
         "sources": [
-          29,
-          47,
-          49,
-          52,
+          20,
+          21,
+          51
+        ]
+      },
+      {
+        "title": "油價回落，加拿大生產者價格放緩",
+        "happened": "加拿大統計局表示，追蹤工廠出廠價格的工業產品價格指數11月按月跌2.9%，但按年仍升8.6%。波斯灣石油運輸恢復，油價回落。",
+        "outlook": "若成本壓力持續放緩，未來數月通脹或會降溫，但價格仍遠高於一年前，央行或保持審慎。油價五個交易日累跌1.6%，但年初至今仍升40.3%。",
+        "meaning": "油價下跌有助家庭及燃料成本高的企業，但會拖累以能源為主的加拿大股市及加元。依靠投資收入的退休人士或會見到能源相關持倉隨油價波動。",
+        "sources": [
+          1,
+          51,
           53
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "bonds",
-        "why": "通脹降溫、債息回落時，現有債券的價格往往會上升。"
+        "sector": "industrials",
+        "why": "燃料是航空及運輸公司的主要開支，燃料成本下降往往紓緩其壓力。"
       },
       {
-        "sector": "real_estate",
-        "why": "暫停加息往往能紓緩高度依賴借貸的物業持有人所承受的壓力。"
+        "sector": "consumer_staples",
+        "why": "原材料及投入成本下跌，有助食品及日用品生產商維持利潤率。"
       },
       {
-        "sector": "utilities",
-        "why": "公用事業借貸較多並派發穩定股息，債息下跌時往往相對更具吸引力。"
+        "sector": "information_technology",
+        "why": "晶片股反彈往往帶動科技股，而科技股在美國指數中佔比甚高。"
       }
     ],
     "headwinds": [
       {
         "sector": "energy",
-        "why": "能源生產商的收入隨油價變動，原油價格下跌往往會拖累其盈利。"
+        "why": "油價下跌會減少石油及天然氣生產商每桶的收入。"
       },
       {
-        "sector": "materials",
-        "why": "金價下跌往往直接影響黃金及金屬生產商的盈利。"
+        "sector": "real_estate",
+        "why": "加息會推高大量借貸的物業業主的融資成本。"
       },
       {
-        "sector": "information_technology",
-        "why": "美國借貸成本上升令興建人工智能數據中心的融資更困難，往往會壓制晶片及科技公司。"
+        "sector": "utilities",
+        "why": "公用事業借貸較多，債息上升時其穩定股息的吸引力面對更大競爭。"
       }
     ],
     "longTerm": [
-      "加拿大與美國央行走向不同：加拿大或暫停加息，而聯儲局官員預期會再加息，這類分歧可在數年而非數周內影響匯率及債息。",
-      "加拿大股市高度集中於能源及原材料，跨地區及資產類別的分散組合，可減少對油價及金價的依賴。",
-      "加拿大人口增長持續放緩，或會逐步影響房屋及消費需求，這類緩慢趨勢對長線計劃的影響比每日波動更大。"
+      "各大央行仍在加息或傾向加息，能應對不同息口走勢的計劃，比寄望迅速減息的計劃更穩健。",
+      "多倫多綜合指數今年升9.0%，恒生指數則跌14.3%，提醒投資者各地市場輪流領先，分散投資因此重要。",
+      "數日內幾個百分點的波動相當常見，對五年或以上的投資期影響往往不大。"
     ],
     "positives": [
-      "加拿大通脹正逐步接近央行目標，減輕進一步加息的壓力。",
-      "本周股市下跌之際，債息回落推高債券價格，顯示持有不同資產有助緩衝組合波動。",
-      "加拿大十月製造業銷售上升2.0%，顯示部分經濟環節仍在增長。",
-      "長期而言，市場曾多次從急跌中回升，繼續投資的人得以分享這些增長。"
+      "波斯灣石油運輸恢復，油價回落，改善通脹前景。",
+      "加拿大生產者價格按月下跌，是成本壓力放緩的初步跡象。",
+      "利率較高，意味儲蓄者及債券持有人可賺取比低息年代更多的收益。",
+      "將資金分散於不同地區、行業及資產類別，長久以來有助投資者度過單一主題的挫折。"
     ],
     "risks": [
-      "聯儲局官員預期明年會再加息，美國借貸成本上升或持續壓制股市及加元。",
-      "生產者及進口價格所反映的企業成本，仍可能轉嫁給消費者，或促使加拿大央行再次加息。",
-      "市場憂慮高息及政府加強監管會令人工智能熱潮放緩，衝擊帶領美股的科技股。",
-      "十月批發銷售下跌0.8%，加上人口增長放緩，加拿大經濟訊號好壞參半。"
+      "能源衝擊比預期持久，聯儲局亦已暗示明年可能再加息兩次。",
+      "受人工智能及網絡安全憂慮影響，美國最大型銀行的股價已較近期高位大幅下跌。",
+      "股市反彈可能只屬技術性，而美國對華晶片出口的不確定性仍在。",
+      "加元過去一週兌美元下跌1.3%，高昂燃料成本亦令越洋航空等公司承受壓力。"
     ],
     "habits": [
-      "能源及科技股經歷大幅波動的一周後，不少投資者會檢查資產配置是否偏離目標，並按既定時間表重新平衡。",
-      "很多人在市況波動時仍維持定期供款，而非嘗試捕捉市場時機。",
-      "不少有浮息債務的家庭會把應急現金與投資分開存放，以免在不利時機被迫動用投資。"
+      "某一行業大幅波動後，不少投資者會重新平衡至目標配置，避免單一主題比重過大。",
+      "不少長線投資者無論市況好壞都維持定期供款，而非嘗試捕捉反彈時機。",
+      "有浮息按揭的家庭往往另外預留應急現金，並在人生出現變化時（而非因新聞標題）與顧問檢視計劃。"
     ],
     "watch": [
-      "周四：美光於美股收市後公布業績，被視為人工智能相關股份的下一個重要考驗。",
-      "周五：日本央行議息；若加息，或會牽動環球債息及匯率。",
-      "下周三：加拿大統計局公布十月本地生產總值，美國亦公布第三季國內生產總值估算，反映兩地經濟在加息下的表現。"
+      "星期五：日本央行預料將目標利率上調25個基點至1.50%，日本消費物價數據會在數小時前公布。",
+      "下星期三：加拿大統計局公布10月按行業劃分的本地生產總值及受薪就業數據，反映加拿大經濟表現。",
+      "下星期三：美國公布11月個人消費開支通脹數據及第三季本地生產總值第三次估算，將影響聯儲局下一步行動。"
     ]
   },
   "sources": [
     {
-      "id": 11,
-      "title": "Stock market today: Dow, S&P 500, Nasdaq rebound as Nvidia, Micron ...",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sinks-sp-500-and-nasdaq-drift-higher-as-nvidia-stock-rebounds-144013819.html",
+      "id": 1,
+      "title": "European Central Bank raises rates by a quarter point to contain ...",
+      "url": "https://finance.yahoo.com/economy/policy/articles/european-central-bank-raises-key-131719958.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 3,
+      "title": "ECB lifts interest rates again amid 'persistent' energy shock",
+      "url": "https://finance.yahoo.com/economy/policy/articles/ecb-lifts-interest-rates-again-135314045.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 5,
+      "title": "European Central Bank follows Fed with rate hike after surprise ...",
+      "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 6,
+      "title": "ECB hikes key interest rate to 2.75% in response to high inflation",
+      "url": "https://finance.yahoo.com/economy/policy/articles/ecb-hikes-key-interest-rate-140412981.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 12,
+      "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary ...",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
       "published": "0 days ago"
     },
     {
       "id": 13,
-      "title": "Wall St inches up in choppy trade as AI rebound wobbles, Fed hike ...",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-rise-ai-110731765.html",
+      "title": "Bank of England holds interest rates at 4% but warns hike possible",
+      "url": "https://finance.yahoo.com/economy/policy/articles/bank-england-holds-interest-rates-131844012.html",
       "published": "0 days ago"
     },
     {
-      "id": 15,
-      "title": "Stock market news for Dec. 16, 2026",
-      "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html",
+      "id": 14,
+      "title": "Bank of England wrong-foots investors by holding rates but could ...",
+      "url": "https://finance.yahoo.com/economy/policy/articles/bank-england-wrong-foots-investors-121904806.html",
       "published": "0 days ago"
     },
     {
-      "id": 16,
-      "title": "Dow, S&P 500, Nasdaq Futures Climb Overnight After Steep Market ...",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/dow-p-500-nasdaq-futures-045025457.html",
+      "id": 20,
+      "title": "S&P 500 surges 2%, Nasdaq jumps 3% as tech stock comeback gains ...",
+      "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html",
       "published": "0 days ago"
     },
     {
       "id": 21,
-      "title": "Bank of Canada has clear signal to pause rate hikes as inflation ...",
-      "url": "https://www.cbc.ca/news/business/cpi-inflation-november-9.7460429",
-      "published": "1 days ago"
-    },
-    {
-      "id": 23,
-      "title": "Canada CPI: Bank of Canada may hold key rate after inflation report",
-      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/14/inflation-falls-sharply-to-24-in-november-thanks-to-lower-gas-prices/",
-      "published": "2 days ago"
-    },
-    {
-      "id": 29,
-      "title": "Falling gas prices ease inflation risks: Bank of Canada governor",
-      "url": "https://www.bnnbloomberg.ca/business/economics/2026/12/15/falling-gas-prices-ease-inflation-risks-but-pressures-remain-macklem/",
+      "title": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony ...",
+      "url": "https://finance.yahoo.com/news/wall-st-set-rise-open-135625127.html",
       "published": "0 days ago"
     },
     {
-      "id": 47,
-      "title": "TSX futures inch down amid oil price slump, central bank tightening ...",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/tsx-futures-inch-down-amid-124609699.html",
-      "published": "5 days ago"
-    },
-    {
-      "id": 49,
-      "title": "TSX today down nearly 100 points as oil moves lower",
-      "url": "https://www.cp24.com/news/money/2026/12/15/sptsx-composite-down-nearly-100-points-as-oil-moves-lower-us-stocks-mixed/",
-      "published": "1 days ago"
-    },
-    {
       "id": 51,
-      "title": "Consumer Price Index, November 2026",
-      "url": "https://www.statcan.gc.ca/daily-quotidien/261214/dq261214a-eng.htm",
-      "published": "2026-12-14"
-    },
-    {
-      "id": 52,
-      "title": "Bank of Canada: exchange rate, bond yield and policy rate",
-      "url": "https://www.bankofcanada.ca/rates/",
+      "title": "Market data: closing levels and changes (Yahoo Finance)",
+      "url": "https://finance.yahoo.com/markets/world-indices/",
       "published": null
     },
     {
       "id": 53,
-      "title": "Market data: closing levels and changes (Yahoo Finance)",
-      "url": "https://finance.yahoo.com/markets/world-indices/",
-      "published": null
+      "title": "Industrial product and raw materials price indexes, November 2026",
+      "url": "https://www.statcan.gc.ca/daily-quotidien/261217/dq261217b-eng.htm",
+      "published": "2026-12-17"
     }
   ],
   "usage": {
-    "inputTokens": 114173,
-    "outputTokens": 21962,
+    "inputTokens": 128681,
+    "outputTokens": 15239,
     "searches": 5,
-    "estimatedUsd": 0.629
+    "estimatedUsd": 0.564
   },
   "research": {
-    "from": "2026-12-14",
+    "from": "2026-12-15",
     "covered": [
-      "Canadian inflation falls to 2.4%",
-      "Wall Street extends its slide",
-      "TSX dips, loonie hits 21-month low"
+      "Inflation cools and the Bank of Canada signals patience",
+      "Wall Street bounces after a rough week",
+      "Oil slides, pulling the TSX and the loonie lower"
     ]
   }
 }

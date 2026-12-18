@@ -1,301 +1,258 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T18:00:34Z",
-  "asOf": "2026-12-17",
+  "generatedAt": "2026-12-18T17:49:33Z",
+  "asOf": "2026-12-18",
   "model": "claude-opus-5-5",
   "researchModel": "claude-sonnet-5-5",
   "en": {
-    "headline": "Central banks are still fighting energy-driven inflation, so rate relief looks distant even as oil cools",
-    "intro": "The ECB raised rates and the Bank of England held, while easing oil and Canadian producer prices offered some relief. Stocks rebounded, but the worries behind the recent selloff have not gone away.",
+    "headline": "Japan's central bank joins the push to higher rates, a reminder that inflation still steers markets",
+    "intro": "The Bank of Japan's hike, a softer month for Canadian shoppers and a third straight day of gains on Wall Street all come back to one question: how far central banks will go to cool prices.",
     "events": [
       {
-        "title": "ECB raises rates again",
-        "happened": "The European Central Bank raised its key rate to 2.75% from 2.5%, its third hike this year, saying the energy shock has proved more persistent than expected. It also raised its inflation forecast for next year to 3.1%.",
-        "outlook": "If energy prices keep easing, this could be the last hike of the cycle, as one economist at a large European bank expects. If eurozone inflation stays near November's 3.7%, further hikes remain possible.",
-        "meaning": "The ECB's rate flows through to deposits, loans, mortgages and government bonds. Savers can earn more on deposits and bonds, while borrowers keep facing higher costs.",
+        "title": "Bank of Japan raises rates again",
+        "happened": "The Bank of Japan raised its policy rate by 25 basis points to 1.5%, its highest in 31 years and its third hike this year.",
+        "outlook": "Governor Kazuo Ueda said future moves are not set and the board will reassess in January. If Japanese inflation stays firm, more hikes are possible and global bond yields may find it harder to ease; if it cools, the pace may slow.",
+        "meaning": "Japan joining the Fed in tightening means the era of very cheap global borrowing keeps fading. Savers tend to earn more on cash and bonds, while borrowers face higher costs for longer.",
         "sources": [
-          1,
-          3,
-          5,
-          6
+          2,
+          7
         ]
       },
       {
-        "title": "Bank of England surprises with a hold",
-        "happened": "The Bank of England kept its rate at 4% in a close vote, surprising investors who had put roughly an 80% chance on a hike. UK inflation was 3.6% in November, unchanged from October.",
-        "outlook": "The Bank said another increase as soon as February is possible. If inflation stays stuck, a hike could return; if lower fuel costs keep feeding through, rates may stay on hold longer.",
-        "meaning": "The split vote shows central banks weighing falling energy prices against sticky inflation. Surprises like this can jolt bond and currency markets briefly, but a long-term plan does not hinge on one meeting.",
+        "title": "Canadian retail sales dip less than expected",
+        "happened": "Canadian retail sales fell 1.0% in October, less than the 1.5% drop analysts expected. Sales at car and parts dealers slid 2.5% amid higher financing costs.",
+        "outlook": "Statistics Canada's early estimate points to another dip in November. If spending keeps softening, it adds to the case for caution at the Bank of Canada, whose policy rate is 2.75%; if it steadies, inflation worries may stay in focus.",
+        "meaning": "Households with variable-rate mortgages or car loans feel borrowing costs first, and it shows up in big-ticket purchases. For long-term investors, one soft month is a data point, not necessarily a trend.",
         "sources": [
-          12,
+          11,
           13,
-          14
-        ]
-      },
-      {
-        "title": "Chip stocks lead a Wall Street rebound",
-        "happened": "Chip stocks led a second day of gains, leaving the S&P 500 up 1.8% over five trading days and up 4.8% so far this year. One strategist called the bounce more technical than news-driven.",
-        "outlook": "The index is still 8% below its record close, with worries about higher rates, the AI setback, chip exports to China and cyberattacks unresolved. Large swings either way could continue while those questions stay open.",
-        "meaning": "Fast drops and rebounds show how much recent returns depend on a few AI and chip stocks. People contributing regularly add money at many different prices, which softens the effect of swings like these.",
-        "sources": [
-          20,
-          21,
-          51
-        ]
-      },
-      {
-        "title": "Canadian producer prices ease as oil cools",
-        "happened": "Statistics Canada said its Industrial Product Price Index, which tracks prices factories receive, fell 2.9% in November from October but was 8.6% higher than a year earlier. Oil has eased as Persian Gulf shipments resumed.",
-        "outlook": "If cost pressures keep easing, inflation could cool in the months ahead, though prices well above a year ago may keep central banks cautious. Oil is down 1.6% over five trading days but up 40.3% so far this year.",
-        "meaning": "Cheaper oil helps households and fuel-heavy businesses but weighs on Canada's energy-heavy market and the loonie. Retirees drawing income may see energy-linked holdings swing with oil prices.",
-        "sources": [
-          1,
           51,
-          53
+          52
+        ]
+      },
+      {
+        "title": "Wall Street extends its rebound",
+        "happened": "Chip and AI stocks led U.S. markets higher for a third straight day. The S&P 500 rose 3.3% over the week, and the S&P/TSX Composite is up 10.0% so far this year.",
+        "outlook": "Even after the bounce, the S&P 500 is about 8% below its record, and the worries behind the earlier drop, higher rates and doubts about AI demand, remain. If those ease, gains could broaden; if not, swings may continue.",
+        "meaning": "A sharp drop and a sharp rebound a week apart show how hard short-term timing is. People contributing on a regular schedule kept investing through both the dip and the bounce.",
+        "sources": [
+          27,
+          54
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "industrials",
-        "why": "Lower fuel costs tend to ease pressure on airlines and transport companies, for which fuel is a major expense."
+        "sector": "energy",
+        "why": "Higher oil prices tend to lift revenue and cash flow for oil and gas producers, a large part of Canada's stock market."
       },
       {
-        "sector": "consumer_staples",
-        "why": "Falling input and raw material prices can help food and household-goods makers protect their margins."
+        "sector": "health_care",
+        "why": "Spending on health and personal care tends to hold steady when households cut back, as October's flat sales in that category showed."
       },
       {
-        "sector": "information_technology",
-        "why": "A rebound in chip stocks tends to lift technology, which makes up a large share of U.S. indices."
+        "sector": "financials",
+        "why": "Higher policy rates can widen the gap between what lenders earn on loans and pay on deposits, though weaker loan demand can offset it."
       }
     ],
     "headwinds": [
       {
-        "sector": "energy",
-        "why": "Lower oil prices reduce the revenue oil and gas producers earn on each barrel."
+        "sector": "consumer_discretionary",
+        "why": "Higher financing costs tend to weigh on big-ticket purchases like cars, which led October's retail decline."
       },
       {
         "sector": "real_estate",
-        "why": "Higher rates raise financing costs for property owners, who borrow heavily."
+        "why": "Real estate companies borrow heavily, so rising rates around the world tend to raise their costs and pressure property values."
       },
       {
-        "sector": "utilities",
-        "why": "Utilities borrow heavily, and their steady dividends face more competition when bond yields rise."
+        "sector": "bonds",
+        "why": "When another major central bank tightens, yields have less reason to fall, which tends to pressure prices of existing bonds."
       }
     ],
     "longTerm": [
-      "Major central banks are still raising rates or leaning that way, so a plan built to cope with a range of rate paths is sturdier than one counting on quick cuts.",
-      "Canada's TSX is up 9.0% this year while the Hang Seng is down 14.3%, a reminder that regions take turns leading and why diversification matters.",
-      "Moves of several percent in a few days are common and tend to matter little over a horizon of five years or more."
+      "Central banks in Japan and the U.S. are still tightening, a reminder that rates can stay higher for longer than many expected. Diversified plans are built to cope with either path.",
+      "Big week-to-week swings in technology stocks matter less over a long horizon, where earnings growth and steady saving do more of the work.",
+      "This week's mix of softer Canadian spending, firmer oil and rising rates abroad hit sectors in different ways, which is why holding many of them can smooth the ride."
     ],
     "positives": [
-      "Oil prices have retreated as Persian Gulf shipments resumed, which improves the inflation outlook.",
-      "Canadian producer prices fell over the month, an early sign that cost pressures are easing.",
-      "Higher interest rates mean savers and bond holders earn more income than in the low-rate years.",
-      "Spreading money across regions, sectors and asset types has long helped investors ride out setbacks in any single theme."
+      "Canadian shoppers pulled back less than analysts expected in October, a sign household spending still has some resilience.",
+      "Higher rates mean savers and retirees drawing income can earn more on cash and new bonds than in the years of near-zero rates.",
+      "Spreading money across countries and sectors means no single shock, such as the setback in AI stocks, decides the fate of a whole portfolio.",
+      "Over long periods, markets have historically worked through rate cycles, recessions and sell-offs, rewarding patience more than timing."
     ],
     "risks": [
-      "The energy shock has lasted longer than expected, and the Federal Reserve has signalled the potential for two more increases next year.",
-      "Shares of the biggest U.S. banks have fallen sharply from recent highs amid AI and cybersecurity concerns.",
-      "The stock rebound may be technical, while uncertainty over U.S. chip exports to China remains.",
-      "The loonie fell 1.3% against the U.S. dollar over the past week, and high fuel costs are straining companies such as Air Transat."
+      "U.S. oil rose 5.0% over the week and is up 41.2% this year. Higher energy costs feed inflation and could push central banks toward more hikes.",
+      "The Bank of Japan reassesses in January and Fed officials have talked up more hikes next year. Rates staying higher for longer could weigh on stocks and borrowers.",
+      "An index of U.S. bank stocks was 20.6% below its record last week, a bear market, which means a deep, lasting decline.",
+      "Doubts about AI demand linger: Micron's shares fell even after results beat expectations, showing how high hopes can turn into sharp drops."
     ],
     "habits": [
-      "After a big move in one sector, many investors rebalance back to their target mix rather than letting one theme grow too large.",
-      "Many long-term investors keep up regular contributions through ups and downs instead of trying to time rebounds.",
-      "Households with a variable-rate mortgage often keep emergency cash separate and review their plan with an advisor when their life changes, not when headlines do."
+      "After big moves in one sector, many long-term investors rebalance back to their target mix rather than chasing the latest winner.",
+      "Many keep regular contributions going through rough weeks and strong ones alike, so results do not hinge on timing.",
+      "Households with variable-rate debt often keep emergency cash separate from investments, so a rate rise does not force them to cash out at a bad moment."
     ],
     "watch": [
-      "Friday: the Bank of Japan is expected to raise its target rate by 25 basis points to 1.50%, with Japanese consumer price data due hours earlier.",
-      "Wednesday next week: Statistics Canada releases GDP by industry and payroll employment for October, a read on how Canada's economy is holding up.",
-      "Wednesday next week: U.S. PCE inflation data for November and the third estimate of third-quarter GDP, which shape the Federal Reserve's next steps."
+      "Tuesday: Statistics Canada's early estimate of November manufacturing, a read on factory activity as borrowing costs rise.",
+      "Tuesday: U.S. consumer confidence for December, a gauge of whether households feel stretched heading into the new year.",
+      "Wednesday: the latest U.S. estimate of third-quarter GDP and November personal income and spending, which include an inflation gauge the Fed watches closely."
     ]
   },
   "zh": {
-    "headline": "能源推高通脹，各大央行仍未放鬆，即使油價回落，減息看來尚遠",
-    "intro": "歐洲央行加息，英倫銀行則按兵不動，而油價及加拿大生產者價格回落帶來一些紓緩。股市反彈，但早前拋售背後的憂慮仍未消除。",
+    "headline": "日本央行加息，提醒投資者通脹仍左右全球息口",
+    "intro": "日本央行加息、加拿大消費轉弱，以及華爾街連升三日，背後都是同一個問題：各國央行會為壓抑物價把息口推高到甚麼程度。",
     "events": [
       {
-        "title": "歐洲央行再加息",
-        "happened": "歐洲央行將主要利率由2.5%上調至2.75%，為今年第三次加息，並指能源衝擊比預期更持久。該行亦將明年通脹預測上調至3.1%。",
-        "outlook": "若能源價格繼續回落，這次或是今輪最後一次加息，正如一家歐洲大型銀行的經濟師所預期。若歐元區通脹維持在11月的3.7%左右，仍有可能再加息。",
-        "meaning": "歐洲央行利率會影響存款、貸款、按揭及政府債券。儲蓄者可從存款及債券賺取較多收益，借款人則繼續面對較高成本。",
+        "title": "日本央行再度加息",
+        "happened": "日本央行把政策利率上調25個基點至1.5%，為31年來最高，亦是今年第三次加息。",
+        "outlook": "行長植田和男表示，日後加息的時間和步伐未有預設，一月會議會再評估。若日本通脹持續偏高，或會再加息，環球債息較難回落；若通脹降溫，步伐可能放慢。",
+        "meaning": "日本與聯儲局同步收緊，環球極低借貸成本的時代漸漸遠去。儲蓄者在現金和債券上的利息往往較高，借款人則要面對較長時間的較高成本。",
         "sources": [
-          1,
-          3,
-          5,
-          6
+          2,
+          7
         ]
       },
       {
-        "title": "英倫銀行意外維持利率不變",
-        "happened": "英倫銀行以接近的票數維持利率於4%，令原本估計加息機會約80%的投資者感到意外。英國11月通脹為3.6%，與10月持平。",
-        "outlook": "該行表示最快2月或再加息。若通脹居高不下，加息可能重臨；若燃料成本下降持續反映，利率或維持不變更久。",
-        "meaning": "票數分歧顯示央行正在權衡能源價格下跌與頑固通脹。這類意外或會短暫衝擊債市及匯市，但長線計劃不取決於單次議息。",
+        "title": "加拿大零售銷售跌幅少於預期",
+        "happened": "加拿大十月零售銷售下跌1.0%，跌幅少於分析員預期的1.5%。汽車及零件經銷商銷售在融資成本上升下滑落2.5%。",
+        "outlook": "統計局初步估計十一月銷售會再回落。若消費持續轉弱，加拿大央行（現時利率為2.75%）在息口上或更審慎；若消費回穩，通脹憂慮可能仍是焦點。",
+        "meaning": "持有浮息按揭或汽車貸款的家庭最先感受到借貸成本，並反映在大額消費上。對長線投資者而言，一個月的疲弱只是一個數據點，未必是趨勢。",
         "sources": [
-          12,
+          11,
           13,
-          14
-        ]
-      },
-      {
-        "title": "晶片股帶動華爾街反彈",
-        "happened": "晶片股帶動美股連續第二日上升，標普500指數五個交易日累升1.8%，年初至今升4.8%。有策略師認為反彈主要源於技術因素，而非實質消息。",
-        "outlook": "指數仍較紀錄收市位低8%，加息、人工智能受挫、對華晶片出口及網絡攻擊等憂慮仍未解決。在這些問題明朗前，市場或繼續大幅上落。",
-        "meaning": "急跌急升顯示近期回報相當依賴少數人工智能及晶片股。定期供款的人在不同價位投入資金，有助減輕這類波動的影響。",
-        "sources": [
-          20,
-          21,
-          51
-        ]
-      },
-      {
-        "title": "油價回落，加拿大生產者價格放緩",
-        "happened": "加拿大統計局表示，追蹤工廠出廠價格的工業產品價格指數11月按月跌2.9%，但按年仍升8.6%。波斯灣石油運輸恢復，油價回落。",
-        "outlook": "若成本壓力持續放緩，未來數月通脹或會降溫，但價格仍遠高於一年前，央行或保持審慎。油價五個交易日累跌1.6%，但年初至今仍升40.3%。",
-        "meaning": "油價下跌有助家庭及燃料成本高的企業，但會拖累以能源為主的加拿大股市及加元。依靠投資收入的退休人士或會見到能源相關持倉隨油價波動。",
-        "sources": [
-          1,
           51,
-          53
+          52
+        ]
+      },
+      {
+        "title": "華爾街延續升勢",
+        "happened": "晶片及人工智能股帶動美股連升三日。標普500指數一週上升3.3%，多倫多綜合指數今年至今累升10.0%。",
+        "outlook": "即使反彈後，標普500指數仍較紀錄高位低約8%，早前下跌的原因，即息口上升及對人工智能需求的疑慮仍然存在。若憂慮緩和，升勢或會擴闊；否則波動可能持續。",
+        "meaning": "一週之間先急跌後急升，顯示短線捕捉時機有多困難。定期供款的人在下跌和反彈中都持續投資。",
+        "sources": [
+          27,
+          54
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "industrials",
-        "why": "燃料是航空及運輸公司的主要開支，燃料成本下降往往紓緩其壓力。"
+        "sector": "energy",
+        "why": "油價上升往往提高油氣生產商的收入和現金流，而能源股在加拿大股市佔相當比重。"
       },
       {
-        "sector": "consumer_staples",
-        "why": "原材料及投入成本下跌，有助食品及日用品生產商維持利潤率。"
+        "sector": "health_care",
+        "why": "家庭縮減開支時，醫療及個人護理支出往往較穩定，十月該類零售銷售大致持平正反映這點。"
       },
       {
-        "sector": "information_technology",
-        "why": "晶片股反彈往往帶動科技股，而科技股在美國指數中佔比甚高。"
+        "sector": "financials",
+        "why": "政策利率較高可擴闊貸款機構的貸款與存款息差，但貸款需求轉弱或會抵銷部分好處。"
       }
     ],
     "headwinds": [
       {
-        "sector": "energy",
-        "why": "油價下跌會減少石油及天然氣生產商每桶的收入。"
+        "sector": "consumer_discretionary",
+        "why": "融資成本上升往往壓抑汽車等大額消費，而汽車正是十月零售跌幅的主因。"
       },
       {
         "sector": "real_estate",
-        "why": "加息會推高大量借貸的物業業主的融資成本。"
+        "why": "房地產公司借貸較多，全球息口上升往往推高其成本並壓抑物業估值。"
       },
       {
-        "sector": "utilities",
-        "why": "公用事業借貸較多，債息上升時其穩定股息的吸引力面對更大競爭。"
+        "sector": "bonds",
+        "why": "又一主要央行收緊政策，債息較難回落，現有債券價格往往因而受壓。"
       }
     ],
     "longTerm": [
-      "各大央行仍在加息或傾向加息，能應對不同息口走勢的計劃，比寄望迅速減息的計劃更穩健。",
-      "多倫多綜合指數今年升9.0%，恒生指數則跌14.3%，提醒投資者各地市場輪流領先，分散投資因此重要。",
-      "數日內幾個百分點的波動相當常見，對五年或以上的投資期影響往往不大。"
+      "日本及美國央行仍在收緊政策，提醒投資者息口可能比預期更長時間維持偏高。分散投資的計劃正是為應付不同走向而設。",
+      "科技股每週大幅波動，放在長線角度影響較小，企業盈利增長和持續儲蓄才是主要動力。",
+      "本週加拿大消費轉弱、油價走強及海外加息，對各行業影響不一，這正是持有多個行業可令回報較平穩的原因。"
     ],
     "positives": [
-      "波斯灣石油運輸恢復，油價回落，改善通脹前景。",
-      "加拿大生產者價格按月下跌，是成本壓力放緩的初步跡象。",
-      "利率較高，意味儲蓄者及債券持有人可賺取比低息年代更多的收益。",
-      "將資金分散於不同地區、行業及資產類別，長久以來有助投資者度過單一主題的挫折。"
+      "加拿大十月消費回落幅度少於分析員預期，顯示家庭開支仍有一定韌力。",
+      "息口較高，代表儲蓄者及依靠投資收入的退休人士，在現金和新債券上的回報高於過去接近零息的年代。",
+      "資金分散於不同國家和行業，任何單一衝擊，例如人工智能股受挫，都不會決定整個投資組合的成敗。",
+      "長期而言，市場歷來都能走過息口周期、經濟衰退和急跌，耐性往往比捕捉時機更有回報。"
     ],
     "risks": [
-      "能源衝擊比預期持久，聯儲局亦已暗示明年可能再加息兩次。",
-      "受人工智能及網絡安全憂慮影響，美國最大型銀行的股價已較近期高位大幅下跌。",
-      "股市反彈可能只屬技術性，而美國對華晶片出口的不確定性仍在。",
-      "加元過去一週兌美元下跌1.3%，高昂燃料成本亦令越洋航空等公司承受壓力。"
+      "美國原油一週上升5.0%，今年至今累升41.2%。能源成本上升會推高通脹，或令各國央行傾向再加息。",
+      "日本央行一月會再作評估，聯儲局官員亦提及明年可能再加息。息口長時間偏高或會拖累股市和借款人。",
+      "美國銀行股指數上週較紀錄高位低20.6%，已陷入熊市，即持續而深的跌勢。",
+      "市場對人工智能需求仍有疑慮：美光業績勝預期，股價卻下跌，顯示過高期望可轉化為急跌。"
     ],
     "habits": [
-      "某一行業大幅波動後，不少投資者會重新平衡至目標配置，避免單一主題比重過大。",
-      "不少長線投資者無論市況好壞都維持定期供款，而非嘗試捕捉反彈時機。",
-      "有浮息按揭的家庭往往另外預留應急現金，並在人生出現變化時（而非因新聞標題）與顧問檢視計劃。"
+      "某一行業大幅波動後，不少長線投資者會把組合重新平衡至目標比例，而非追逐近期升幅最大的板塊。",
+      "不少人無論市況好壞都維持定期供款，令成果不取決於入市時機。",
+      "持有浮息債務的家庭，往往把應急現金與投資分開，以免加息時被迫在不利時刻套現。"
     ],
     "watch": [
-      "星期五：日本央行預料將目標利率上調25個基點至1.50%，日本消費物價數據會在數小時前公布。",
-      "下星期三：加拿大統計局公布10月按行業劃分的本地生產總值及受薪就業數據，反映加拿大經濟表現。",
-      "下星期三：美國公布11月個人消費開支通脹數據及第三季本地生產總值第三次估算，將影響聯儲局下一步行動。"
+      "星期二：加拿大統計局公布十一月製造業初步數據，反映借貸成本上升下的工廠活動。",
+      "星期二：美國十二月消費者信心數據，反映家庭踏入新年前是否感到吃力。",
+      "星期三：美國第三季國內生產總值最新估算，以及十一月個人收入與開支數據，當中包括聯儲局密切留意的通脹指標。"
     ]
   },
   "sources": [
     {
-      "id": 1,
-      "title": "European Central Bank raises rates by a quarter point to contain ...",
-      "url": "https://finance.yahoo.com/economy/policy/articles/european-central-bank-raises-key-131719958.html",
+      "id": 2,
+      "title": "BOJ raises interest rates to 31-year high",
+      "url": "https://finance.yahoo.com/economy/policy/articles/boj-raises-interest-rates-31-025850643.html",
       "published": "0 days ago"
     },
     {
-      "id": 3,
-      "title": "ECB lifts interest rates again amid 'persistent' energy shock",
-      "url": "https://finance.yahoo.com/economy/policy/articles/ecb-lifts-interest-rates-again-135314045.html",
+      "id": 7,
+      "title": "BOJ Live News: Japan Raises Rates, Most Hikes Since 1989 - Bloomberg",
+      "url": "https://www.bloomberg.com/news/live-blog/2026-12-18/bank-of-japan-monetary-policy-decision",
       "published": "0 days ago"
     },
     {
-      "id": 5,
-      "title": "European Central Bank follows Fed with rate hike after surprise ...",
-      "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-      "published": "0 days ago"
-    },
-    {
-      "id": 6,
-      "title": "ECB hikes key interest rate to 2.75% in response to high inflation",
-      "url": "https://finance.yahoo.com/economy/policy/articles/ecb-hikes-key-interest-rate-140412981.html",
-      "published": "0 days ago"
-    },
-    {
-      "id": 12,
-      "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary ...",
-      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+      "id": 11,
+      "title": "Canada retail sales fall 1.0% in October, beating consensus as ...",
+      "url": "https://finance.yahoo.com/economy/articles/canada-retail-sales-fall-1-142410020.html",
       "published": "0 days ago"
     },
     {
       "id": 13,
-      "title": "Bank of England holds interest rates at 4% but warns hike possible",
-      "url": "https://finance.yahoo.com/economy/policy/articles/bank-england-holds-interest-rates-131844012.html",
+      "title": "Canadian retail sales fall by less than expected in October",
+      "url": "https://finance.yahoo.com/economy/articles/canadian-retail-sales-fall-less-144040874.html",
       "published": "0 days ago"
     },
     {
-      "id": 14,
-      "title": "Bank of England wrong-foots investors by holding rates but could ...",
-      "url": "https://finance.yahoo.com/economy/policy/articles/bank-england-wrong-foots-investors-121904806.html",
-      "published": "0 days ago"
-    },
-    {
-      "id": 20,
-      "title": "S&P 500 surges 2%, Nasdaq jumps 3% as tech stock comeback gains ...",
+      "id": 27,
+      "title": "Dow pops 1,000 points, Nasdaq gains 4% as tech sector leads market ...",
       "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html",
       "published": "0 days ago"
     },
     {
-      "id": 21,
-      "title": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony ...",
-      "url": "https://finance.yahoo.com/news/wall-st-set-rise-open-135625127.html",
-      "published": "0 days ago"
+      "id": 51,
+      "title": "Retail trade, October 2026",
+      "url": "https://www.statcan.gc.ca/daily-quotidien/261218/dq261218a-eng.htm",
+      "published": "2026-12-18"
     },
     {
-      "id": 51,
-      "title": "Market data: closing levels and changes (Yahoo Finance)",
-      "url": "https://finance.yahoo.com/markets/world-indices/",
+      "id": 52,
+      "title": "Bank of Canada: exchange rate, bond yield and policy rate",
+      "url": "https://www.bankofcanada.ca/rates/",
       "published": null
     },
     {
-      "id": 53,
-      "title": "Industrial product and raw materials price indexes, November 2026",
-      "url": "https://www.statcan.gc.ca/daily-quotidien/261217/dq261217b-eng.htm",
-      "published": "2026-12-17"
+      "id": 54,
+      "title": "Market data: closing levels and changes (Yahoo Finance)",
+      "url": "https://finance.yahoo.com/markets/world-indices/",
+      "published": null
     }
   ],
   "usage": {
-    "inputTokens": 128681,
-    "outputTokens": 15239,
+    "inputTokens": 102664,
+    "outputTokens": 26392,
     "searches": 5,
-    "estimatedUsd": 0.564
+    "estimatedUsd": 0.668
   },
   "research": {
-    "from": "2026-12-15",
+    "from": "2026-12-16",
     "covered": [
-      "Inflation cools and the Bank of Canada signals patience",
-      "Wall Street bounces after a rough week",
-      "Oil slides, pulling the TSX and the loonie lower"
+      "ECB raises rates again",
+      "Bank of England surprises with a hold",
+      "Chip stocks lead a Wall Street rebound",
+      "Canadian producer prices ease as oil cools"
     ]
   }
 }

@@ -1,267 +1,347 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T19:31:23Z",
-  "asOf": "2026-12-22",
+  "generatedAt": "2026-12-23T19:14:30Z",
+  "asOf": "2026-12-23",
   "model": "claude-opus-5-5",
   "researchModel": "claude-sonnet-5-5",
   "en": {
-    "headline": "A chip selloff and a jump in oil tested markets, a reminder of why spreading risk matters",
-    "intro": "Tuesday's slide in chip stocks, a sharp weekly rise in oil and bond yields, and a small gain in Canadian factory sales point to one theme. Different parts of a portfolio react to the same news in different ways.",
+    "headline": "U.S. inflation and bond yields stay high, a reminder that borrowing costs may stay elevated for a while",
+    "intro": "Stubborn U.S. inflation kept bond yields high while Canada's economy looks soft, and markets are ending a year with wide gaps between regions. At home, cyberattack warnings also raised questions about cash and deposit insurance.",
     "events": [
       {
-        "title": "Chip stocks end Wall Street's winning streak",
-        "happened": "U.S. tech stocks fell on Tuesday as investors moved out of chip stocks over worries about export restrictions. On Monday, the U.S. House approved a bill meant to keep American companies' most advanced chips away from foreign adversaries.",
-        "outlook": "If export curbs grow into a wider U.S.-China chip dispute, AI-linked stocks could stay volatile; if the worries fade, attention may return to company earnings. The Nasdaq Composite is still up 6.9% over five trading days.",
-        "meaning": "For people contributing regularly, lower prices mean each deposit acquires more units of an index fund. The S&P 500 is still up 6.7% so far this year.",
-        "sources": [
-          14,
-          15,
-          16,
-          31,
-          33
-        ]
-      },
-      {
-        "title": "Oil and bond yields climb",
-        "happened": "U.S. crude oil closed Tuesday at US$84.02 a barrel, up 10.4% over five trading days. Canada's 10-year government bond yield rose 19 basis points over the past week to 3.74%.",
-        "outlook": "If higher energy prices keep feeding inflation, bond yields could stay high and borrowing could stay costly; if oil eases, that pressure may lift. Supply is a swing factor, with Saudi exports at their highest since February even as shipping attacks in the Strait of Hormuz continue.",
-        "meaning": "Rising yields lower the market value of bonds people already own, which retirees drawing income may notice on statements. Households renewing a fixed-rate mortgage may face higher rates, while the Bank of Canada's policy rate, which guides variable rates, is 2.75%.",
+        "title": "U.S. inflation keeps bond yields high",
+        "happened": "The U.S. Federal Reserve's favoured inflation gauge rose 3.8% from a year earlier, well above its 2% target. The 10-year Treasury yield held at 5.02%, up from 4.84% a little more than a week ago.",
+        "outlook": "The Fed has signalled at least two more rate increases next year. If inflation keeps running well above target, borrowing costs could stay high for longer; if it cools, that pressure could ease.",
+        "meaning": "The 10-year yield is a benchmark for mortgages and other loans, so higher yields can raise borrowing costs. For retirees drawing income, newly issued bonds now pay more, though bonds already held lose some market value when yields rise.",
         "sources": [
           11,
+          13,
           33,
-          34
+          50
         ]
       },
       {
-        "title": "Canadian factory sales edge up",
-        "happened": "Statistics Canada's early estimate shows manufacturing sales rose 0.3% in November. The largest gains were in transportation equipment and fabricated metal products.",
-        "outlook": "Early estimates are often revised, so the full November report will give a clearer read on whether factory momentum is holding.",
-        "meaning": "For long-term investors, one month's data matters less than the trend. Real GDP, the economy's total output after inflation, still rose 0.5% in the third quarter, pointing to an economy that is uneven but growing.",
+        "title": "Canada's economy rebounds, but only a little",
+        "happened": "Canada's economy grew 0.2% in October, partly offsetting a 0.3% decline in September. Payroll jobs edged up only 0.1% in the month.",
+        "outlook": "Economists say growth is tracking flat in the fourth quarter, which could keep the Bank of Canada on hold, with its policy rate at 2.75%. Even so, Canada's 10-year bond yield rose 17 basis points over the past week, following U.S. yields.",
+        "meaning": "For households with a variable-rate mortgage, a central bank on hold means payments are not rising from rate hikes for now, though rate cuts are not assured. Fixed mortgage rates tend to follow bond yields, which have been climbing.",
         "sources": [
-          5,
-          36
+          53,
+          54,
+          55,
+          56
+        ]
+      },
+      {
+        "title": "Oil drops as markets end a year of wide gaps",
+        "happened": "Oil prices fell sharply on Wednesday, though U.S. crude is still up 40.6% so far this year. Stocks steadied after Tuesday's chip-stock selling, tied to a U.S. House bill limiting foreign access to advanced American chips.",
+        "outlook": "If lower oil prices last, they could ease some of the inflation pressure seen this year; one day's drop, though, does not set a trend.",
+        "meaning": "So far this year the S&P/TSX Composite is up 11.2% and the S&P 500 is up 7.5%. The Hang Seng is down 13.3%, a reminder that different markets lead in different years.",
+        "sources": [
+          11,
+          17,
+          57,
+          58
+        ]
+      },
+      {
+        "title": "Cyberattack warnings spark demand for cash",
+        "happened": "After a wave of cyberattacks worldwide, Ottawa advised Canadians to keep enough cash on hand for essentials, and some bank branches then ran out of cash. Canada's big banks have reported no serious breaches so far.",
+        "outlook": "A university professor expects the cash shortages to be temporary unless further developments amplify fear. Experts describe the message as preparing for temporary, local outages, not a system collapse.",
+        "meaning": "Canada's deposit insurer covers eligible deposits up to C$100,000 per insured category if a member institution fails, but not stocks, bonds or funds, nor fraud losses. In other words, investment accounts sit outside that coverage.",
+        "sources": [
+          22,
+          23,
+          24,
+          25,
+          29
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "energy",
-        "why": "Higher crude prices tend to lift revenue and cash flow for oil and gas producers."
+        "sector": "financials",
+        "why": "Higher interest rates tend to widen the gap between what lenders earn on loans and pay on deposits, though weaker growth can raise loan losses."
       },
       {
         "sector": "industrials",
-        "why": "Rising factory sales, especially in transportation equipment, tend to support manufacturers and the firms that supply them."
+        "why": "Falling oil prices tend to lower fuel costs for airlines, railways and trucking firms."
       },
       {
-        "sector": "materials",
-        "why": "Steady demand from metal fabricators tends to support metals producers further up the supply chain."
+        "sector": "consumer_staples",
+        "why": "Makers of everyday goods tend to see steady demand when growth is soft, since households keep spending on essentials."
       }
     ],
     "headwinds": [
       {
-        "sector": "information_technology",
-        "why": "Export restrictions can cut chip makers off from large overseas customers, which weighs on expected sales."
-      },
-      {
-        "sector": "bonds",
-        "why": "When yields rise, prices of existing bonds fall, because newer bonds pay more."
-      },
-      {
         "sector": "real_estate",
-        "why": "Higher borrowing costs tend to weigh on property owners, who rely heavily on debt."
+        "why": "Property owners borrow heavily, so higher bond yields tend to raise their financing costs and weigh on property values."
+      },
+      {
+        "sector": "utilities",
+        "why": "Utilities carry large debts, so higher yields tend to raise their costs and make bonds a closer alternative for income seekers."
+      },
+      {
+        "sector": "energy",
+        "why": "Oil producers' profits tend to move with crude prices, so a sharp drop in oil can weigh on them."
+      },
+      {
+        "sector": "information_technology",
+        "why": "Tighter U.S. limits on advanced chip exports, plus higher yields that reduce the value of profits expected years away, tend to weigh on chipmakers and other tech firms."
       }
     ],
     "longTerm": [
-      "Broad index funds weight companies by size, so a long-term portfolio can carry more exposure to a single theme, such as AI chips, than its owner may realize.",
-      "Energy-driven inflation can keep interest rates higher for longer, which affects both stocks and bonds; a plan that holds a mix of assets is built to absorb that rather than dodge it.",
-      "Weekly market swings and single data releases rarely change the math of a plan measured in years."
+      "Higher-for-longer rates change the math of a plan: bonds now offer more income, while borrowing, including mortgage renewals, costs more.",
+      "A year in which Canadian, U.S. and Hong Kong stocks and gold moved in very different directions shows why a plan spreads money across regions and asset types.",
+      "Worries about cash access during cyberattacks are about day-to-day money, a different question from the long-term value of an investment portfolio."
     ],
     "positives": [
-      "Most stocks in the S&P 500 rose on Tuesday even as chip stocks fell, a sign the broader market was not moving as one.",
-      "Canada's TSX Composite is up 10.2% so far this year and barely moved on Tuesday while U.S. tech slid, a reminder that markets with different sector mixes can behave differently.",
-      "Higher bond yields mean new bonds and GICs pay more income, which over time can help savers and retirees reinvesting maturing money.",
-      "Over long periods, diversified portfolios have historically worked through sector-led selloffs, though past results never assure future ones."
+      "Canada's economy returned to growth in October and payroll jobs are higher than a year ago, so the economy is still expanding, if slowly.",
+      "U.S. growth in the third quarter was the fastest in three years, a sign that businesses and consumers have kept spending despite higher rates.",
+      "Higher yields mean savers and retirees can earn more income from newly issued bonds and GICs than when rates were lower.",
+      "Over long periods, diversified investors who stayed invested through rate cycles and scares have generally been rewarded for their patience."
     ],
     "risks": [
-      "Export curbs could grow into a renewed U.S.-China chip war, and an analyst said the selloff shows how vulnerable the AI trade remains.",
-      "A major ratings agency lowered Nvidia's credit rating and kept a negative outlook, signalling possible further downgrades for one of the market's largest companies.",
-      "The ECB has said the energy shock that began in March has proved more persistent, which could mean stronger inflation pressure and higher rates for longer.",
-      "Gold, often seen as a safe haven, is down 3.5% over five trading days, showing that no single asset reliably cushions every shock."
+      "U.S. inflation could stay well above target, leading to more rate increases than expected and pressure on both stocks and bonds at once.",
+      "Canadian growth is tracking flat, so a weaker job market could cut household spending and raise loan losses at lenders.",
+      "New U.S. limits on chip exports could weigh further on technology companies, which make up a large part of major U.S. indexes.",
+      "Further cyberattacks could disrupt payments or deepen public fear, turning temporary cash shortages into a wider loss of confidence."
     ],
     "habits": [
-      "Many long-term investors rebalance to a target mix after a big move in one area, such as a strong run in energy or a pullback in tech.",
-      "Many keep up regular contributions through ups and downs, rather than trying to time short-term swings.",
-      "Many review their plan with an advisor when life changes, such as a mortgage renewal or retirement, rather than when headlines change."
+      "After a year with big gaps between markets, many long-term investors rebalance back to their target mix rather than letting one region or sector drift too large.",
+      "Many investors keep emergency cash in a separate account so that short-term needs or disruptions do not force changes to long-term investments.",
+      "Many people saving regularly keep their contributions going through rate swings, since investing at different prices over time smooths out the ups and downs."
     ],
     "watch": [
-      "Wednesday: Canada's October GDP and payroll employment data, which show whether the economy kept growing after a choppy stretch.",
-      "Wednesday: the Bank of Canada's Summary of Deliberations, which explains the thinking behind its latest rate decision; it is a publication, not a new rate decision.",
-      "Wednesday: U.S. third-quarter GDP (third estimate) and November personal income and spending, a read on the U.S. consumer. North American markets close early Thursday and are closed Friday for Christmas."
+      "Next Wednesday: minutes of the Fed's December meeting, which may show how firmly officials lean toward more rate increases.",
+      "The following Tuesday: U.S. job openings for November, a read on whether the labour market is cooling.",
+      "Friday in about two weeks: the U.S. December jobs report, a key input for the Fed's next rate decision."
     ]
   },
   "zh": {
-    "headline": "晶片股回落、油價急升，凸顯分散投資對長線投資者的作用",
-    "intro": "周二晶片股下跌、油價與債息一周急升，加上加拿大工廠銷售輕微上升，都指向同一主題：投資組合的不同部分對同一消息會有不同反應。",
+    "headline": "美國通脹及債息高企，借貸成本或較長時間維持高位",
+    "intro": "美國通脹頑固令債息高企，加拿大經濟則表現疲弱，今年各地市場表現差距甚大。在加拿大，網絡攻擊警告亦引起大眾對現金及存款保險的疑問。",
     "events": [
       {
-        "title": "晶片股下挫，終止華爾街連升勢頭",
-        "happened": "美國科技股周二下跌，投資者因憂慮出口限制而撤出晶片股。美國眾議院周一通過法案，旨在阻止外國對手取得美國企業最先進的晶片。",
-        "outlook": "若出口管制演變為更廣泛的中美晶片爭端，人工智能相關股份或會持續波動；若憂慮消退，市場焦點可能重回企業盈利。納斯達克指數過去五個交易日仍累升6.9%。",
-        "meaning": "對定期供款的人來說，價格較低時每次供款可換得更多指數基金單位。標普500指數今年至今仍上升6.7%。",
-        "sources": [
-          14,
-          15,
-          16,
-          31,
-          33
-        ]
-      },
-      {
-        "title": "油價與債息上升",
-        "happened": "美國原油周二收報每桶84.02美元，五個交易日累升10.4%。加拿大10年期政府債息過去一周上升19個基點至3.74%。",
-        "outlook": "若能源價格持續推高通脹，債息或會維持高位，借貸成本亦可能偏高；若油價回落，壓力或會減輕。沙特原油出口升至二月以來最高，但霍爾木茲海峽的航運襲擊持續，供應仍是變數。",
-        "meaning": "債息上升會令現有債券市值下跌，靠投資收入生活的退休人士或會在結單上察覺。續期定息按揭的家庭或要面對較高利率，而影響浮息按揭的加拿大央行政策利率為2.75%。",
+        "title": "美國通脹令債息維持高位",
+        "happened": "聯儲局最重視的通脹指標按年上升3.8%，遠高於2%的目標。美國10年期國債債息維持在5.02%，一星期多前為4.84%。",
+        "outlook": "聯儲局已表示明年最少再加息兩次。若通脹持續遠高於目標，借貸成本或較長時間高企；若通脹降溫，壓力可能紓緩。",
+        "meaning": "10年期債息是按揭及其他貸款的基準，債息上升可推高借貸成本。對靠投資收入生活的退休人士而言，新發債券利息較高，但已持有的債券在債息上升時市值會下跌。",
         "sources": [
           11,
+          13,
           33,
-          34
+          50
         ]
       },
       {
-        "title": "加拿大工廠銷售輕微上升",
-        "happened": "加拿大統計局的初步估計顯示，十一月製造業銷售上升0.3%。升幅最大的是運輸設備及金屬製品行業。",
-        "outlook": "初步估計經常會修訂，完整的十一月報告將更清楚顯示工廠動力能否持續。",
-        "meaning": "對長線投資者而言，單月數據不及趨勢重要。扣除通脹後的實質本地生產總值第三季仍增長0.5%，顯示經濟雖有起伏但仍在增長。",
+        "title": "加拿大經濟回升但力度有限",
+        "happened": "加拿大經濟十月增長0.2%，部分抵銷九月0.3%的跌幅。受薪就業人數當月僅微升0.1%。",
+        "outlook": "經濟學家指第四季增長持平，或令加拿大央行按兵不動，其政策利率為2.75%。不過，加拿大10年期債息過去一星期仍跟隨美國債息上升17個基點。",
+        "meaning": "對浮息按揭家庭而言，央行按兵不動意味供款暫時不會因加息而增加，但減息亦未必出現。定息按揭利率往往跟隨債息走勢，而債息正在上升。",
         "sources": [
-          5,
-          36
+          53,
+          54,
+          55,
+          56
+        ]
+      },
+      {
+        "title": "油價回落，全年各地市場表現分歧",
+        "happened": "油價周三大幅下跌，但美國原油今年至今仍上升40.6%。股市在周二晶片股受美國眾議院限制外國取得先進晶片的法案拖累下跌後回穩。",
+        "outlook": "若油價持續回落，或有助紓緩今年部分通脹壓力；但單日跌幅未足以構成趨勢。",
+        "meaning": "今年至今多倫多綜合指數上升11.2%，標普500指數上升7.5%。恒生指數則下跌13.3%，反映不同市場在不同年份各有領先。",
+        "sources": [
+          11,
+          17,
+          57,
+          58
+        ]
+      },
+      {
+        "title": "網絡攻擊警告引發現金需求",
+        "happened": "全球接連發生網絡攻擊後，聯邦政府呼籲加拿大人備存足夠現金應付必需開支，其後部分銀行分行現金短缺。至今加拿大大型銀行未有報告嚴重入侵事件。",
+        "outlook": "一位大學教授預期現金短缺只屬暫時，除非有進一步事態加深恐慌。專家形容政府訊息是為暫時及局部的服務中斷作準備，而非系統崩潰。",
+        "meaning": "加拿大存款保險機構在成員機構倒閉時，保障合資格存款每個受保類別最高100,000加元，但不保障股票、債券或基金，亦不保障欺詐損失。換言之，投資戶口並不在這項保障之內。",
+        "sources": [
+          22,
+          23,
+          24,
+          25,
+          29
         ]
       }
     ],
     "tailwinds": [
       {
-        "sector": "energy",
-        "why": "原油價格上升，往往提高油氣生產商的收入及現金流。"
+        "sector": "financials",
+        "why": "息口上升往往擴闊貸款收益與存款成本之間的差距，但經濟轉弱亦可能增加壞賬。"
       },
       {
         "sector": "industrials",
-        "why": "工廠銷售上升，尤其是運輸設備，往往支持製造商及其供應商。"
+        "why": "油價下跌往往降低航空、鐵路及貨運公司的燃料成本。"
       },
       {
-        "sector": "materials",
-        "why": "金屬製品商的穩定需求，往往支持供應鏈上游的金屬生產商。"
+        "sector": "consumer_staples",
+        "why": "經濟疲弱時，家庭仍會繼續花費在必需品上，日用品生產商的需求往往較穩定。"
       }
     ],
     "headwinds": [
       {
-        "sector": "information_technology",
-        "why": "出口限制可能令晶片商失去大型海外客戶，拖累銷售預期。"
-      },
-      {
-        "sector": "bonds",
-        "why": "債息上升時，現有債券價格會下跌，因為新發債券的利息較高。"
-      },
-      {
         "sector": "real_estate",
-        "why": "借貸成本上升，往往對高度依賴債務的物業持有者構成壓力。"
+        "why": "物業公司借貸較多，債息上升往往推高融資成本並拖累物業價值。"
+      },
+      {
+        "sector": "utilities",
+        "why": "公用事業公司負債沉重，債息上升往往推高成本，並令債券成為追求收入人士更接近的替代選擇。"
+      },
+      {
+        "sector": "energy",
+        "why": "產油商盈利往往隨油價變動，油價急跌可能拖累其表現。"
+      },
+      {
+        "sector": "information_technology",
+        "why": "美國收緊先進晶片出口限制，加上債息上升會降低遠期盈利的現值，往往對晶片商及其他科技公司構成壓力。"
       }
     ],
     "longTerm": [
-      "大型指數基金按公司規模分配比重，長線投資組合對人工智能晶片等單一主題的投資比例，可能比持有人所想的更高。",
-      "能源帶動的通脹可能令息口較長時間維持高位，同時影響股票和債券；持有多元資產的計劃，正是為承受這類衝擊而非迴避而設。",
-      "每周市場波動和單一數據公布，很少會改變一個以年計的投資計劃。"
+      "息口較長時間維持高位會改變理財計劃的計算：債券提供更多收入，但借貸及按揭續期成本亦較高。",
+      "今年加拿大、美國及香港股市與黃金走勢截然不同，說明理財計劃為何要把資金分散於不同地區及資產類別。",
+      "網絡攻擊期間對提取現金的憂慮，關乎日常用錢，與投資組合的長遠價值屬不同問題。"
     ],
     "positives": [
-      "周二晶片股下跌之際，標普500指數大部分成分股仍上升，顯示大市並非一致行動。",
-      "多倫多綜合指數今年至今上升10.2%，周二美國科技股下跌時幾乎不變，反映行業組成不同的市場表現可以各異。",
-      "債息上升意味新債券及定期存款提供更高收入，長遠而言有助將到期資金再投資的儲蓄者和退休人士。",
-      "長遠而言，分散投資組合過往都能渡過由個別行業引發的拋售，但過往表現不代表將來。"
+      "加拿大經濟十月恢復增長，受薪就業人數亦高於一年前，顯示經濟仍在擴張，只是步伐較慢。",
+      "美國第三季經濟增長為三年來最快，顯示企業及消費者在高息環境下仍持續消費。",
+      "債息較高，意味儲蓄者及退休人士可從新發債券及保本存款獲得比低息時期更多的收入。",
+      "長遠而言，分散投資並在息口周期及市場恐慌中繼續投資的投資者，一般都能獲得耐心的回報。"
     ],
     "risks": [
-      "出口管制可能演變為新一輪中美晶片戰，有分析師指這次拋售顯示人工智能相關投資仍然脆弱。",
-      "一家主要評級機構下調英偉達的信貸評級並維持負面展望，顯示這家市場上最大型的公司之一可能再被降級。",
-      "歐洲央行表示，三月開始的能源衝擊持續時間更長，可能帶來更強通脹壓力，令息口較長時間維持高位。",
-      "黃金常被視為避險資產，但五個交易日累跌3.5%，顯示沒有單一資產能在每次衝擊中可靠地提供緩衝。"
+      "美國通脹可能持續遠高於目標，導致加息次數多於預期，令股票及債券同時受壓。",
+      "加拿大經濟增長持平，若就業市場轉弱，可能削減家庭消費並增加貸款機構的壞賬。",
+      "美國新的晶片出口限制可能進一步拖累科技公司，而科技股佔美國主要指數相當大比重。",
+      "若再發生網絡攻擊，可能干擾支付系統或加深公眾恐慌，令暫時的現金短缺演變為更廣泛的信心問題。"
     ],
     "habits": [
-      "不少長線投資者在某類資產大幅波動後，會把組合調整回目標比例，例如能源股急升或科技股回落之後。",
-      "不少人無論市況好壞都維持定期供款，而非嘗試捕捉短期波動。",
-      "不少人會在人生出現變化時，例如按揭續期或退休，與顧問檢討計劃，而非因新聞標題而改變。"
+      "在各地市場表現差距甚大的一年後，不少長線投資者會把組合重新調整至目標比例，避免單一地區或行業比重過大。",
+      "不少投資者會把應急現金放在獨立戶口，以免短期需要或服務中斷迫使他們變動長線投資。",
+      "不少定期儲蓄的人在息口波動期間仍繼續供款，因為在不同價位分段投入資金有助平滑市場起跌。"
     ],
     "watch": [
-      "周三：加拿大十月本地生產總值及受薪就業數據，顯示經濟在起伏之後是否繼續增長。",
-      "周三：加拿大央行公布議息討論摘要，解釋最近一次利率決定背後的考慮；這是刊物，並非新的利率決定。",
-      "周三：美國第三季本地生產總值第三次估算及十一月個人收入與開支，反映美國消費者狀況。北美市場周四提早收市，周五聖誕節休市。"
+      "下周三：聯儲局公布十二月議息會議紀錄，可顯示官員對進一步加息的取態有多堅定。",
+      "再下一個周二：美國十一月職位空缺數據，反映勞工市場是否降溫。",
+      "約兩星期後的周五：美國十二月就業報告，是聯儲局下次議息的重要參考。"
     ]
   },
   "sources": [
     {
-      "id": 5,
-      "title": "The Weekly Review, November 30 to December 4, 2026 - Statistics Canada",
-      "url": "https://www.statcan.gc.ca/o1/en/plus/10711-weekly-review-november-30-december-4-2026",
-      "published": "18 days ago"
-    },
-    {
       "id": 11,
-      "title": "Stock market today: Dow, S&P 500, and Nasdaq slip on Nvidia ...",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html",
+      "title": "Stock market news: Wall Street drifts in quiet, mixed trading",
+      "url": "https://www.ctvnews.ca/business/article/wall-street-drifts-in-quiet-mixed-trading-in-its-last-full-day-of-the-week/",
       "published": "0 days ago"
     },
     {
-      "id": 14,
-      "title": "Drops for Nvidia and other chip stocks threaten Wall Street’s ...",
-      "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak/",
+      "id": 13,
+      "title": "Stock market today: Live updates",
+      "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
       "published": "0 days ago"
     },
     {
-      "id": 15,
-      "title": "Prospect of renewed US-China chip war hit stocks",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-pause-global-rebound-072122670.html",
-      "published": "0 days ago"
-    },
-    {
-      "id": 16,
-      "title": "Nasdaq falls for the first time in 5 days as chip stocks react ...",
+      "id": 17,
+      "title": "Stock market news for Dec. 22, 2026",
       "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
       "published": "0 days ago"
     },
     {
-      "id": 31,
-      "title": "Chipmaker stocks pressured as U.S. tightens controls of exports to China",
-      "url": "https://globalnews.ca/news/12202577/wall-street-ai-chips-china/",
-      "published": "2026-12-22"
+      "id": 22,
+      "title": "Liberals' cyberattack messaging 'caused more panic and fear,' ...",
+      "url": "https://www.cbc.ca/news/politics/poilievre-criticizes-liberal-cyberattack-messaging-9.7470944",
+      "published": "1 days ago"
     },
     {
-      "id": 33,
-      "title": "Market data: closing levels and changes (Yahoo Finance)",
-      "url": "https://finance.yahoo.com/markets/world-indices/",
+      "id": 23,
+      "title": "Some bank branches running out of cash after Ottawa’s cyberattack ...",
+      "url": "https://globalnews.ca/news/12203704/canada-bank-cash-shortages-emergency-adviceberattack-warning/",
+      "published": "0 days ago"
+    },
+    {
+      "id": 24,
+      "title": "CDIC cyberattack: What does federal deposit insurer cover?",
+      "url": "https://www.ctvnews.ca/business/article/what-does-the-canada-deposit-insurance-corporation-actually-cover-heres-what-experts-say/",
+      "published": "1 days ago"
+    },
+    {
+      "id": 25,
+      "title": "Despite 'unusual government messaging,' cybersecurity experts say ...",
+      "url": "https://www.cbc.ca/news/business/canada-bank-account-safety-9.7464941",
+      "published": "6 days ago"
+    },
+    {
+      "id": 29,
+      "title": "Feds, bank representatives assuring Canadians on money security ...",
+      "url": "https://www.cbc.ca/lite/story/9.7469533",
       "published": null
     },
     {
-      "id": 34,
+      "id": 33,
+      "title": "Fed interest rate decision December 2026: Live updates",
+      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+      "published": "13 days ago"
+    },
+    {
+      "id": 50,
+      "title": "Monthly U.S. PCE inflation slows in November, but price pressures remain elevated",
+      "url": "https://www.theglobeandmail.com/business/article-us-pce-inflation-november-2026/",
+      "published": "2026-12-23"
+    },
+    {
+      "id": 53,
+      "title": "Gross domestic product by industry, October 2026",
+      "url": "https://www.statcan.gc.ca/daily-quotidien/261223/dq261223a-eng.htm",
+      "published": "2026-12-23"
+    },
+    {
+      "id": 54,
+      "title": "Payroll employment, earnings and hours, and job vacancies, October 2026",
+      "url": "https://www.statcan.gc.ca/daily-quotidien/261223/dq261223b-eng.htm",
+      "published": "2026-12-23"
+    },
+    {
+      "id": 55,
+      "title": "Economic growth tracking flat in fourth quarter after October rebound",
+      "url": "https://www.theglobeandmail.com/business/article-canada-gdp-growth-october-2026/",
+      "published": "2026-12-23"
+    },
+    {
+      "id": 56,
       "title": "Bank of Canada: exchange rate, bond yield and policy rate",
       "url": "https://www.bankofcanada.ca/rates/",
       "published": null
     },
     {
-      "id": 36,
-      "title": "Monthly Survey of Manufacturing: Advance indicator, November 2026",
-      "url": "https://www.statcan.gc.ca/daily-quotidien/261222/dq261222e-eng.htm",
+      "id": 57,
+      "title": "Market data: closing levels and changes (Yahoo Finance)",
+      "url": "https://finance.yahoo.com/markets/world-indices/",
+      "published": null
+    },
+    {
+      "id": 58,
+      "title": "Chipmaker stocks pressured as U.S. tightens controls of exports to China",
+      "url": "https://globalnews.ca/news/12202577/wall-street-ai-chips-china/",
       "published": "2026-12-22"
     }
   ],
   "usage": {
-    "inputTokens": 53584,
-    "outputTokens": 18609,
-    "searches": 3,
-    "estimatedUsd": 0.457
+    "inputTokens": 132996,
+    "outputTokens": 31736,
+    "searches": 5,
+    "estimatedUsd": 0.875
   },
   "research": {
-    "from": "2026-12-20",
+    "from": "2026-12-21",
     "covered": [
-      "Bank of Japan lifts rates to a 31-year high",
-      "Canadian retail sales dip in October",
-      "Stocks end a volatile week higher"
+      "Chip stocks end Wall Street's winning streak",
+      "Oil and bond yields climb",
+      "Canadian factory sales edge up"
     ]
   }
 }

@@ -1,300 +1,260 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T17:48:06Z",
-  "asOf": "2026-12-26",
+  "generatedAt": "2026-12-27T18:12:05Z",
+  "asOf": "2026-12-27",
   "model": "claude-opus-5-5",
   "researchModel": "claude-sonnet-5-5",
   "en": {
-    "headline": "Stocks ended a short holiday week higher, but high bond yields and cyber worries show why balance matters",
-    "intro": "Stocks rose through a holiday-shortened week, while bond yields stayed high and a cyber-attack warning led some Canadians to withdraw cash. Together they show that markets can climb even as new risks appear.",
+    "headline": "Both central banks are raising rates to contain inflation, and some Canadian households are feeling it",
+    "intro": "With markets closed for the holidays, the focus is on rising interest rates. The Fed releases minutes of its rate-hike meeting on Wednesday, while signs of strain are appearing among Canadian households.",
     "events": [
       {
-        "title": "Stocks finish a short week higher",
-        "happened": "The S&P/TSX Composite rose 2.7% over five trading days, bringing its gain this year to 11.8%. The S&P 500 rose 3.3% over the same stretch and is up 8.6% this year.",
-        "outlook": "The last trading days of the year and the first days of the next are often called a 'Santa Claus rally' window, but seasonal patterns are unreliable. If U.S.–China trade tensions stay calm, the mood could stay supportive; if they flare up, gains can reverse quickly.",
-        "meaning": "One good week changes little for a plan measured in years. The Hang Seng is down 11.4% this year while Canadian stocks have gained, a reminder that markets in different regions can move very differently.",
+        "title": "Fed minutes due Wednesday",
+        "happened": "The U.S. Federal Reserve (the Fed) will release the minutes, a detailed record, of its December meeting on Wednesday. At that meeting it voted unanimously to raise its key rate by a quarter of a percentage point to a range of 4% to 4.25%, its second hike this year.",
+        "outlook": "If the minutes show strong support for more hikes, bond yields and borrowing costs could stay high; if they show more caution, some pressure could ease. Officials' median projection points to a 4.6% rate.",
+        "meaning": "Fed decisions often ripple into Canadian borrowing costs and the Canadian dollar. For people saving regularly, one set of minutes matters far less than the direction of inflation over several years.",
         "sources": [
-          51,
-          52,
-          55
+          6,
+          31
         ]
       },
       {
-        "title": "Cyber-attack warning sends Canadians to the cash machine",
-        "happened": "Ottawa told people to keep a modest amount of cash on hand in case a cyber-attack disrupts online banking, and the Bank of Canada said withdrawals surged above normal holiday demand, leaving some branches short. Separately, a large payment processor is still restoring some services after unauthorized access to its systems.",
-        "outlook": "The Bank of Canada says it is working to meet demand, and one economist expects shortages to be short-lived. If card-payment disruptions drag on, small businesses and holiday retail could feel it.",
-        "meaning": "The cash shortage has been described as a logistics issue, not a solvency issue, and eligible deposits stay protected by deposit insurance even after a cyberattack. For long-term investors, it is a test of confidence rather than a sign of cracks in the banking system.",
+        "title": "Bank of Canada ready to assess before acting again",
+        "happened": "The Bank of Canada raised its policy rate by 25 basis points to 2.75% earlier this month, its second increase in a row. Its meeting summary shows members were ready to assess new information before considering further moves.",
+        "outlook": "If energy costs keep spreading into other prices, another hike at the January decision is possible; if inflation pressure cools, the Bank has room to wait. Governor Tiff Macklem has said every rate decision is live.",
+        "meaning": "Households with variable-rate mortgages feel these hikes most directly. Savers and retirees drawing income, on the other hand, may earn more on cash and fixed-income holdings.",
         "sources": [
-          31,
-          35,
-          56
+          32,
+          33,
+          38,
+          48
         ]
       },
       {
-        "title": "Bond yields stay high in Canada and the U.S.",
-        "happened": "Canada's 10-year government bond yield ended Thursday at 3.70%, up 3 basis points over the week (a basis point is one-hundredth of a percentage point). In the U.S., the 10-year yield was 5.02% on Tuesday.",
-        "outlook": "Oil is up 40.9% this year, and the Bank of Canada has warned that higher costs may pass through to consumer prices. If inflation stays sticky, yields could stay high; if it cools, pressure on yields could ease.",
-        "meaning": "Higher yields lower the price of bonds already held, but new money in bonds and savings earns more, which matters for retirees drawing income. The Bank of Canada's policy rate is 2.75%, so households with variable-rate mortgages are watching whether inflation pressure lasts.",
+        "title": "Signs of holiday strain for Canadian households",
+        "happened": "Boxing Day discounts were mostly modest, shoppers are turning to AI price-tracking tools, and an alternative lender reports surging demand for second mortgages from strapped homeowners.",
+        "outlook": "If higher prices and borrowing costs keep squeezing budgets, spending on non-essentials could slow in the new year. The Bank of Canada still describes consumption as resilient, so for now these are scattered signs.",
+        "meaning": "Second mortgages usually carry higher rates, so rising demand points to pressure on some homeowners. For long-term investors, household strain is one of several forces markets weigh over time.",
         "sources": [
-          20,
+          32,
           52,
           53,
           54
-        ]
-      },
-      {
-        "title": "Wholesale sales rise in an early estimate",
-        "happened": "Statistics Canada's early estimate shows wholesale sales rose 1.3% in November, led by vehicles and parts and by building materials. The figure leaves out oil, grain and oilseed.",
-        "outlook": "This is a preliminary number and can be revised. If demand for goods holds up, it could ease worries that Canada's economy is losing steam heading into the new year, though other reports point to slowing growth.",
-        "meaning": "One month of data says little about returns over five years or more; it is one small piece of a larger picture.",
-        "sources": [
-          28,
-          57
         ]
       }
     ],
     "tailwinds": [
       {
         "sector": "energy",
-        "why": "Higher oil prices tend to lift revenue and cash flow for oil and gas producers."
+        "why": "Higher oil prices tend to lift revenue and cash flow for oil and gas producers, a large part of the Canadian stock market."
       },
       {
-        "sector": "industrials",
-        "why": "Steady demand for building materials and equipment tends to support companies that make and distribute them."
-      },
-      {
-        "sector": "information_technology",
-        "why": "Cyber threats tend to push businesses and governments to spend more on security and payment technology."
+        "sector": "financials",
+        "why": "Higher rates can widen the gap between what lenders earn on loans and pay on deposits, though rising household strain can also raise loan losses."
       }
     ],
     "headwinds": [
       {
         "sector": "real_estate",
-        "why": "High bond yields tend to raise borrowing costs for property owners, who rely heavily on debt."
+        "why": "Higher rates raise borrowing costs for property owners and buyers, and the Fed chair has said housing is struggling more than other asset markets."
       },
       {
         "sector": "utilities",
-        "why": "Utilities borrow heavily and pay steady dividends, so higher yields tend to weigh on them as bonds offer competing income."
+        "why": "Utilities borrow heavily and are often valued like bonds, so rising bond yields tend to weigh on them."
       },
       {
         "sector": "consumer_discretionary",
-        "why": "Payment outages tend to disrupt store sales, returns and refunds, hitting retailers and small businesses."
+        "why": "When prices and loan payments rise, households often trim spending on non-essentials such as travel, furniture and gifts."
       }
     ],
     "longTerm": [
-      "Higher yields mean the bond part of a balanced plan now pays more income than in years of very low rates, which can help cushion stock swings.",
-      "Scares like a cyber-attack warning test confidence, but over long periods stock returns have been driven mainly by business earnings, not short-lived headlines.",
-      "Energy-driven inflation could shape interest rates in the year ahead, and a diversified mix holds assets that react to it in different ways."
+      "Rate-hike cycles have come and gone many times; a plan built for five years or more is designed to work through them rather than around them.",
+      "Higher interest rates change the balance between stocks and fixed income in a portfolio, which is one reason a mix of asset types can steady the ride.",
+      "Canadian and U.S. policy are moving together for now, but the Canadian dollar, oil and housing can make the effects in Canada differ from those in the U.S."
     ],
     "positives": [
-      "Canada has layers of protection, including a central bank that supplies cash and deposit insurance, which help keep short scares from becoming lasting damage.",
-      "Over long periods, stock markets have rewarded patience through earnings growth and reinvested dividends, despite frequent worries along the way.",
-      "Diversification means a setback in one region or sector is usually offset in part by others.",
-      "Regular contributions put money to work at many different prices, which smooths out the effect of market timing."
+      "The S&P/TSX Composite was up 11.8% so far this year at Thursday's close, even with two Bank of Canada rate hikes, a reminder that markets can grow through periods of tightening.",
+      "Both central banks are acting early to keep energy costs from spreading into all prices, and the Fed's own projections see core inflation slipping to 2.7% next year.",
+      "Higher yields mean new money in bonds and savings can earn more income: the Government of Canada 10-year bond yield was 3.70% on Thursday.",
+      "Spreading investments across regions and sectors means weakness in rate-sensitive areas can be partly offset by strength elsewhere, such as energy."
     ],
     "risks": [
-      "If oil-driven costs keep passing through to consumer prices, interest rates and yields could stay high, pressuring borrowers and stock prices.",
-      "Cyberattacks on payment systems could spread or last longer, hurting confidence and small-business sales.",
-      "Signs that Canada's economy is losing steam heading into the new year could weigh on company profits and jobs.",
-      "Gains can reverse quickly: even gold, often seen as a safe haven, is down 16.0% this year."
+      "The Fed sees at least two more increases next year, and its hikes can lift longer-term borrowing costs for mortgages, auto loans and business borrowing.",
+      "Oil was up 40.4% so far this year at Thursday's close; if high energy prices keep feeding into other goods and services, inflation could stay above target for longer.",
+      "The U.S. 10-year Treasury yield reached 5.02% on Tuesday, up 18 basis points over the week; rising yields can weigh on both stock and bond prices.",
+      "Every measure of U.S. inflation is above 3%, and the Fed has a long way to go to bring it back to its 2% target."
     ],
     "habits": [
-      "Many long-term investors rebalance back to their target mix after a strong run pushes stocks above their planned share.",
-      "Many households keep emergency cash in a separate account, so short disruptions do not force them to touch long-term investments.",
-      "Many investors review their plan with an advisor when their life changes, rather than when headlines change."
+      "Many long-term investors keep up regular contributions through rate cycles, so new money goes in at a range of prices over time.",
+      "Many keep emergency cash separate from long-term investments, which can matter more when loan costs rise and budgets tighten.",
+      "Many review their plan with an advisor when life changes, such as at a mortgage renewal, rather than when rate headlines change."
     ],
     "watch": [
-      "Tuesday: Canadian markets reopen after Monday's closure, and close again Friday for New Year's Day; thin holiday trading can make price moves larger.",
-      "Tuesday after next: U.S. job openings report, which shows whether the labour market is still tight and shapes the Federal Reserve's thinking on rates.",
-      "Friday after next: Canada's Labour Force Survey and the U.S. jobs report, both key inputs for the Bank of Canada and the Federal Reserve."
+      "Wednesday: the Fed releases minutes of its December meeting, showing how firmly officials lean toward more hikes.",
+      "Tuesday: U.S. home price indices for October, a read on a housing market the Fed chair says is struggling.",
+      "Friday of the following week: Canada's Labour Force Survey for December, a key check on how the economy is handling higher rates."
     ]
   },
   "zh": {
-    "headline": "股市假期短周收高，但債息高企及網絡攻擊憂慮凸顯平衡配置的價值",
-    "intro": "股市在假期縮短的一周內上升，但債息維持高企，加上網絡攻擊警告令部分加拿大人提取現金。這些消息顯示，即使新風險出現，市場仍可上升。",
+    "headline": "加美央行相繼加息遏抑通脹，部分加拿大家庭開始感受壓力",
+    "intro": "假期休市，焦點落在息口上升。聯儲局星期三公布加息會議紀錄，而加拿大家庭已出現財務壓力的跡象。",
     "events": [
       {
-        "title": "股市短周收高",
-        "happened": "多倫多綜合指數在五個交易日內上升2.7%，今年至今累升11.8%。標普500指數同期上升3.3%，今年累升8.6%。",
-        "outlook": "年尾最後數個交易日及新年首數日常被稱為「聖誕老人升市」時段，但季節規律並不可靠。若中美貿易關係保持緩和，市場氣氛或可維持；若局勢再度緊張，升幅可以迅速逆轉。",
-        "meaning": "對以年計的投資計劃而言，一星期的升幅影響不大。恒生指數今年下跌11.4%，與加拿大股市的升幅形成對比，提醒不同地區市場可以走勢迥異。",
+        "title": "聯儲局星期三公布會議紀錄",
+        "happened": "美國聯儲局將於星期三公布本月議息會議的紀錄（即會議的詳細記錄）。該會議一致通過加息四分之一個百分點至4%至4.25%的目標範圍，是今年第二次加息。",
+        "outlook": "若紀錄顯示官員大力支持再加息，債息及借貸成本或會維持高企；若取態較審慎，部分壓力可能紓緩。官員預測中位數指向4.6%的利率。",
+        "meaning": "聯儲局的決定往往影響加拿大的借貸成本和加元匯價。對定期儲蓄投資的人而言，一份會議紀錄遠不及未來數年的通脹走向重要。",
         "sources": [
-          51,
-          52,
-          55
+          6,
+          31
         ]
       },
       {
-        "title": "網絡攻擊警告令加拿大人提取現金",
-        "happened": "聯邦政府呼籲市民備存「適量」現金，以防網絡攻擊干擾網上銀行；加拿大央行表示提款需求遠超一般節日水平，部分分行現金短缺。另外，一家大型支付處理公司的系統遭未經授權存取，部分服務仍在恢復中。",
-        "outlook": "加拿大央行表示正設法應付需求，有經濟學家預期短缺只屬短暫。若刷卡付款受阻持續，小型企業及節日零售或會受影響。",
-        "meaning": "有關方面形容現金短缺是物流問題而非償付能力問題，合資格存款即使遇上網絡攻擊仍受存款保險保障。對長線投資者而言，這是信心考驗，而非銀行體系出現裂縫的跡象。",
+        "title": "加拿大央行先評估再行動",
+        "happened": "加拿大央行本月較早時把政策利率上調25個基點至2.75%，是連續第二次加息。會議摘要顯示，成員準備先評估新數據，才考慮進一步調整。",
+        "outlook": "若能源成本持續擴散至其他物價，一月議息時有可能再加息；若通脹壓力降溫，央行有空間觀望。行長麥克勒姆表示每次議息都有變數。",
+        "meaning": "浮息按揭家庭最直接感受到加息影響；另一方面，儲蓄者及靠投資收入生活的退休人士，可從現金及定息資產賺取較高利息。",
         "sources": [
-          31,
-          35,
-          56
+          32,
+          33,
+          38,
+          48
         ]
       },
       {
-        "title": "加美債息維持高企",
-        "happened": "加拿大10年期政府債息周四收報3.70%，按周上升3個基點（一個基點即百分之一個百分點）。美國10年期債息周二報5.02%。",
-        "outlook": "油價今年上升40.9%，加拿大央行曾警告成本上升或會轉嫁至消費物價。若通脹持續頑固，債息或維持高企；若通脹降溫，債息壓力或會紓緩。",
-        "meaning": "債息上升會壓低現有債券價格，但新投入債券及儲蓄的資金可獲較高回報，對靠投資收入生活的退休人士尤其相關。加拿大央行政策利率為2.75%，浮息按揭家庭會關注通脹壓力是否持續。",
+        "title": "加拿大家庭假期出現壓力跡象",
+        "happened": "節禮日折扣大多不算大，購物者轉用人工智能格價工具，另有一家另類貸款機構表示，財政緊絀的業主對二按需求急增。",
+        "outlook": "若物價及借貸成本持續擠壓家庭預算，新一年非必需品消費或會放緩。不過加拿大央行仍形容消費具韌性，目前這些只是零星跡象。",
+        "meaning": "二按利率通常較高，需求上升反映部分業主承受壓力。對長線投資者而言，家庭財務壓力只是市場長期衡量的多項因素之一。",
         "sources": [
-          20,
+          32,
           52,
           53,
           54
-        ]
-      },
-      {
-        "title": "批發銷售初步估計上升",
-        "happened": "加拿大統計局初步估計，上月批發銷售上升1.3%，主要由汽車及零件和建築材料帶動。數字不包括石油、穀物及油籽。",
-        "outlook": "這是初步數字，日後或會修訂。若商品需求保持穩健，可紓緩外界對加拿大經濟踏入新年時動力減弱的憂慮，但其他報告顯示增長正在放緩。",
-        "meaning": "單月數據對五年或以上的回報說明有限，只是整體圖像中的一小部分。",
-        "sources": [
-          28,
-          57
         ]
       }
     ],
     "tailwinds": [
       {
         "sector": "energy",
-        "why": "油價上升往往提高石油及天然氣生產商的收入和現金流。"
+        "why": "油價上升往往帶動油氣生產商的收入和現金流，而能源股在加拿大股市佔比甚大。"
       },
       {
-        "sector": "industrials",
-        "why": "建築材料及設備需求穩定，往往支持生產及分銷這些產品的企業。"
-      },
-      {
-        "sector": "information_technology",
-        "why": "網絡威脅往往促使企業及政府增加保安及支付科技方面的開支。"
+        "sector": "financials",
+        "why": "息口上升可擴闊貸款機構的貸存息差，但家庭壓力增加亦可能推高壞帳。"
       }
     ],
     "headwinds": [
       {
         "sector": "real_estate",
-        "why": "債息高企往往推高物業業主的借貸成本，而他們相當依賴債務。"
+        "why": "加息推高業主及置業人士的借貸成本，聯儲局主席亦表示樓市比其他資產市場更吃力。"
       },
       {
         "sector": "utilities",
-        "why": "公用事業借貸多且派發穩定股息，債息上升時債券提供競爭收益，往往對其構成壓力。"
+        "why": "公用事業借貸較多，估值常與債券相似，債息上升往往對其構成壓力。"
       },
       {
         "sector": "consumer_discretionary",
-        "why": "支付系統故障往往干擾店舖銷售、退貨及退款，打擊零售商及小型企業。"
+        "why": "物價及供款上升時，家庭往往削減旅遊、傢俬及禮物等非必需開支。"
       }
     ],
     "longTerm": [
-      "債息上升意味平衡組合中的債券部分，收益比超低息年代為高，有助緩衝股市波動。",
-      "網絡攻擊警告等事件會考驗信心，但長遠而言，股票回報主要由企業盈利推動，而非短暫的新聞。",
-      "能源帶動的通脹或會左右來年息口，分散的組合持有對此反應各異的資產。"
+      "加息周期過去曾多次出現又結束；為五年或以上而設的計劃，本身就是為了穿越這些周期，而非避開它們。",
+      "息口上升會改變股票與定息資產在組合中的相對比重，這正是配置不同資產有助平穩表現的原因之一。",
+      "加美政策目前方向一致，但加元、油價及樓市因素，可令加拿大所受影響與美國不同。"
     ],
     "positives": [
-      "加拿大有多重保障，包括供應現金的央行及存款保險，有助避免短暫恐慌演變成持久損害。",
-      "長遠而言，儘管不時出現憂慮，股市透過盈利增長及股息再投資回報耐心的投資者。",
-      "分散投資意味某一地區或行業的挫折，通常可由其他部分抵銷部分影響。",
-      "定期供款令資金在不同價位投入市場，有助減低入市時機的影響。"
+      "截至星期四收市，多倫多綜合指數今年至今上升11.8%，即使加拿大央行已兩度加息，可見市場在緊縮期間仍可增長。",
+      "兩地央行及早行動，防止能源成本擴散至整體物價；聯儲局自己預測核心通脹明年回落至2.7%。",
+      "債息上升意味新投入債券及儲蓄的資金可賺取更多收益：加拿大10年期政府債券息率星期四為3.70%。",
+      "跨地區及行業分散投資，意味着受息口影響的板塊表現疲弱時，可部分由能源等其他板塊抵銷。"
     ],
     "risks": [
-      "若油價帶動的成本持續轉嫁至消費物價，利率及債息或維持高企，對借貸人及股價構成壓力。",
-      "針對支付系統的網絡攻擊或會擴散或持續更久，打擊信心及小型企業銷售。",
-      "加拿大經濟踏入新年時動力減弱的跡象，或會拖累企業盈利及就業。",
-      "升幅可以迅速逆轉：即使常被視為避險資產的黃金，今年亦下跌16.0%。"
+      "聯儲局預期明年至少再加息兩次，而其加息可推高按揭、汽車貸款及企業借貸的長期成本。",
+      "截至星期四收市，油價今年至今上升40.4%；若高能源價格持續傳導至其他商品及服務，通脹可能更長時間高於目標。",
+      "美國10年期國債息率星期二達5.02%，一周內上升18個基點；債息上升可同時拖累股價及債券價格。",
+      "美國各項通脹指標均高於3%，聯儲局要令通脹回落至2%目標仍有一段長路。"
     ],
     "habits": [
-      "不少長線投資者在股市強勁上升、令股票比重超出計劃時，會把組合重新平衡至目標比例。",
-      "不少家庭把應急現金存放在獨立戶口，短暫的干擾便不致迫使他們動用長線投資。",
-      "不少投資者會在人生出現變化時與理財顧問檢討計劃，而非因新聞標題而改變。"
+      "許多長線投資者在息口周期中仍維持定期供款，令新資金在不同價位分段投入。",
+      "許多人把應急現金與長線投資分開存放，在借貸成本上升、預算收緊時尤其重要。",
+      "許多人在人生出現變化（例如按揭續期）時與顧問檢討計劃，而非因利率新聞而改變。"
     ],
     "watch": [
-      "星期二：加拿大股市在星期一休市後恢復交易，星期五元旦再度休市；假期成交淡靜，價格波動或會較大。",
-      "下下星期二：美國職位空缺報告，反映勞工市場是否仍然緊張，影響聯儲局對息口的考慮。",
-      "下下星期五：加拿大勞動力調查及美國就業報告，兩者都是加拿大央行及聯儲局的重要參考。"
+      "星期三：聯儲局公布本月會議紀錄，顯示官員對再加息的取態有多堅定。",
+      "星期二：美國公布十月樓價指數，反映聯儲局主席形容正陷困境的樓市狀況。",
+      "再下星期五：加拿大公布十二月勞動力調查，是檢視經濟如何應對加息的重要數據。"
     ]
   },
   "sources": [
     {
-      "id": 20,
-      "title": "Macklem says oil price pressures are lingering on inflation forecast",
-      "url": "https://www.bnnbloomberg.ca/business/economics/2026/11/24/macklem-says-inflation-forecast-is-lower-but-oil-price-pressures-are-lingering/",
-      "published": "31 days ago"
-    },
-    {
-      "id": 28,
-      "title": "Canada stock futures edge higher on Christmas Eve on bullion rally, ...",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/canada-stock-futures-edge-higher-123737104.html",
-      "published": "2 days ago"
+      "id": 6,
+      "title": "Federal Reserve minutes dominate a holiday-shortened week, providing ...",
+      "url": "https://ca.finance.yahoo.com/news/federal-minutes-dominate-holiday-shortened-090038141.html",
+      "published": "1 days ago"
     },
     {
       "id": 31,
-      "title": "Demand for cash jumps in Canada after cyber-attack warning",
-      "url": "https://ca.finance.yahoo.com/news/canadian-banks-seek-ease-cash-191639278.html",
-      "published": "1 days ago"
+      "title": "Fed interest rate decision December 2026: Live updates",
+      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+      "published": "17 days ago"
     },
     {
-      "id": 35,
-      "title": "Dozens of businesses affected by Moneris data breach, CFIB head says",
-      "url": "https://ca.finance.yahoo.com/news/dozens-businesses-affected-moneris-data-220256275.html",
-      "published": "1 days ago"
+      "id": 32,
+      "title": "Monetary Policy Decision Press Conference Opening Statement - Bank ...",
+      "url": "https://www.bankofcanada.ca/2026/12/opening-statement-2026-12-09/",
+      "published": "18 days ago"
     },
     {
-      "id": 51,
-      "title": "Wall Street closed positive ahead of Christmas break on trade optimism",
-      "url": "https://globalnews.ca/news/12206125/stock-markets-wall-street-christmas/",
-      "published": "2026-12-24"
+      "id": 33,
+      "title": "Bank of Canada raises the policy rate by 25 basis points to 2¾% ...",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "published": "18 days ago"
+    },
+    {
+      "id": 38,
+      "title": "Summary of Governing Council deliberations: Fixed announcement ...",
+      "url": "https://www.bankofcanada.ca/2026/12/summary-of-governing-council-deliberations-fixed-announcement-date-of-december-9-2026/",
+      "published": "3 days ago"
+    },
+    {
+      "id": 48,
+      "title": "‘Every interest-rate decision is live’: Macklem on monetary policy in a volatile world",
+      "url": "https://www.theglobeandmail.com/business/article-tiff-macklem-bank-of-canada-2026-monetary-policy-interest-rates/",
+      "published": "2026-12-26"
     },
     {
       "id": 52,
-      "title": "Market data: closing levels and changes (Yahoo Finance)",
-      "url": "https://finance.yahoo.com/markets/world-indices/",
-      "published": null
+      "title": "Canada’s Boxing Day may be losing momentum as some consumers walk out empty-handed",
+      "url": "https://www.theglobeandmail.com/canada/article-canada-boxing-day-momentum-consumers/",
+      "published": "2026-12-26"
     },
     {
       "id": 53,
-      "title": "Bank of Canada: exchange rate, bond yield and policy rate",
-      "url": "https://www.bankofcanada.ca/rates/",
-      "published": null
+      "title": "Inflation-weary shoppers turn to AI agents to spot discounts",
+      "url": "https://www.theglobeandmail.com/business/article-inflation-weary-shoppers-turn-to-ai-agents-to-spot-discounts/",
+      "published": "2026-12-26"
     },
     {
       "id": 54,
-      "title": "FRED, Federal Reserve Bank of St. Louis: U.S. Treasury yield and federal funds rate",
-      "url": "https://fred.stlouisfed.org/series/DGS10",
-      "published": null
-    },
-    {
-      "id": 55,
-      "title": "Will a ‘Santa Claus rally’ give a boost to the stock markets this year?",
-      "url": "https://globalnews.ca/news/12205619/santa-claus-rally-2026/",
-      "published": "2026-12-24"
-    },
-    {
-      "id": 56,
-      "title": "Small businesses struggle with transactions as Moneris outage drags on",
-      "url": "https://www.theglobeandmail.com/business/article-moneris-outage-canadian-small-business-impact/",
-      "published": "2026-12-24"
-    },
-    {
-      "id": 57,
-      "title": "Wholesale trade: Advance indicator, November 2026",
-      "url": "https://www.statcan.gc.ca/daily-quotidien/261224/dq261224b-eng.htm",
-      "published": "2026-12-24"
+      "title": "Alternative lender CMI sees growing demand for second mortgages from strapped homeowners",
+      "url": "https://www.theglobeandmail.com/business/article-alternative-lender-cmi-sees-growing-demand-for-second-mortgages-from/",
+      "published": "2026-12-26"
     }
   ],
   "usage": {
-    "inputTokens": 106120,
-    "outputTokens": 19124,
+    "inputTokens": 110398,
+    "outputTokens": 24021,
     "searches": 5,
-    "estimatedUsd": 0.582
+    "estimatedUsd": 0.718
   },
   "research": {
-    "from": "2026-12-24",
+    "from": "2026-12-25",
     "covered": [
-      "Bank of Canada explains its rate hike",
-      "Stocks rise on a longer U.S.–China truce",
-      "Canada grows slowly, U.S. growth stays strong",
-      "Bank of Japan ties its rate path to AI"
+      "Stocks finish a short week higher",
+      "Cyber-attack warning sends Canadians to the cash machine",
+      "Bond yields stay high in Canada and the U.S.",
+      "Wholesale sales rise in an early estimate"
     ]
   }
 }

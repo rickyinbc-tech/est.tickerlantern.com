@@ -1,260 +1,299 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T18:12:05Z",
-  "asOf": "2026-12-27",
+  "generatedAt": "2026-12-28T22:48:15Z",
+  "asOf": "2026-12-28",
   "model": "claude-opus-5-5",
   "researchModel": "claude-sonnet-5-5",
   "en": {
-    "headline": "Both central banks are raising rates to contain inflation, and some Canadian households are feeling it",
-    "intro": "With markets closed for the holidays, the focus is on rising interest rates. The Fed releases minutes of its rate-hike meeting on Wednesday, while signs of strain are appearing among Canadian households.",
+    "headline": "A U.S. strike on Cuba brought only a mild market dip, a reminder that one headline rarely reshapes a plan",
+    "intro": "Markets returned from the Christmas break to a U.S. strike on Cuba and new chip export curbs, but the moves were small. Oil and gold slipped, and fresh U.S. trade data showed how heavily the AI build-out relies on imported equipment.",
     "events": [
       {
-        "title": "Fed minutes due Wednesday",
-        "happened": "The U.S. Federal Reserve (the Fed) will release the minutes, a detailed record, of its December meeting on Wednesday. At that meeting it voted unanimously to raise its key rate by a quarter of a percentage point to a range of 4% to 4.25%, its second hike this year.",
-        "outlook": "If the minutes show strong support for more hikes, bond yields and borrowing costs could stay high; if they show more caution, some pressure could ease. Officials' median projection points to a 4.6% rate.",
-        "meaning": "Fed decisions often ripple into Canadian borrowing costs and the Canadian dollar. For people saving regularly, one set of minutes matters far less than the direction of inflation over several years.",
+        "title": "Cuba strike and chip export curbs weigh on Wall Street",
+        "happened": "The U.S. launched predawn airstrikes on Cuba, and President Trump said further strikes were not expected; he also said he would let a sweeping chip export controls bill proceed. The S&P 500 fell 0.16% on Monday, with chipmakers, airlines and cruise lines among the decliners.",
+        "outlook": "If the conflict stays contained, as markets seem to assume, attention may move back to interest rates and earnings; if travel or shipping in the Caribbean is disrupted further, swings could grow. Tighter chip export rules could weigh on chipmakers' overseas sales for some time.",
+        "meaning": "Even after Monday's dip, the S&P 500 was up 8.4% so far this year, so one day's move is small for a long horizon. For people saving regularly, days like this mostly change the price at which new contributions are invested.",
         "sources": [
-          6,
-          31
+          3,
+          4,
+          10,
+          49
         ]
       },
       {
-        "title": "Bank of Canada ready to assess before acting again",
-        "happened": "The Bank of Canada raised its policy rate by 25 basis points to 2.75% earlier this month, its second increase in a row. Its meeting summary shows members were ready to assess new information before considering further moves.",
-        "outlook": "If energy costs keep spreading into other prices, another hike at the January decision is possible; if inflation pressure cools, the Bank has room to wait. Governor Tiff Macklem has said every rate decision is live.",
-        "meaning": "Households with variable-rate mortgages feel these hikes most directly. Savers and retirees drawing income, on the other hand, may earn more on cash and fixed-income holdings.",
+        "title": "Oil and gold slip despite the strike",
+        "happened": "Oil prices edged lower after a brief spike, since Cuba has not imported crude since March and investors focused on possible U.S.–Iran diplomacy. Gold also fell instead of acting as a safe haven, and is down 16.9% so far this year.",
+        "outlook": "If tensions disrupt shipping in the Caribbean and Gulf of Mexico, where much U.S. refining sits, energy prices could jump; if U.S.–Iran diplomacy progresses, the pressure could ease. U.S. crude is up 39.5% so far this year, and oil matters because it feeds into inflation and rate decisions.",
+        "meaning": "Energy costs are one reason the Bank of Canada lists Middle East developments among its main uncertainties. Gold's fall this year shows that no single asset reliably protects in every crisis, which is part of the case for diversification.",
         "sources": [
-          32,
-          33,
-          38,
-          48
+          1,
+          5,
+          7,
+          45,
+          49
         ]
       },
       {
-        "title": "Signs of holiday strain for Canadian households",
-        "happened": "Boxing Day discounts were mostly modest, shoppers are turning to AI price-tracking tools, and an alternative lender reports surging demand for second mortgages from strapped homeowners.",
-        "outlook": "If higher prices and borrowing costs keep squeezing budgets, spending on non-essentials could slow in the new year. The Bank of Canada still describes consumption as resilient, so for now these are scattered signs.",
-        "meaning": "Second mortgages usually carry higher rates, so rising demand points to pressure on some homeowners. For long-term investors, household strain is one of several forces markets weigh over time.",
+        "title": "AI equipment imports push U.S. trade gap to a record",
+        "happened": "The U.S. goods trade deficit widened 8.7% in November to a record, as imports of capital goods (business equipment, much of it for AI) rose 5.2%.",
+        "outlook": "Trade took more than three percentage points off third-quarter annualized growth of 4.3%, and the gap looks set to weigh on fourth-quarter growth too. If AI spending keeps relying on imports, its boost to U.S. growth may stay smaller than corporate spending suggests.",
+        "meaning": "For long-term investors, the AI boom is real, but its gains are spread across many countries and suppliers, not only U.S. companies. Imports kept rising despite steep tariffs, a sign that trade flows adjust in ways that are hard to predict.",
         "sources": [
-          32,
-          52,
-          53,
-          54
+          21,
+          22
+        ]
+      },
+      {
+        "title": "Canadian stocks close a strong year as rates move up",
+        "happened": "Before the holiday, the S&P/TSX Composite was up 11.8% so far this year and 2.7% over five trading days. The Bank of Canada's policy rate stands at 2.75% after its December increase, with the next decision in late January.",
+        "outlook": "If inflation pressure from energy and trade costs persists, further rate increases are possible; if it eases, the bank could hold steady. The 10-year Government of Canada bond yield was 3.70% on Thursday.",
+        "meaning": "Households with a variable-rate mortgage feel rate increases quickly, while retirees drawing income may see higher yields on new bonds and term deposits.",
+        "sources": [
+          45,
+          49,
+          50
         ]
       }
     ],
     "tailwinds": [
       {
         "sector": "energy",
-        "why": "Higher oil prices tend to lift revenue and cash flow for oil and gas producers, a large part of the Canadian stock market."
+        "why": "Geopolitical tension tends to add a risk premium to oil prices, which supports energy producers' earnings, a large part of Canadian indexes."
       },
       {
-        "sector": "financials",
-        "why": "Higher rates can widen the gap between what lenders earn on loans and pay on deposits, though rising household strain can also raise loan losses."
+        "sector": "bonds",
+        "why": "When investors grow cautious they often move toward government bonds, pushing yields lower and prices higher, as with U.S. Treasuries on Monday."
+      },
+      {
+        "sector": "utilities",
+        "why": "Utilities tend to hold up when investors seek steadier businesses, and lower bond yields ease their heavy borrowing costs."
       }
     ],
     "headwinds": [
       {
-        "sector": "real_estate",
-        "why": "Higher rates raise borrowing costs for property owners and buyers, and the Fed chair has said housing is struggling more than other asset markets."
-      },
-      {
-        "sector": "utilities",
-        "why": "Utilities borrow heavily and are often valued like bonds, so rising bond yields tend to weigh on them."
+        "sector": "information_technology",
+        "why": "Tighter chip export controls can cut chipmakers' overseas sales, and chip stocks dragged on the broader market Monday."
       },
       {
         "sector": "consumer_discretionary",
-        "why": "When prices and loan payments rise, households often trim spending on non-essentials such as travel, furniture and gifts."
+        "why": "Conflict near popular travel routes tends to pressure cruise lines and other travel spending, as flights and trips are cancelled."
+      },
+      {
+        "sector": "materials",
+        "why": "Falling gold prices tend to squeeze gold miners' profits, since their mining costs do not fall as quickly."
       }
     ],
     "longTerm": [
-      "Rate-hike cycles have come and gone many times; a plan built for five years or more is designed to work through them rather than around them.",
-      "Higher interest rates change the balance between stocks and fixed income in a portfolio, which is one reason a mix of asset types can steady the ride.",
-      "Canadian and U.S. policy are moving together for now, but the Canadian dollar, oil and housing can make the effects in Canada differ from those in the U.S."
+      "This week mixes short-lived shocks, like the Cuba strike, with slower forces, like rising interest rates and AI investment; a long-term plan is built mainly around the slower forces.",
+      "Different assets reacted differently: stocks dipped, oil and gold fell, and Treasury yields eased. Holding a mix of asset types means no single headline decides a portfolio's result.",
+      "Rates have moved up in both Canada and the U.S., which shifts the balance between stocks and bonds over years rather than overnight."
     ],
     "positives": [
-      "The S&P/TSX Composite was up 11.8% so far this year at Thursday's close, even with two Bank of Canada rate hikes, a reminder that markets can grow through periods of tightening.",
-      "Both central banks are acting early to keep energy costs from spreading into all prices, and the Fed's own projections see core inflation slipping to 2.7% next year.",
-      "Higher yields mean new money in bonds and savings can earn more income: the Government of Canada 10-year bond yield was 3.70% on Thursday.",
-      "Spreading investments across regions and sectors means weakness in rate-sensitive areas can be partly offset by strength elsewhere, such as energy."
+      "Markets absorbed a military strike with only a small move, showing how quickly investors separate headlines from long-term business results.",
+      "Companies keep investing heavily in AI equipment, a sign of long-term business spending that can support productivity and earnings over many years.",
+      "Over long periods, broad diversified markets have historically moved past geopolitical shocks, because company earnings rather than headlines drive long-term returns."
     ],
     "risks": [
-      "The Fed sees at least two more increases next year, and its hikes can lift longer-term borrowing costs for mortgages, auto loans and business borrowing.",
-      "Oil was up 40.4% so far this year at Thursday's close; if high energy prices keep feeding into other goods and services, inflation could stay above target for longer.",
-      "The U.S. 10-year Treasury yield reached 5.02% on Tuesday, up 18 basis points over the week; rising yields can weigh on both stock and bond prices.",
-      "Every measure of U.S. inflation is above 3%, and the Fed has a long way to go to bring it back to its 2% target."
+      "The conflict could widen or disrupt shipping in the Caribbean and Gulf of Mexico, where much U.S. refining sits, pushing energy prices and inflation higher.",
+      "The U.S. Federal Reserve raised rates in December and signalled more could come; higher rates can weigh on company profits, home prices and borrowers.",
+      "Stricter chip export controls and heavy reliance on imported AI equipment could slow the tech growth behind much of the market's recent gains."
     ],
     "habits": [
-      "Many long-term investors keep up regular contributions through rate cycles, so new money goes in at a range of prices over time.",
-      "Many keep emergency cash separate from long-term investments, which can matter more when loan costs rise and budgets tighten.",
-      "Many review their plan with an advisor when life changes, such as at a mortgage renewal, rather than when rate headlines change."
+      "Many long-term investors keep regular contributions going through holiday-season swings, so they invest at a range of prices over time.",
+      "Many check whether one area, such as energy after a strong year, has grown beyond their target mix, and rebalance back toward it.",
+      "Many households with variable-rate mortgages keep emergency cash separate, so rate changes don't force them to dip into long-term investments."
     ],
     "watch": [
-      "Wednesday: the Fed releases minutes of its December meeting, showing how firmly officials lean toward more hikes.",
-      "Tuesday: U.S. home price indices for October, a read on a housing market the Fed chair says is struggling.",
-      "Friday of the following week: Canada's Labour Force Survey for December, a key check on how the economy is handling higher rates."
+      "Tuesday: U.S. home price indexes for October, a read on how higher borrowing costs are affecting housing.",
+      "Wednesday: minutes from the U.S. Federal Reserve's December meeting, where it raised rates and signalled more could come; they may show how worried officials are about inflation.",
+      "Friday next week: Canada's Labour Force Survey for December, the first major Canadian jobs report of the new year and a key input for the Bank of Canada."
     ]
   },
   "zh": {
-    "headline": "加美央行相繼加息遏抑通脹，部分加拿大家庭開始感受壓力",
-    "intro": "假期休市，焦點落在息口上升。聯儲局星期三公布加息會議紀錄，而加拿大家庭已出現財務壓力的跡象。",
+    "headline": "美國空襲古巴只令股市輕微下跌，提醒投資者單一新聞甚少改變長線計劃",
+    "intro": "市場在聖誕假期後面對美國空襲古巴及新的晶片出口管制，但波幅不大。油價及金價回落，而最新美國貿易數據顯示人工智能建設相當依賴進口設備。",
     "events": [
       {
-        "title": "聯儲局星期三公布會議紀錄",
-        "happened": "美國聯儲局將於星期三公布本月議息會議的紀錄（即會議的詳細記錄）。該會議一致通過加息四分之一個百分點至4%至4.25%的目標範圍，是今年第二次加息。",
-        "outlook": "若紀錄顯示官員大力支持再加息，債息及借貸成本或會維持高企；若取態較審慎，部分壓力可能紓緩。官員預測中位數指向4.6%的利率。",
-        "meaning": "聯儲局的決定往往影響加拿大的借貸成本和加元匯價。對定期儲蓄投資的人而言，一份會議紀錄遠不及未來數年的通脹走向重要。",
+        "title": "空襲古巴及晶片出口管制拖低美股",
+        "happened": "美國凌晨空襲古巴，特朗普表示預計不會再有空襲；他亦表示會讓一項全面的晶片出口管制法案通過。標普500指數周一下跌0.16%，晶片股、航空股及郵輪股均告下跌。",
+        "outlook": "若衝突如市場所料保持局部，焦點或會重回息口及企業盈利；若加勒比海的旅遊或航運進一步受阻，波動可能加劇。較嚴格的晶片出口規定亦可能在一段時間內影響晶片商的海外銷售。",
+        "meaning": "即使周一下跌，標普500指數今年至今仍上升8.4%，對長線投資而言一天的波動相當小。對定期供款的人來說，這類日子主要影響新供款的投入價格。",
         "sources": [
-          6,
-          31
+          3,
+          4,
+          10,
+          49
         ]
       },
       {
-        "title": "加拿大央行先評估再行動",
-        "happened": "加拿大央行本月較早時把政策利率上調25個基點至2.75%，是連續第二次加息。會議摘要顯示，成員準備先評估新數據，才考慮進一步調整。",
-        "outlook": "若能源成本持續擴散至其他物價，一月議息時有可能再加息；若通脹壓力降溫，央行有空間觀望。行長麥克勒姆表示每次議息都有變數。",
-        "meaning": "浮息按揭家庭最直接感受到加息影響；另一方面，儲蓄者及靠投資收入生活的退休人士，可從現金及定息資產賺取較高利息。",
+        "title": "油價及金價未因空襲而上升",
+        "happened": "由於古巴自三月起未有進口原油，加上投資者關注美伊外交進展，油價短暫急升後回落。金價亦下跌，未有發揮避險作用，今年至今下跌16.9%。",
+        "outlook": "若局勢擾亂加勒比海及墨西哥灣航運，而美國大量煉油產能位於當地，能源價格可能急升；若美伊外交取得進展，壓力或會紓緩。美國原油今年至今上升39.5%，油價影響通脹及息口決定。",
+        "meaning": "能源成本是加拿大央行把中東局勢列為主要不確定因素之一的原因。金價今年下跌，說明沒有單一資產能在每次危機中都提供保護，這也是分散投資的理由之一。",
         "sources": [
-          32,
-          33,
-          38,
-          48
+          1,
+          5,
+          7,
+          45,
+          49
         ]
       },
       {
-        "title": "加拿大家庭假期出現壓力跡象",
-        "happened": "節禮日折扣大多不算大，購物者轉用人工智能格價工具，另有一家另類貸款機構表示，財政緊絀的業主對二按需求急增。",
-        "outlook": "若物價及借貸成本持續擠壓家庭預算，新一年非必需品消費或會放緩。不過加拿大央行仍形容消費具韌性，目前這些只是零星跡象。",
-        "meaning": "二按利率通常較高，需求上升反映部分業主承受壓力。對長線投資者而言，家庭財務壓力只是市場長期衡量的多項因素之一。",
+        "title": "人工智能設備進口令美國貿易逆差創新高",
+        "happened": "美國十一月商品貿易逆差擴大8.7%，創歷史新高，主要因資本貨物（企業設備，大部分用於人工智能）進口上升5.2%。",
+        "outlook": "貿易令第三季4.3%的年率化經濟增長減少逾三個百分點，而逆差看來會再次拖累第四季增長。若人工智能投資持續依賴進口，其對美國增長的貢獻或會繼續低於企業開支所顯示的水平。",
+        "meaning": "對長線投資者而言，人工智能熱潮確實存在，但得益分布於多個國家及供應商，並不限於美國企業。儘管關稅高企，進口仍持續上升，顯示貿易流向的調整難以預測。",
         "sources": [
-          32,
-          52,
-          53,
-          54
+          21,
+          22
+        ]
+      },
+      {
+        "title": "加拿大股市年底表現強勁，息口上升",
+        "happened": "假期前，多倫多綜合指數今年至今上升11.8%，五個交易日內上升2.7%。加拿大央行十二月加息後，政策利率為2.75%，下次議息在一月下旬。",
+        "outlook": "若能源及貿易成本帶來的通脹壓力持續，進一步加息有可能出現；若壓力紓緩，央行或會按兵不動。加拿大政府10年期債息周四為3.70%。",
+        "meaning": "持有浮息按揭的家庭會較快感受到加息影響，而依靠投資收入的退休人士，新購入的債券及定期存款收益或會較高。",
+        "sources": [
+          45,
+          49,
+          50
         ]
       }
     ],
     "tailwinds": [
       {
         "sector": "energy",
-        "why": "油價上升往往帶動油氣生產商的收入和現金流，而能源股在加拿大股市佔比甚大。"
+        "why": "地緣政治緊張往往為油價加入風險溢價，支持能源生產商盈利，而能源股佔加拿大指數相當大比重。"
       },
       {
-        "sector": "financials",
-        "why": "息口上升可擴闊貸款機構的貸存息差，但家庭壓力增加亦可能推高壞帳。"
+        "sector": "bonds",
+        "why": "投資者轉趨審慎時，往往轉投政府債券，令債息下降、債價上升，正如周一美國國債的情況。"
+      },
+      {
+        "sector": "utilities",
+        "why": "投資者尋求較穩定的業務時，公用事業股往往較能守穩，而債息下降亦減輕其沉重的借貸成本。"
       }
     ],
     "headwinds": [
       {
-        "sector": "real_estate",
-        "why": "加息推高業主及置業人士的借貸成本，聯儲局主席亦表示樓市比其他資產市場更吃力。"
-      },
-      {
-        "sector": "utilities",
-        "why": "公用事業借貸較多，估值常與債券相似，債息上升往往對其構成壓力。"
+        "sector": "information_technology",
+        "why": "較嚴格的晶片出口管制可能削減晶片商的海外銷售，晶片股周一拖累大市。"
       },
       {
         "sector": "consumer_discretionary",
-        "why": "物價及供款上升時，家庭往往削減旅遊、傢俬及禮物等非必需開支。"
+        "why": "熱門旅遊路線附近出現衝突，航班及行程取消，往往令郵輪公司及其他旅遊消費受壓。"
+      },
+      {
+        "sector": "materials",
+        "why": "金價下跌往往壓縮金礦商利潤，因為其開採成本不會同步下降。"
       }
     ],
     "longTerm": [
-      "加息周期過去曾多次出現又結束；為五年或以上而設的計劃，本身就是為了穿越這些周期，而非避開它們。",
-      "息口上升會改變股票與定息資產在組合中的相對比重，這正是配置不同資產有助平穩表現的原因之一。",
-      "加美政策目前方向一致，但加元、油價及樓市因素，可令加拿大所受影響與美國不同。"
+      "本周新聞既有古巴空襲這類短暫衝擊，也有息口上升及人工智能投資等較慢的力量；長線計劃主要圍繞較慢的力量而建立。",
+      "不同資產反應各異：股市下跌，油價及金價回落，美國債息回軟。持有多類資產，意味着單一新聞不會決定整個投資組合的結果。",
+      "加拿大及美國息口均已上升，這會在數年間而非一夜之間改變股票與債券之間的平衡。"
     ],
     "positives": [
-      "截至星期四收市，多倫多綜合指數今年至今上升11.8%，即使加拿大央行已兩度加息，可見市場在緊縮期間仍可增長。",
-      "兩地央行及早行動，防止能源成本擴散至整體物價；聯儲局自己預測核心通脹明年回落至2.7%。",
-      "債息上升意味新投入債券及儲蓄的資金可賺取更多收益：加拿大10年期政府債券息率星期四為3.70%。",
-      "跨地區及行業分散投資，意味着受息口影響的板塊表現疲弱時，可部分由能源等其他板塊抵銷。"
+      "市場面對軍事空襲只輕微波動，顯示投資者能迅速把新聞與長遠企業表現區分開來。",
+      "企業持續大量投資人工智能設備，反映長遠的商業開支，有助在多年間支持生產力及盈利。",
+      "長遠而言，廣泛分散的市場過往都能走出地緣政治衝擊，因為推動長線回報的是企業盈利而非新聞標題。"
     ],
     "risks": [
-      "聯儲局預期明年至少再加息兩次，而其加息可推高按揭、汽車貸款及企業借貸的長期成本。",
-      "截至星期四收市，油價今年至今上升40.4%；若高能源價格持續傳導至其他商品及服務，通脹可能更長時間高於目標。",
-      "美國10年期國債息率星期二達5.02%，一周內上升18個基點；債息上升可同時拖累股價及債券價格。",
-      "美國各項通脹指標均高於3%，聯儲局要令通脹回落至2%目標仍有一段長路。"
+      "衝突可能擴大，或擾亂加勒比海及墨西哥灣航運，而美國大量煉油產能位於當地，令能源價格及通脹上升。",
+      "聯儲局十二月加息並暗示或會再加；較高息口可能壓抑企業利潤、樓價及借款人。",
+      "較嚴格的晶片出口管制及對進口人工智能設備的高度依賴，可能拖慢近期推動大市上升的科技增長。"
     ],
     "habits": [
-      "許多長線投資者在息口周期中仍維持定期供款，令新資金在不同價位分段投入。",
-      "許多人把應急現金與長線投資分開存放，在借貸成本上升、預算收緊時尤其重要。",
-      "許多人在人生出現變化（例如按揭續期）時與顧問檢討計劃，而非因利率新聞而改變。"
+      "不少長線投資者在假期市況波動期間繼續定期供款，從而在不同價位分段投入。",
+      "不少投資者會檢查某一板塊（例如經歷強勁一年的能源股）是否已超出目標比例，並重新平衡至原定配置。",
+      "不少持有浮息按揭的家庭會把緊急備用現金分開存放，以免息口變動時被迫動用長線投資。"
     ],
     "watch": [
-      "星期三：聯儲局公布本月會議紀錄，顯示官員對再加息的取態有多堅定。",
-      "星期二：美國公布十月樓價指數，反映聯儲局主席形容正陷困境的樓市狀況。",
-      "再下星期五：加拿大公布十二月勞動力調查，是檢視經濟如何應對加息的重要數據。"
+      "周二：美國十月樓價指數，反映借貸成本上升對樓市的影響。",
+      "周三：聯儲局十二月會議紀錄，該次會議決定加息並暗示或會再加；紀錄或可顯示官員對通脹的憂慮程度。",
+      "下周五：加拿大十二月勞動力調查，是新一年首份重要的加拿大就業數據，亦是加拿大央行的重要參考。"
     ]
   },
   "sources": [
     {
-      "id": 6,
-      "title": "Federal Reserve minutes dominate a holiday-shortened week, providing ...",
-      "url": "https://ca.finance.yahoo.com/news/federal-minutes-dominate-holiday-shortened-090038141.html",
-      "published": "1 days ago"
+      "id": 1,
+      "title": "Oil prices edge lower, shaking off U.S. strike on Cuba",
+      "url": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html",
+      "published": "0 days ago"
     },
     {
-      "id": 31,
-      "title": "Fed interest rate decision December 2026: Live updates",
-      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
-      "published": "17 days ago"
+      "id": 3,
+      "title": "Stock market sinks after U.S. airstrikes against Cuba - CBS News",
+      "url": "https://www.cbsnews.com/news/stock-market-today-cuba-strikes-chip-stocks/",
+      "published": "0 days ago"
     },
     {
-      "id": 32,
-      "title": "Monetary Policy Decision Press Conference Opening Statement - Bank ...",
-      "url": "https://www.bankofcanada.ca/2026/12/opening-statement-2026-12-09/",
-      "published": "18 days ago"
+      "id": 4,
+      "title": "Stock market news for Dec. 28, 2026",
+      "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
+      "published": "0 days ago"
     },
     {
-      "id": 33,
+      "id": 5,
+      "title": "U.S. strikes Cuba: What Washington wants, what comes next, and ...",
+      "url": "https://finance.yahoo.com/economy/policy/articles/u-strikes-cuba-washington-wants-122203628.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 7,
+      "title": "Oil, Bitcoin and Gold Markets React As Trump Strikes Cuba",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/oil-bitcoin-gold-markets-react-080257391.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 10,
+      "title": "Stock market today: Dow, S&P 500, Nasdaq slip, pressured by chip ...",
+      "url": "https://ca.finance.yahoo.com/news/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-122857576.html",
+      "published": "0 days ago"
+    },
+    {
+      "id": 21,
+      "title": "U.S. goods trade deficit hits a record on AI-led imports surge",
+      "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/28/us-goods-trade-deficit-hits-a-record-on-ai-led-imports-surge/",
+      "published": "0 days ago"
+    },
+    {
+      "id": 22,
+      "title": "US goods trade deficit deteriorates further as AI helps to lift ...",
+      "url": "https://finance.yahoo.com/economy/articles/us-goods-trade-deficit-widens-134408602.html",
+      "published": "31 days ago"
+    },
+    {
+      "id": 45,
       "title": "Bank of Canada raises the policy rate by 25 basis points to 2¾% ...",
       "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
-      "published": "18 days ago"
+      "published": "19 days ago"
     },
     {
-      "id": 38,
-      "title": "Summary of Governing Council deliberations: Fixed announcement ...",
-      "url": "https://www.bankofcanada.ca/2026/12/summary-of-governing-council-deliberations-fixed-announcement-date-of-december-9-2026/",
-      "published": "3 days ago"
+      "id": 49,
+      "title": "Market data: closing levels and changes (Yahoo Finance)",
+      "url": "https://finance.yahoo.com/markets/world-indices/",
+      "published": null
     },
     {
-      "id": 48,
-      "title": "‘Every interest-rate decision is live’: Macklem on monetary policy in a volatile world",
-      "url": "https://www.theglobeandmail.com/business/article-tiff-macklem-bank-of-canada-2026-monetary-policy-interest-rates/",
-      "published": "2026-12-26"
-    },
-    {
-      "id": 52,
-      "title": "Canada’s Boxing Day may be losing momentum as some consumers walk out empty-handed",
-      "url": "https://www.theglobeandmail.com/canada/article-canada-boxing-day-momentum-consumers/",
-      "published": "2026-12-26"
-    },
-    {
-      "id": 53,
-      "title": "Inflation-weary shoppers turn to AI agents to spot discounts",
-      "url": "https://www.theglobeandmail.com/business/article-inflation-weary-shoppers-turn-to-ai-agents-to-spot-discounts/",
-      "published": "2026-12-26"
-    },
-    {
-      "id": 54,
-      "title": "Alternative lender CMI sees growing demand for second mortgages from strapped homeowners",
-      "url": "https://www.theglobeandmail.com/business/article-alternative-lender-cmi-sees-growing-demand-for-second-mortgages-from/",
-      "published": "2026-12-26"
+      "id": 50,
+      "title": "Bank of Canada: exchange rate, bond yield and policy rate",
+      "url": "https://www.bankofcanada.ca/rates/",
+      "published": null
     }
   ],
   "usage": {
-    "inputTokens": 110398,
-    "outputTokens": 24021,
+    "inputTokens": 115128,
+    "outputTokens": 20613,
     "searches": 5,
-    "estimatedUsd": 0.718
+    "estimatedUsd": 0.626
   },
   "research": {
-    "from": "2026-12-25",
+    "from": "2026-12-26",
     "covered": [
-      "Stocks finish a short week higher",
-      "Cyber-attack warning sends Canadians to the cash machine",
-      "Bond yields stay high in Canada and the U.S.",
-      "Wholesale sales rise in an early estimate"
+      "Fed minutes due Wednesday",
+      "Bank of Canada ready to assess before acting again",
+      "Signs of holiday strain for Canadian households"
     ]
   }
 }
